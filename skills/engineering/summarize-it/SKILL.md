@@ -1,59 +1,43 @@
 ---
 name: summarize-it
-description: Condense a discussion, plan, implementation, or review into the smallest summary
-  that gives the reader the context, current state, and decisions they need.
-  Use for catch-ups, progress checks, handoffs, or when an explanation did not land.
+description: Brief the person responsible for planned or finished work on what to expect from it and how it works,
+  at system level, short and visual.
+  Use for plan briefings, delivery reports, catch-ups, or when an explanation did not land.
   Not for durable documentation, pull request descriptions, or commit messages.
 ---
 
 # Summarize It
 
-Bring a reader without your context to the current understanding in one read.
+Brief someone who answers for this work and has not followed it.
+After one read they can say what to expect, explain to a colleague how it works,
+and see where they would steer it differently.
 
-Verify the current state against the repository and durable artifacts.
-Prefer verified state over earlier discussion.
-Separate facts from assumptions and done from planned.
+Answer two questions, in this order:
 
-## Method
+- **What to expect:** what exists or behaves differently once this is done, seen from outside.
+- **How it works:** the parts, what each is responsible for, and how they work together.
+  Explain the system, not the code.
 
-Start with the context the reader needs to understand why this matters,
-then give the bottom line.
+Then name the decisions that shaped it and could still go another way, each with its alternative.
+Include the risks and shortcuts; a briefing that hides them is wrong, however clean it reads.
 
-Include only details that change their understanding:
-important decisions, what is done or next, relevant risks or shortcuts,
-and alternatives that were deliberately ruled out.
+## Show it
 
-Reference plans, issues, commits, diffs, or files instead of repeating
-what already lives there.
+Show before you tell.
+Use the most visual form your environment offers:
+a rendered diagram or page where one can be shown, otherwise a sketch in text.
+A picture of the whole comes before words about the parts.
 
-Do not omit relevant risks, weaknesses, or shortcuts just to keep the brief clean.
+## Keep it short
 
-If the explanation did not land, do not repeat it.
-Reframe it from the reader's context with simpler words and less information.
+The reader takes it in at a glance and in one read.
+Leave out file names, the steps you took, and whatever the reader would not repeat to a colleague.
+Point to the plan, the pull request, or the diff for the rest.
 
-## Presentation
+Check the state against the repository, not your memory,
+and keep done, planned, and assumed apart.
 
-Design the brief for scanning, not reading.
+If the briefing did not land, do not repeat it.
+Reframe it from the reader's side with simpler words and less.
 
-Use structure creatively to maximize information density:
-short headings, bullets, numbering, **bold**, _emphasis_, tables,
-compact code blocks, or simple text diagrams.
-
-Prefer showing structure or flow over describing it in prose.
-Use the smallest visual that makes the idea obvious:
-a tree, call flow, ASCII sketch, table, pseudocode or diff-shaped view.
-
-Use visuals only when they replace more explanation than they add.
-
-Do not decorate for its own sake.
-Every formatting choice should make the brief faster to understand,
-especially for someone who is not deep in the current context.
-
-## Finish
-
-Be concise and stop when the reader has enough context to continue.
-
-Use the repository's own language and explain unfamiliar terms only when needed.
-Replace evaluative filler with concrete facts.
-
-If a decision from the reader is required, end with one clear recommendation.
+End with the decision you need from the reader, if there is one, and your recommendation.

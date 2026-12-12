@@ -1,6 +1,4 @@
 interface:
   display_name: "Rush It"
-  short_description: "Land a large change fast on an integration branch, verified once at the end"
-  default_prompt: "Use $rush-it to land this agreed change with an agent team on an integration branch and verify it once at the end."
-policy:
-  allow_implicit_invocation: false
+  short_description: "Build a large change fast on an integration branch, verified once at the end"
+  default_prompt: "Use $rush-it to build this agreed change on an integration branch and verify it once at the end."

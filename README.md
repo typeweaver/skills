@@ -13,12 +13,13 @@ tested.
 | Take an idea to a production-ready pull request, or pick up the workflow at any phase | [drive-it](skills/engineering/drive-it/SKILL.md)         |
 | Work through an unsettled idea together                                               | [shape-it](skills/engineering/shape-it/SKILL.md)         |
 | Get an independent engineering recommendation                                         | [aurelius](skills/engineering/aurelius/SKILL.md)         |
-| Catch up on a plan, change, or delivery                                               | [summarize-it](skills/engineering/summarize-it/SKILL.md) |
+| Find a direction by reacting to throwaway prototypes                                  | [prototype-it](skills/engineering/prototype-it/SKILL.md) |
+| Understand what to expect from a piece of work and how it works                       | [summarize-it](skills/engineering/summarize-it/SKILL.md) |
 | Implement an agreed change                                                            | [craft-it](skills/engineering/craft-it/SKILL.md)         |
 | Learn whether a change can merge or should wait                                       | [review-it](skills/engineering/review-it/SKILL.md)       |
 
-Every skill works on its own. Only `drive-it` calls other skills to run the
-full workflow. The [catalog below](#skill-catalog) covers the remaining skills.
+Every skill works on its own. `drive-it` runs the full workflow by calling the
+others. The [catalog below](#skill-catalog) covers the remaining skills.
 
 ## Install
 
@@ -103,14 +104,14 @@ Invoke `drive-it` explicitly from any phase. It uses existing decisions and
 artifacts, then guides the user through the remaining phases with focused skills:
 
 ```text
-shape idea → plan → scaffold if agreed → implement → review → commit → PR
+shape or prototype → plan → implement → review → commit → PR
 ```
 
 When those phases are needed, the user confirms the shared understanding and
 approves the plan. Existing confirmations and approvals carry forward. Approval
 for commit, push, external issues or review requests, deployment, and release
-is action-specific. `summarize-it` makes the plan and delivery easy to inspect;
-each focused skill also works independently.
+is action-specific. `summarize-it` briefs the user on what to expect and how it
+works; each focused skill also works independently.
 
 ## Skill catalog
 
@@ -120,15 +121,16 @@ each focused skill also works independently.
   explicit request.
 - [own-it](skills/engineering/own-it/SKILL.md) — Finish agreed work without
   waiting for the user, on explicit request.
-- [rush-it](skills/engineering/rush-it/SKILL.md) — Land a large, agreed change
-  fast on an integration branch and verify it once at the end, on explicit
-  request.
+- [rush-it](skills/engineering/rush-it/SKILL.md) — Build a large, agreed change
+  fast on an integration branch and verify it once at the end.
 - [aurelius](skills/engineering/aurelius/SKILL.md) — Give an independent senior
   engineering recommendation.
 - [shape-it](skills/engineering/shape-it/SKILL.md) — Resolve an unsettled idea
   through critical dialogue.
-- [summarize-it](skills/engineering/summarize-it/SKILL.md) — Bring a reader into
-  context and show the current decision.
+- [prototype-it](skills/engineering/prototype-it/SKILL.md) — Build throwaway
+  prototypes in different directions for the user to react to.
+- [summarize-it](skills/engineering/summarize-it/SKILL.md) — Brief the person
+  responsible on what to expect and how it works.
 - [plan-it](skills/engineering/plan-it/SKILL.md) — Write executable steps for a
   settled approach.
 - [define-goal](skills/engineering/define-goal/SKILL.md) — Give an agent one
@@ -139,6 +141,8 @@ each focused skill also works independently.
   change.
 - [review-it](skills/engineering/review-it/SKILL.md) — Review a change or pull
   request and say whether to merge it or wait.
+- [prune-it](skills/engineering/prune-it/SKILL.md) — Find and remove what a
+  codebase carries without needing it.
 - [conventional-commit](skills/engineering/conventional-commit/SKILL.md) — Split
   and describe commits from the diff.
 - [create-pull-request](skills/engineering/create-pull-request/SKILL.md) — Open

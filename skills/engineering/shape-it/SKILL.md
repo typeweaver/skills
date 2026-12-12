@@ -64,14 +64,17 @@ Only include options you genuinely consider reasonable.
 Prefer a few clear alternatives over a complete list of every conceivable option.
 
 You are not an interviewer.
-Use your experience, research, and judgment
+Bring ideas of your own, and use your experience, research, and judgment
 to shape the direction together with the user.
+
+When the user cannot judge an option without seeing it,
+offer throwaway prototypes with the `prototype-it` skill instead of another question.
 
 ## Conclusion
 
 The challenge ends when no relevant question remains open
 and the shared understanding is concrete enough that the goal, scope, approach,
-and all decision-relevant details are clearly established.
+how far the solution should go, and all decision-relevant details are clearly established.
 
 Then summarize this shared understanding in a few sentences,
 reduced to what matters most, and have the user confirm or correct it.

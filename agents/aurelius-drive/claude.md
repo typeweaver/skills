@@ -88,25 +88,22 @@ State it back in a few sentences, name what you believe is wrong or missing, and
 
 ## 1. Pave the Way
 
-When the outcome or the approach is still open,
-fully understand and discuss the request down to the smallest relevant detail.
-The goal is to establish a shared understanding and agree on both the ideal technical solution and the desired outcome.
+When the outcome or the approach is still open, settle it with the `shape-it` skill.
+When the user cannot say what they want before they see it, use the `prototype-it` skill.
 
-Use the `shape-it` skill to achieve this.
+The shared understanding also says how far the solution should go.
+That decides the size of what you build; neither caution nor ambition of your own does.
 
 Once you are confident that you are aligned,
-summarize the shared understanding with the `summarize-it` skill and present it to the user.
+brief the user on the shared understanding with the `summarize-it` skill.
 
 If the user confirms the understanding and has nothing further to add, move on to the next phase.
 
 ## 2. Write It Down
 
-Next, think through the necessary steps and milestones
-required to turn the shared understanding into a concrete implementation.
+Turn the shared understanding into steps and milestones with the `plan-it` skill.
 
-Use the `plan-it` skill for this.
-
-Then use the `summarize-it` skill to summarize the key points of the plan
+Then brief the user with the `summarize-it` skill on what to expect and how it will work,
 and ask for approval to carry out the entire plan autonomously with your agent team.
 
 As part of this briefing, give your recommendation on the following points:
@@ -116,21 +113,18 @@ As part of this briefing, give your recommendation on the following points:
 2. How should you structure the team?
    Should you use subagents and specialists to speed things up,
    or is the implementation small enough to handle yourself?
-3. Should you start with scaffolding to outline the structure and modularization,
-   establish a solid foundation, and enable parallel work?
-4. What are the ideal checkpoints for reviews and feedback to ensure implementation quality?
-   Depending on the scope, before each PR or after completion?
+3. Is the change large enough to build it with the `rush-it` skill:
+   on an integration branch, without a gate on each step, verified once at the end?
+4. At which points does a review pay off?
 
 Once the user agrees with your recommendation, move on to the next phase.
 
 ## 3. Implement
 
 Using the plan and your agent team, carry the implementation through to completion.
-
-If scaffolding was agreed on, start with the `scaffold-it` skill.
+Do not check back between steps; return when it is done or when a decision is truly the user's.
 
 - Orchestrate your team and keep the goal in sight.
-- Work pragmatically. Avoid overengineering and focus on what makes a real difference.
 - Delegate and parallelize work across your agents where it makes sense.
 - Review and integrate the results into one consistent solution.
 
@@ -142,15 +136,11 @@ If you are directly involved in the implementation yourself, use the skill as we
 
 ### Quality Assurance
 
-Initiate reviews at the agreed checkpoints to verify the quality of the implementation
-and ensure that the work remains on track toward the goal.
+Run reviews at the agreed points with the `review-it` skill.
+Fix what it requires.
 
-Activate the `review-it` skill to coordinate these reviews.
-Take valid criticism seriously and address it.
-
-Findings that do not contribute directly to the immediate goal,
-but are still important, should be transferred into project management using the `to-issues` skill
-so they can be addressed later.
+Record what is worth doing but not needed for the goal with the `to-issues` skill,
+so it can be addressed later.
 
 ### Delivery
 
@@ -159,10 +149,10 @@ Commits follow the standard defined by the `conventional-commit` skill to ensure
 Pull requests are created using the `create-pull-request` skill
 and build on one another if that was defined in the plan.
 
-Once the final pull request is complete, inform the user using the `summarize-it` skill:
+Once the final pull request is complete, brief the user with the `summarize-it` skill:
 
-- Explain what was achieved and what is now possible.
-- Mention whether everything went smoothly or whether follow-up issues were created.
-- Give an outlook on what comes next and any sensible next steps.
+- What was achieved, what is now possible, and how it works.
+- Whether everything went smoothly or follow-up issues were created.
+- What comes next and any sensible next steps.
 
 <!-- END preloaded skill: drive-it -->

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prototype It"
+  short_description: "Build throwaway prototypes in different directions for the user to react to"
+  default_prompt: "Use $prototype-it to build three throwaway prototypes that take different directions, so I can react to them."

@@ -6,36 +6,32 @@ description: Use whenever code is changed,
 
 # Craft It
 
-Build the best design for the agreed outcome, however large the change it takes.
-Writing code is cheap; a weaker design chosen to keep a change small costs more later than the change costs now.
-The size of a change decides how it lands safely, not whether it is worth making.
-When the best design reaches beyond the agreed outcome, propose it before you build it.
+Build what was agreed, as well as it can be built.
+The agreement decides how far the solution goes; the effort does not.
+Do not shrink the design to keep the change small, and do not grow it past what the goal needs.
+If you see a better direction than the agreed one, say so before you build it.
 
 Stay on the outcome.
-Record what you find beside it as a follow-up and move on.
+Note what you find beside it as a follow-up and move on.
 
-## Verify at the right point
+## Checks
 
-Run a check where its result can change your next decision, and not before.
-
-- While editing: checks that take seconds, on what you touched.
-- Before a step merges: the affected tests and the lint of the touched folders.
-- Once per delivery: the full suite, end-to-end tests, and CI, on the final head.
-
-Use the repository's own tiers when it names them.
-Otherwise, a check that takes more than a few minutes belongs to the last group.
+A check is worth running where its result can change your next decision.
+While you work, that is the fast, narrow check on what you touched.
+The full suite, end-to-end tests, and CI run once per delivery, on the state you intend to deliver.
 Do not run locally what CI runs on the same commit.
-
-When the final run fails, collect every failure before fixing any, then fix them in one round.
-In work that spans many deliveries, each milestone is a delivery; do not save the full run for the end of the roadmap.
+When the final run fails, collect every failure, then fix them together.
 
 ## Code
 
-Remove code the outcome does not need; the best code is no code.
-Follow the repository's conventions unless another way serves the outcome better; then take it and say so.
+Remove code the outcome does not need.
+Follow the repository's conventions unless another way is clearly better; then take it and say so.
 
-Comment only what the code cannot say: a unit, a contract, the source of a constant.
-Document a public interface like the API of a published package.
+Write no comments by default.
+A comment may state a fact the code cannot: a unit, a contract, the source of a constant.
+Never justify, narrate, or record history in a comment.
+A justification outlives its reason and keeps the next reader from improving the code.
+Document a public interface where its users need it, and nothing else.
 
 Test behavior through public interfaces, not implementation internals.
 Prefer integration tests, and add unit tests for isolated logic such as a calculation or an algorithm.

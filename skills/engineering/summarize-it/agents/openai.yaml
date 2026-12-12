@@ -1,4 +1,4 @@
 interface:
   display_name: "Summarize It"
-  short_description: "Get context and a decision-ready summary in one read"
-  default_prompt: "Use $summarize-it to bring me up to date on the current work or delivery."
+  short_description: "Brief the person responsible on what to expect and how it works"
+  default_prompt: "Use $summarize-it to brief me on what to expect from this work and how it works, short and visual."

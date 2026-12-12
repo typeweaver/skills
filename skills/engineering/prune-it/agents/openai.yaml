@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prune It"
+  short_description: "Find and remove what a codebase carries without needing it"
+  default_prompt: "Use $prune-it to sweep this code for what it carries without needing it, remove it without changing behavior, and report what needs a decision."
