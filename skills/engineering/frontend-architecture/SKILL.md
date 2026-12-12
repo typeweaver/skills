@@ -145,7 +145,7 @@ Do not restructure what the task did not ask for; say what you would move and wh
 In a legacy app, read [migration](references/migration.md) before moving a file.
 Measure, install the checks with ratchets, move without changing behavior, bring each rule to its owner,
 and only then make the checks final.
-Keep moves and changes in separate pull requests.
+Keep moves and changes in separate steps.
 
 In a review, report and leave the code alone.
 For each finding give the file and import line, the rule it breaks, the owner the code belongs to,

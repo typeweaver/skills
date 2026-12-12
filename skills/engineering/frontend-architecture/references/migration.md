@@ -2,8 +2,8 @@
 
 Read before moving a file in a legacy React app.
 
-The migration is a series of small steps that each pass the normal gate and ship.
-No step needs a long-lived branch, and the app works after every one.
+The migration is a series of small steps, and the app works after every one.
+How the steps are delivered, each through the gate or together on an integration branch, is agreed with the work.
 
 ## Measure
 
@@ -33,7 +33,7 @@ Everything between may run page by page, in the order the app's pain suggests.
    Every existing violation goes into a ratchet list; a new one fails from this day on.
 3. **Lay the skeleton.** Create the layer folders and move infrastructure without domain knowledge into `platform/`.
 4. **Thin the routes.** Take one page and move what its route file contains, unchanged, into a host.
-   One page, one pull request.
+   One page per step.
 5. **Cut features.** Move files by capability into `features/<name>/`, with an `index.ts` for what pages use today.
    Sort a feature into roles only after it has arrived in its folder.
 6. **Bring rules to their owners.** Move one business rule, with its tests, out of a host, a route,
@@ -48,12 +48,12 @@ Everything between may run page by page, in the order the app's pain suggests.
 
 ## Stay shippable
 
-- A pull request moves code or changes it, never both.
+- A step moves code or changes it, never both.
   A pure move changes no behavior and is quick to review; a mixed one hides the change in the move.
 - A test travels with the code it tests.
 - The page tests stay untouched from the first step to the last.
   Where a page has none, write them before step 4 reaches that page.
-- Do not add a compatibility re-export at the old path; update the importers in the same pull request.
+- Do not add a compatibility re-export at the old path; update the importers in the same step.
 
 ## A step as a task
 
