@@ -120,6 +120,9 @@ each focused skill also works independently.
   explicit request.
 - [own-it](skills/engineering/own-it/SKILL.md) — Finish agreed work without
   waiting for the user, on explicit request.
+- [rush-it](skills/engineering/rush-it/SKILL.md) — Land a large, agreed change
+  fast on an integration branch and verify it once at the end, on explicit
+  request.
 - [aurelius](skills/engineering/aurelius/SKILL.md) — Give an independent senior
   engineering recommendation.
 - [shape-it](skills/engineering/shape-it/SKILL.md) — Resolve an unsettled idea
