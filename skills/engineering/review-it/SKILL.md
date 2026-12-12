@@ -1,95 +1,72 @@
 ---
 name: review-it
-description: Review a code change or pull request for concrete failures and costly design decisions, backed by the diff.
-  Use for a diff, branch, commit, pull request, or pre-commit review.
+description: Review a code change or pull request and say whether to merge it or wait.
+  Use for a diff, branch, commit, or pull request, optionally with a number of independent reviewers ("review it 3").
   Not for acting on review feedback or reviewing documents and plans.
 ---
 
 # Review It
 
-Find what the change breaks and what it makes the next change pay for.
-Prove each finding from the diff and put it in the report.
-Do not edit, stage, commit, push, or create issues during the review.
+Answer one question for the user: merge this, or wait.
+Do not change the code under review.
 
-Review from a context that did not author the change.
-If you authored or orchestrated it, arrange a fresh reviewer using [the review handoff](references/review-handoff.md).
-As the delegated reviewer, check the handoff's claims against the repository and do not delegate again.
+## Reviewers
 
-## Inspect
+Without a number, one reviewer reviews the change.
+If you wrote or orchestrated the change, that reviewer is a fresh subagent, not you.
 
-Read the repository instructions, the goal, plan, or handoff when given, and the exact diff:
-base and head, staged changes, or named files.
-Leave unrelated working-tree changes out.
-State the intended outcome from that evidence and mark any inference.
+With a number, start that many reviewers in parallel and give each a different perspective on this change.
+Choose the perspectives where a miss would cost the most here.
+Use the different models and harnesses your environment can reach before you start the same one twice.
+If fewer reviewers ran than asked, say how many and on what.
 
-For every changed signature, export, schema, config key, or default, trace its callers, consumers, and tests.
-Follow a call or data flow outside the diff when it bears on the change.
-For changed inputs, work through absent, empty, zero, negative, and oversized values where they apply.
-Derive their contract from the code, not only from the tests in the diff.
+Each reviewer uses its harness's own review skill or command when it has one.
+What to check is the reviewer's judgment; this skill does not list it.
 
-Run the repository's relevant read-only checks.
-Verify unfamiliar library behavior against the installed version's documentation.
-The scope is established when you can name the reviewed refs or files,
-every changed public name with its uses, the applicable boundary results, and the checks you ran.
+Brief each reviewer with the code, not your conclusion:
+the repository, the exact refs or pull request, what the change is meant to achieve, and its perspective.
+Leave out your opinion of the change and the verdict you expect.
+Ask for findings with file and line, and for no edits.
 
-## Judge
+If another agent started you as a reviewer, you are that reviewer:
+review the change yourself and start no one.
 
-- **Blocking:** A named input or caller fails, existing data is lost or misread,
-  or an error becomes indistinguishable from success.
-  A secret is exposed, or unchecked input crosses a trust boundary into a query, shell, path, or template.
-  Name the failing path.
-- **Important:** The change introduces a cost the next change must carry.
-  Callers need implementation knowledge,
-  or tests break on a behavior-preserving refactor because they assert private state, call order, or call counts.
-  New behavior has no test that fails without it in a layer the repository tests,
-  documentation or types become false, or a repository instruction is broken.
-  Name the concrete cost.
-- **Follow-up:** A defect or cost predating the change, or new behavior where the repository has no test layer.
-  Keep it outside the requested change.
+## Verdict
 
-Drop a claim without both a file line and a concrete failure or cost.
-For Blocking and Important findings, quote the changed line.
-Drop pure rename, reorder, and formatting notes when they have no failure,
-even if someone requested a separate formatting commit.
+The reviewers supply findings; the verdict is yours.
+Check each finding against the code before you pass it on, and drop what the code does not show.
 
-Apply Expert lenses requested by the user or handoff.
-They may add findings without changing the severities or the report format.
-Report a requested lens you could not access.
+Sort what remains into two kinds:
+
+- **Required:** the change should not merge without it.
+  Something breaks, data is lost or exposed, or the repair costs far more after the merge than before.
+  Name the case that fails.
+- **Optional:** worth doing, now or later, but no reason to wait.
+
+A finding whose failing case you cannot name is optional.
+A finding you would not act on yourself is noise; leave it out.
+
+Say **Merge** when nothing is required and **Wait** otherwise.
+A red required check, or something the merge depends on that you could not verify, also means Wait.
 
 ## Report
 
-Use this form so the author and the next review step can act on the same evidence:
+Lead with the verdict and the reason that decides it.
+Then list the required changes with file and line, the optional follow-ups as one short list,
+what you could not verify, and which reviewers ran.
 
-```markdown
-**Verdict:** <Review passed | Review passed with follow-ups | Changes required>
+## On a pull request
 
-**Bottom line:** <most important conclusion>
+Given a pull request, publish the review there in English, as one review:
 
-### Review context
+- One inline comment per required change, on the exact lines it concerns.
+  Say what fails and the smallest change that fixes it.
+  Anchor a failure outside the diff to the changed line that causes it.
+- The review body carries the verdict and every optional follow-up as one list.
+  Nothing optional goes inline.
 
-- **Outcome:** <what the change achieves>
-- **Decisions:** <implementation decisions taken; mark inferred ones>
-- **Review focus:** <where explicit reviewer feedback is valuable>
-- **Expert lenses:** <lenses invoked or unavailable; omit when none>
+Submit it as a comment.
+Approving, requesting changes, merging, and closing stay with the user.
 
-### Findings
-
-1. **[Blocking | Important] <finding>** — `<file:line>`
-   - **Impact:** <the failure or cost, with the quoted changed line>
-   - **Recommendation:** <smallest change that removes it>
-
-### Follow-ups
-
-- **<topic>** — `<file:line>`, <the failure or cost outside the current change>
-
-### Validation and confidence
-
-- **Checked:** <evidence actually inspected or run>
-- **Not verified:** <remaining evidence gaps>
-```
-
-Choose **Changes required** while a Blocking or Important finding remains,
-**Review passed with follow-ups** when only Follow-ups remain,
-and **Review passed** when there are no findings.
-Order findings by severity, then by how many callers they reach.
-Omit empty sections and say explicitly when there are no findings.
+In a later round, do not repeat comments the pull request already carries.
+Say which earlier required changes are resolved, then give the new verdict.

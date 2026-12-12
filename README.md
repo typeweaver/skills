@@ -15,7 +15,7 @@ tested.
 | Get an independent engineering recommendation                                         | [aurelius](skills/engineering/aurelius/SKILL.md)         |
 | Catch up on a plan, change, or delivery                                               | [summarize-it](skills/engineering/summarize-it/SKILL.md) |
 | Implement an agreed change                                                            | [craft-it](skills/engineering/craft-it/SKILL.md)         |
-| Review a change for concrete failures                                                 | [review-it](skills/engineering/review-it/SKILL.md)       |
+| Learn whether a change can merge or should wait                                       | [review-it](skills/engineering/review-it/SKILL.md)       |
 
 Every skill works on its own. Only `drive-it` calls other skills to run the
 full workflow. The [catalog below](#skill-catalog) covers the remaining skills.
@@ -137,8 +137,8 @@ each focused skill also works independently.
   structure before implementing it.
 - [craft-it](skills/engineering/craft-it/SKILL.md) — Implement an agreed code
   change.
-- [review-it](skills/engineering/review-it/SKILL.md) — Find failures in a
-  change and back them with evidence.
+- [review-it](skills/engineering/review-it/SKILL.md) — Review a change or pull
+  request and say whether to merge it or wait.
 - [conventional-commit](skills/engineering/conventional-commit/SKILL.md) — Split
   and describe commits from the diff.
 - [create-pull-request](skills/engineering/create-pull-request/SKILL.md) — Open

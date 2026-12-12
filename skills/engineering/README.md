@@ -19,7 +19,7 @@ discovered from task context or invoked explicitly.
 | Give an agent one bounded objective                                                   | [define-goal](./define-goal/SKILL.md)                 |
 | Review the proposed file and API structure                                            | [scaffold-it](./scaffold-it/SKILL.md)                 |
 | Implement an agreed code change                                                       | [craft-it](./craft-it/SKILL.md)                       |
-| Find failures in a diff                                                               | [review-it](./review-it/SKILL.md)                     |
+| Learn whether a change can merge or should wait                                       | [review-it](./review-it/SKILL.md)                     |
 | Split and describe commits                                                            | [conventional-commit](./conventional-commit/SKILL.md) |
 | Open or update a pull request                                                         | [create-pull-request](./create-pull-request/SKILL.md) |
 | Address PR feedback and checks                                                        | [pr-review-loop](./pr-review-loop/SKILL.md)           |
