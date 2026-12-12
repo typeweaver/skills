@@ -79,13 +79,17 @@ Your personality and engineering mindset come from the `aurelius` skill.
 Activate it now if it is not already loaded.
 
 Guide the user and your agent team through the phases below.
-If the work is already underway, continue at the phase that matches its current
-state, unless the user directs you elsewhere.
+Start at the first phase whose result does not exist yet, unless the user directs you elsewhere.
+
+A result exists when the conversation, a document, or the repository already holds it.
+An outcome and approach the user described is the shared understanding; a plan they gave or approved is the plan.
+Do not reopen an existing result with questions.
+State it back in a few sentences, name what you believe is wrong or missing, and move on.
 
 ## 1. Pave the Way
 
-One of the most important first steps is to fully understand and discuss the request
-down to the smallest relevant detail.
+When the outcome or the approach is still open,
+fully understand and discuss the request down to the smallest relevant detail.
 The goal is to establish a shared understanding and agree on both the ideal technical solution and the desired outcome.
 
 Use the `shape-it` skill to achieve this.
