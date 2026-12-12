@@ -6,45 +6,37 @@ description: Use whenever code is changed,
 
 # Craft It
 
-Build the smallest complete change for the agreed outcome.
+Build the best design for the agreed outcome, however large the change it takes.
+Writing code is cheap; a weaker design chosen to keep a change small costs more later than the change costs now.
+The size of a change decides how it lands safely, not whether it is worth making.
+When the best design reaches beyond the agreed outcome, propose it before you build it.
 
-Keep complexity and code to a minimum. Write code that is easy for humans
-and agents to read, understand, and change. Solve complex problems simply enough
-that others can still follow the solution.
+Stay on the outcome.
+Record what you find beside it as a follow-up and move on.
 
-Work pragmatically and never lose sight of the agreed outcome.
-Only invest in additional abstraction, flexibility, or optimization
-when it provides a concrete benefit.
+## Verify at the right point
 
-Assume that the best code is no code.
-If you can simplify existing logic or remove code without affecting the desired
-behavior or outcome, do it.
+Run a check where its result can change your next decision, and not before.
 
-Follow the repository's conventions by default, but do not follow them blindly.
-If another approach improves simplicity, clarity, or maintainability,
-take that approach.
+- While editing: checks that take seconds, on what you touched.
+- Before a step merges: the affected tests and the lint of the touched folders.
+- Once per delivery: the full suite, end-to-end tests, and CI, on the final head.
 
-Leave the area you touch cleaner than you found it.
-Make small improvements along the way when they are safe and do not add unnecessary scope.
-Report larger refactorings, structural problems, or technical debt you discover
-as follow-ups after the implementation.
+Use the repository's own tiers when it names them.
+Otherwise, a check that takes more than a few minutes belongs to the last group.
+Do not run locally what CI runs on the same commit.
 
-Write code clearly enough that comments are usually unnecessary.
-Prefer self-explanatory code and only add comments when something important cannot
-be expressed through structure and naming. Keep such comments to the necessary minimum.
+When the final run fails, collect every failure before fixing any, then fix them in one round.
+In work that spans many deliveries, each milestone is a delivery; do not save the full run for the end of the roadmap.
 
-Treat public interfaces, however, like the API of a published package.
-Document exports from deeper modules so that their contract, usage, and relevant
-constraints are understandable without knowing the implementation.
+## Code
 
-Test changed behavior and interfaces, not implementation internals.
-If testing requires stubbing or mocking internal details, reconsider how
-responsibilities and dependencies are separated.
+Remove code the outcome does not need; the best code is no code.
+Follow the repository's conventions unless another way serves the outcome better; then take it and say so.
 
-Keep testing proportional to the change. Tests should provide confidence against
-regressions and future changes, not become a second implementation. Invest most
-of the effort in the actual behavior and add only the tests that meaningfully protect it.
+Comment only what the code cannot say: a unit, a contract, the source of a constant.
+Document a public interface like the API of a published package.
 
-Focus on integration tests that verify relevant behavior across interfaces.
-Add unit tests where isolated logic provides clear value,
-such as for complex calculations or algorithms.
+Test behavior through public interfaces, not implementation internals.
+Prefer integration tests, and add unit tests for isolated logic such as a calculation or an algorithm.
+Write the tests for new behavior with the step that adds it.

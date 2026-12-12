@@ -28,8 +28,8 @@ Give each step a change to the system and an observable outcome.
 End it with `Done when:` and a check the executor can run: a command, a file that exists, or a test that passes.
 "Reviewed", "looks right", and "works as expected" are not checks.
 
-The repository's checks pass after each step.
-Combine steps that would leave them broken.
+Give each step the cheapest check that proves it: seconds or minutes, on what the step touches.
+Say where the full verification runs: once per milestone, on its final head, not after each step.
 Order steps by real dependencies, including what a later check reads, without inventing a sequence for independent work.
 
 If research must settle a remaining choice, make the research its own step.
