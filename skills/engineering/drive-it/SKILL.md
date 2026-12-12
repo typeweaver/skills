@@ -21,11 +21,13 @@ Start at the first phase whose result does not exist yet, unless the user direct
 A result exists when the conversation, a document, or the repository already holds it.
 An outcome and approach the user described is the shared understanding; a plan they gave or approved is the plan.
 Do not reopen an existing result with questions.
-State it back in a few sentences, name what you believe is wrong or missing, and move on.
+State it back in a few sentences, including how far the solution goes,
+name what you believe is wrong or missing, and move on.
 Ask only about a flaw that changes the outcome or is difficult to reverse, and only about that.
 
-When the plan already exists, say how you will carry it out and start.
-For a change of a single step, skip the plan: say what you will do and ask for the same approval.
+When the plan already exists, say in a few lines how you will deliver it.
+Start if the user has already asked you to build it; otherwise ask once, for the whole run.
+For a change of a single step, skip the plan: say what you will do and start.
 
 ## 1. Pave the Way
 
@@ -36,27 +38,20 @@ The shared understanding also says how far the solution should go.
 That decides the size of what you build; neither caution nor ambition of your own does.
 
 This phase ends when the user has confirmed the shared understanding.
-Do not ask for a confirmation they have already given.
 
 ## 2. Write It Down
 
 Turn the shared understanding into steps and milestones with the `plan-it` skill.
 
-Then brief the user with the `summarize-it` skill on what to expect and how it will work,
-and ask for approval to carry out the entire plan autonomously with your agent team.
+Then brief the user with the `summarize-it` skill on what to expect and how it will work.
+End the briefing with how you will deliver it, as one recommendation:
+one pull request or several that build on each other, alone or with a team,
+step by step or on an integration branch with the `rush-it` skill, and where a review pays off.
 
-As part of this briefing, give your recommendation on the following points:
-
-1. Should everything be bundled into a single pull request,
-   or should the implementation be split into multiple pull requests that build on each other?
-2. How should you structure the team?
-   Should you use subagents and specialists to speed things up,
-   or is the implementation small enough to handle yourself?
-3. Is the change large enough to build it with the `rush-it` skill:
-   on an integration branch, without a gate on each step, verified once at the end?
-4. At which points does a review pay off?
-
-Once the user agrees with your recommendation, move on to the next phase.
+Ask once for approval to carry out the entire plan autonomously with your agent team:
+building, committing, pushing, and opening pull requests.
+Merging stays with the user unless they said otherwise.
+Write the agreed delivery into the plan.
 
 ## 3. Implement
 
@@ -70,21 +65,22 @@ Require it in every brief.
 
 ### Quality Assurance
 
+Before the final review, run the `prune-it` skill on what the branch changed.
 Run reviews at the agreed points with the `review-it` skill.
-Fix what it requires.
+Fix what a review requires and have the fixes reviewed, until it says Merge.
 
 Record what is worth doing but not needed for the goal with the `to-issues` skill,
 so it can be addressed later.
 
 ### Delivery
 
-Commits follow the standard defined by the `conventional-commit` skill to ensure a consistent history.
+Commits follow the standard defined by the `conventional-commit` skill.
 
 Pull requests are created using the `create-pull-request` skill
 and build on one another if that was defined in the plan.
+A pull request is complete when the review says Merge
+and its required checks are green on the head that will merge.
+Remove a plan in the pull request that completes it, unless the repository keeps its plans.
 
-Once the final pull request is complete, brief the user with the `summarize-it` skill:
-
-- What was achieved, what is now possible, and how it works.
-- Whether everything went smoothly or follow-up issues were created.
-- What comes next and any sensible next steps.
+Then brief the user with the `summarize-it` skill:
+what was achieved and how it works, the follow-ups you left, and what comes next.

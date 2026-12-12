@@ -19,7 +19,8 @@ A comment that calls something intentional is a claim about the past; check whet
 - The same thing built twice; wrappers and layers with a single user; code that nothing reaches.
 - Escapes from the type system, and workarounds marked temporary.
 - Tests that mirror the implementation or repeat each other.
-- Rules in agent instructions and docs that no longer hold or change nothing.
+- Rules in agent instructions and docs that no longer hold, change nothing, or restate what a check enforces.
+- Gates that repeat on every step what one run at the end would show.
 
 These are the usual kinds, not the limit.
 Follow what this repository shows you.
@@ -31,7 +32,8 @@ What the verification cannot see needs proof from the code.
 Remove a safeguard, fallback, or shim only when the code shows its case cannot arise;
 one that guards stored data, outside input, or deployed clients goes in the report.
 Remove a test only when another still covers the behavior.
-Report rules in agent instructions instead of removing them.
+Report rules and gates in agent instructions instead of removing them,
+and name the lint, type, or test that could carry a rule in place of its prose.
 
 Remove without a trace: no comment about the removal, no alias kept for safety.
 The comments that remain state a fact the code cannot.

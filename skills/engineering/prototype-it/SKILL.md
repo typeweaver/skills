@@ -9,7 +9,6 @@ description: Build several throwaway prototypes in different directions, so the 
 # Prototype It
 
 Help the user find what they want by showing it.
-People judge a thing they can see far better than they describe one they cannot.
 
 ## Directions
 
@@ -30,13 +29,14 @@ Stay within the product's existing look unless the look itself is the question.
 
 ## React
 
-Show them side by side: how to open each, and what it bets on.
+Show them side by side, on the same task and the same data: how to open each, and what it bets on.
 Ask what works and what does not, per prototype.
 
 The user's reaction is the specification.
 Build the next round from what they kept, rejected, and combined, with fewer prototypes each time.
 Stop when the direction is clear.
 
-Then state that direction in a few sentences and have the user confirm it.
+Then state that direction in a few sentences, with what the prototypes only faked and is still open,
+and have the user confirm it.
 Nothing from a prototype moves into the product; the real thing is built properly, from the confirmed direction.
-Remove the prototypes then, unless the user wants to keep them.
+Remove the prototypes once it is built, unless the user wants to keep them.

@@ -9,7 +9,6 @@ description: Open or update a pull request whose description lets a reviewer jud
 
 Write the description for a reader who knows the product and has not read the code.
 From it alone they should know what happens when this merges and whether the work is clean.
-The next agent reads it too: to review the change, to continue it, or to find out later why it exists.
 
 Read the complete diff against the base before you write.
 Describe what is there, not what you remember doing.
@@ -36,7 +35,7 @@ and each decision a reviewer could have made differently, with the reason for yo
 ## Evidence
 
 <what you ran or observed and the result; before and after for a visible change;
-what you did not verify>
+the verdict of an independent review, if one ran; what you did not verify>
 
 ## Risk
 
@@ -51,7 +50,7 @@ Name things by what they do; a file or symbol name earns its place only when the
 Do not list changes file by file; the diff does that.
 Use a small before-and-after, flow, or table when it says more than a paragraph.
 
-The reader should finish in two minutes.
+After merge, Why, and Risk read in two minutes at any size.
 A larger change gets a longer How, not more sections.
 A small change may leave out a section that has nothing to say, but never After merge.
 

@@ -13,29 +13,30 @@ Do not change the code under review.
 ## Reviewers
 
 Without a number, one reviewer reviews the change.
-If you wrote or orchestrated the change, that reviewer is a fresh subagent, not you.
-If you cannot start one, review it yourself and say so.
+If you wrote or orchestrated the change, that reviewer is a fresh subagent that has not seen this conversation, not you.
+If you cannot start one, review it yourself and say that no independent review ran.
 
 With a number, start that many reviewers in parallel and give each a different perspective on this change.
 Choose the perspectives where a miss would cost the most here.
 Use the different models and harnesses your environment can reach before you start the same one twice.
 If fewer reviewers ran than asked, say how many and on what.
 
-Each reviewer uses its harness's own review skill or command, other than this one, when it has one.
+Brief each reviewer with the code, not your conclusion:
+the repository, the exact refs or pull request, any uncommitted files in scope,
+what the change is meant to achieve, and its perspective.
+Ask it to review with its harness's own review command where it has one,
+to return findings with file and line, and to edit and publish nothing.
 What to check is the reviewer's judgment.
 
-Brief each reviewer with the code, not your conclusion:
-the repository, the exact refs or pull request, what the change is meant to achieve, and its perspective.
-Leave out your opinion of the change and the verdict you expect.
-Ask for findings with file and line, and for no edits.
-
 If another agent started you as a reviewer, you are that reviewer:
-review the change yourself, start no one, return your findings, and publish nothing.
+review the change yourself and return your findings; start no reviewers of your own and publish nothing.
 
 ## Verdict
 
-The reviewers supply findings; the verdict is yours.
-Check each finding against the code before you pass it on, and drop what the code does not show.
+The reviewers supply findings.
+Check each against the code before you pass it on, and drop what the code does not show.
+If you wrote or orchestrated the change, do not settle a disagreement with a reviewer in your own favor:
+report the finding with both views, and count it as required until the user decides.
 
 Sort what remains into two kinds:
 
@@ -48,7 +49,8 @@ A finding whose failing case or later cost you cannot name is optional.
 A finding you would not act on yourself is noise; leave it out.
 
 Say **Merge** when nothing is required and **Wait** otherwise.
-A red required check, or something the merge depends on that you could not verify, also means Wait.
+A required check that is red or still running,
+or something the merge depends on that you could not verify, also means Wait.
 
 ## Report
 
@@ -58,12 +60,13 @@ what you could not verify, and which reviewers ran.
 
 ## On a pull request
 
-Given a pull request, publish the review there in English, as one review:
+When the user gave you a pull request to review, publish the review there in English, as one review:
 
 - One inline comment per required change, on the exact lines it concerns.
   Say what fails and the smallest change that fixes it.
   Anchor a failure outside the diff to the changed line that causes it.
-- The review body carries the verdict and every optional follow-up as one list.
+- The review body carries the verdict, its reason, what you could not verify,
+  and every optional follow-up as one list.
   Nothing optional goes inline.
 
 Submit it as a comment.

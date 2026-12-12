@@ -21,8 +21,9 @@ Ask before other external actions.
 Read every new review comment and verdict, the state of every check, and whether the branch needs updating.
 Repeat after every push or reply.
 
-Implement a review comment by default,
-verify the change, commit in Conventional Commits format, push, and resolve the thread.
+Implement a review comment by default; when the code shows it is wrong, answer with the lines that show it.
+Work all open comments and red checks of a pass together:
+verify the changes, commit in Conventional Commits format, push once, and resolve the threads.
 A list of optional follow-ups is not a request; leave it unless the user asks for it.
 
 - If two readings would lead to different changes,
@@ -44,9 +45,9 @@ Describe what a sensitive value identifies instead of pasting it.
 
 ## Keep the branch mergeable
 
-Update the PR branch from the remote default branch when needed,
+Update the PR branch from its base branch when needed,
 following the repository's contributing guide, instructions, or earlier branch updates.
-If none sets a convention, merge the default branch into the PR branch.
+If none sets a convention, merge the base branch into the PR branch.
 
 If the convention is rebase, push with `--force-with-lease`, never a plain `--force`.
 Resolve conflicts using the intent of the commit or pull request that introduced each side.

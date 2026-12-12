@@ -30,7 +30,6 @@ Scale it to the work; a one-line change needs a sentence, not a diagram.
 
 ## Keep it short
 
-The reader takes it in at a glance and in one read.
 Leave out file names, the steps you took, and whatever the reader would not repeat to a colleague.
 Point to the plan, the pull request, or the diff for the rest.
 
