@@ -34,7 +34,8 @@ Then ask the user to decide.
 For a red required check, read the failing job's log, reproduce the failure locally, and fix it.
 Repeat until the check is green or a decision or authorization blocks the work.
 
-Run the checks CI runs or the repository documents before every push, and fix what they report.
+Before a push, run the cheap checks for what you changed and fix what they report.
+Leave the full suite to CI; do not run locally what it runs on the same commit.
 
 Before sharing replies, reports, diffs, or copied logs,
 check for credentials, tokens, private keys, `.env` contents, and unpublished internal hostnames.

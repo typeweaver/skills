@@ -39,15 +39,17 @@ milestones, or a plan this one continues.>
 
 - [ ] 1. **<Step title: the change to the system>**
   - **Outcome:** <State that will exist when this step is complete.>
-  - **Done when:** <Command to run, file that exists, or test that passes, and
-    the repository's checks pass.>
+  - **Done when:** <The cheapest command, file that exists, or test that passes
+    and proves this step.>
 - [ ] 2. **<Step title: the change to the system>**
   - **Outcome:** <State that will exist when this step is complete.>
-  - **Done when:** <Command to run, file that exists, or test that passes, and
-    the repository's checks pass.>
+  - **Done when:** <The cheapest command, file that exists, or test that passes
+    and proves this step.>
 
 ## Final validation
 
+- <The full verification, run once on the final head: full suite, end-to-end
+  tests, CI>
 - <Behavior check, regression check, or the document or operational setting this
   change makes false>
 
