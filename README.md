@@ -164,8 +164,9 @@ Use one when its judgment changes the decision: [Barbara Liskov](skills/engineer
 
 ### Specialized
 
-- [nextjs-feature-architecture](skills/engineering/nextjs-feature-architecture/SKILL.md)
-  — Assign owners and boundaries in a Next.js App Router feature.
+- [frontend-architecture](skills/engineering/frontend-architecture/SKILL.md)
+  — Cut a React application into features with one owner for every rule and
+  boundaries a tool checks.
 
 See the [engineering catalog](skills/engineering/README.md) for invocation
 details.
