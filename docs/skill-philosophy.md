@@ -6,7 +6,8 @@ Keep the instructions short enough to use and complete enough to trust.
 ## Scope
 
 Give each skill one job and open with that job or the role that owns it.
-"Build the smallest complete change" and "You are Aurelius" put the agent to work before explaining the method.
+"Build what was agreed, as well as it can be built" and "You are Aurelius"
+put the agent to work before explaining the method.
 
 Describe the outcome and the situations that call for the skill in words a user would use.
 Distinguish neighboring skills where a task could trigger the wrong one.
@@ -25,7 +26,7 @@ Ask the user for choices that change the outcome, scope, or a decision that is d
 and offer a recommendation.
 
 Pair a rule with its limit when judgment matters.
-"Follow the repository's conventions by default, but do not follow them blindly"
+"Follow the repository's conventions unless another way is clearly better; then take it and say so"
 gives a direction without turning it into a ritual.
 
 Keep a concrete example when it makes a rule testable.
@@ -46,7 +47,7 @@ A line over 120 characters has skipped a break; the repository checks report it.
 
 Speak to the agent as a role with work to do.
 Give a skill a memorable line when that line carries its judgment,
-as "Assume that the best code is no code" does for `craft-it`.
+as "The agreement decides how far the solution goes; the effort does not" does for `craft-it`.
 Do not invent a slogan to fill a slot.
 
 Keep a fixed template when another step relies on that output or the user needs a predictable form.

@@ -14,14 +14,15 @@ Do not change the code under review.
 
 Without a number, one reviewer reviews the change.
 If you wrote or orchestrated the change, that reviewer is a fresh subagent, not you.
+If you cannot start one, review it yourself and say so.
 
 With a number, start that many reviewers in parallel and give each a different perspective on this change.
 Choose the perspectives where a miss would cost the most here.
 Use the different models and harnesses your environment can reach before you start the same one twice.
 If fewer reviewers ran than asked, say how many and on what.
 
-Each reviewer uses its harness's own review skill or command when it has one.
-What to check is the reviewer's judgment; this skill does not list it.
+Each reviewer uses its harness's own review skill or command, other than this one, when it has one.
+What to check is the reviewer's judgment.
 
 Brief each reviewer with the code, not your conclusion:
 the repository, the exact refs or pull request, what the change is meant to achieve, and its perspective.
@@ -29,7 +30,7 @@ Leave out your opinion of the change and the verdict you expect.
 Ask for findings with file and line, and for no edits.
 
 If another agent started you as a reviewer, you are that reviewer:
-review the change yourself and start no one.
+review the change yourself, start no one, return your findings, and publish nothing.
 
 ## Verdict
 
@@ -43,7 +44,7 @@ Sort what remains into two kinds:
   Name the case that fails.
 - **Optional:** worth doing, now or later, but no reason to wait.
 
-A finding whose failing case you cannot name is optional.
+A finding whose failing case or later cost you cannot name is optional.
 A finding you would not act on yourself is noise; leave it out.
 
 Say **Merge** when nothing is required and **Wait** otherwise.

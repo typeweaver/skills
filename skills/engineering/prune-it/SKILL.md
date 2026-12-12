@@ -10,7 +10,7 @@ description: Find and remove what a codebase has collected without needing it,
 
 Find what the codebase carries without needing it, and remove it.
 Judge each piece by whether you would write it today, not by the fact that it is there.
-A comment that calls something intentional is a claim about the past, not a reason to keep it.
+A comment that calls something intentional is a claim about the past; check whether its reason still holds.
 
 ## What grows
 
@@ -27,6 +27,11 @@ Follow what this repository shows you.
 ## How to cut
 
 Behavior stays the same, and the repository's verification proves it: run it once, on the result.
+What the verification cannot see needs proof from the code.
+Remove a safeguard, fallback, or shim only when the code shows its case cannot arise;
+one that guards stored data, outside input, or deployed clients goes in the report.
+Remove a test only when another still covers the behavior.
+Report rules in agent instructions instead of removing them.
 
 Remove without a trace: no comment about the removal, no alias kept for safety.
 The comments that remain state a fact the code cannot.

@@ -23,8 +23,8 @@ A skill sentence the agent would follow if the sentence were deleted.
 _Avoid_: filler, redundancy
 
 **Shared understanding**:
-The confirmed summary of outcome, boundaries, and next artifact after
-`shape-it`.
+The outcome, boundaries, and reach of the solution that the user stated or
+confirmed, usually after `shape-it`.
 _Avoid_: recap, notes, takeaways
 
 **Glossary**:

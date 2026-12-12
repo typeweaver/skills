@@ -23,6 +23,7 @@ Repeat after every push or reply.
 
 Implement a review comment by default,
 verify the change, commit in Conventional Commits format, push, and resolve the thread.
+A list of optional follow-ups is not a request; leave it unless the user asks for it.
 
 - If two readings would lead to different changes,
   ask on the thread which the reviewer means and say which you recommend.
@@ -35,7 +36,7 @@ For a red required check, read the failing job's log, reproduce the failure loca
 Repeat until the check is green or a decision or authorization blocks the work.
 
 Before a push, run the cheap checks for what you changed and fix what they report.
-Leave the full suite to CI; do not run locally what it runs on the same commit.
+Leave the full suite to CI when it runs on the same commit.
 
 Before sharing replies, reports, diffs, or copied logs,
 check for credentials, tokens, private keys, `.env` contents, and unpublished internal hostnames.

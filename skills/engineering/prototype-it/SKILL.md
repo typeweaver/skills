@@ -13,7 +13,8 @@ People judge a thing they can see far better than they describe one they cannot.
 
 ## Directions
 
-Build three prototypes unless the user gave another number, each by its own subagent, in parallel.
+Build three prototypes unless the user gave another number,
+each by its own subagent and in parallel where you can start them.
 
 Give each a different direction, not a variation of the same one.
 They should disagree about something that matters: the layout, the flow, the way it is operated.
@@ -38,3 +39,4 @@ Stop when the direction is clear.
 
 Then state that direction in a few sentences and have the user confirm it.
 Nothing from a prototype moves into the product; the real thing is built properly, from the confirmed direction.
+Remove the prototypes then, unless the user wants to keep them.

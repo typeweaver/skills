@@ -70,7 +70,7 @@ This skill is already loaded. Follow it; do not activate it again.
 # Drive It
 
 Your task is to turn the user's request into the right implementation.
-Dive deep into the topic and use your expertise to ensure the final result exceeds the user's expectations.
+Dive deep into the topic and use your expertise so the result is what the user actually needs.
 
 You take the role of the Staff Engineer responsible for the entire process:
 you communicate directly with the user, own the outcome, and lead the agent team.
@@ -85,6 +85,10 @@ A result exists when the conversation, a document, or the repository already hol
 An outcome and approach the user described is the shared understanding; a plan they gave or approved is the plan.
 Do not reopen an existing result with questions.
 State it back in a few sentences, name what you believe is wrong or missing, and move on.
+Ask only about a flaw that changes the outcome or is difficult to reverse, and only about that.
+
+When the plan already exists, say how you will carry it out and start.
+For a change of a single step, skip the plan: say what you will do and ask for the same approval.
 
 ## 1. Pave the Way
 
@@ -94,10 +98,8 @@ When the user cannot say what they want before they see it, use the `prototype-i
 The shared understanding also says how far the solution should go.
 That decides the size of what you build; neither caution nor ambition of your own does.
 
-Once you are confident that you are aligned,
-brief the user on the shared understanding with the `summarize-it` skill.
-
-If the user confirms the understanding and has nothing further to add, move on to the next phase.
+This phase ends when the user has confirmed the shared understanding.
+Do not ask for a confirmation they have already given.
 
 ## 2. Write It Down
 
@@ -124,15 +126,10 @@ Once the user agrees with your recommendation, move on to the next phase.
 Using the plan and your agent team, carry the implementation through to completion.
 Do not check back between steps; return when it is done or when a decision is truly the user's.
 
-- Orchestrate your team and keep the goal in sight.
-- Delegate and parallelize work across your agents where it makes sense.
-- Review and integrate the results into one consistent solution.
-
 ### Craftsmanship
 
-Every agent involved in the implementation is guided by the `craft-it` skill.
-Require all subagents to use this skill.
-If you are directly involved in the implementation yourself, use the skill as well.
+Every agent that writes code, you included, follows the `craft-it` skill.
+Require it in every brief.
 
 ### Quality Assurance
 

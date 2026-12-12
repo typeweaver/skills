@@ -23,10 +23,10 @@ Include the risks and shortcuts; a briefing that hides them is wrong, however cl
 
 ## Show it
 
-Show before you tell.
+Show the whole before you describe the parts.
 Use the most visual form your environment offers:
 a rendered diagram or page where one can be shown, otherwise a sketch in text.
-A picture of the whole comes before words about the parts.
+Scale it to the work; a one-line change needs a sentence, not a diagram.
 
 ## Keep it short
 

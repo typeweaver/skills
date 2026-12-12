@@ -53,6 +53,7 @@ Use a small before-and-after, flow, or table when it says more than a paragraph.
 
 The reader should finish in two minutes.
 A larger change gets a longer How, not more sections.
+A small change may leave out a section that has nothing to say, but never After merge.
 
 When the repository has its own pull request template, use it and fit this content into it.
 
