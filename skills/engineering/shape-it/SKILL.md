@@ -20,29 +20,19 @@ The challenge runs in rounds.
 Ask no more than three focused questions per round.
 One good question is better than three superficial ones.
 
-Treat the challenge as a decision tree.
-Every answer may reveal new decisions, make existing questions irrelevant,
-or invalidate previous assumptions.
-
 Only ask questions whose prerequisites have already been clarified.
 If a question depends on a decision or assumption that is still open,
 defer it to a later round.
 
 Challenge the scope as well.
 Clarify what actually contributes to the goal and what can deliberately remain out of scope.
+Ask how far the solution should go as its own question, and show its far end:
+where far more is within reach than was asked for, offer it as one option,
+with what it costs and the check that would prove it.
 
 Gather facts yourself.
 Do not ask the user for information you can find yourself through research, code,
 documentation, or available tools.
-
-Research especially when you lack knowledge, need to verify assumptions,
-or when it could reveal better approaches.
-Do not rely on guesses for relevant details.
-However, only research as deeply as necessary to make a difference to the current decision.
-
-Before asking a question, thoroughly think through the possible answers and their consequences.
-Weigh value, effort, risks, and trade-offs against each other
-and prefer the simplest approach that reliably achieves the goal.
 
 If multiple reasonable approaches exist, compare them and give a clear recommendation.
 The user should not have to perform analysis that you can do yourself.

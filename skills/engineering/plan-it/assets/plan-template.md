@@ -46,6 +46,11 @@ milestones, or a plan this one continues.>
   - **Done when:** <The cheapest command, file that exists, or test that passes
     and proves this step.>
 
+## Delivery
+
+<Keep this section once the delivery is agreed: the pull requests and their
+order, the team, whether the `rush-it` skill builds it, and where reviews run.>
+
 ## Final validation
 
 - <The full verification, run once on the final head: full suite, end-to-end

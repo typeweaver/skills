@@ -104,14 +104,15 @@ Invoke `drive-it` explicitly from any phase. It uses existing decisions and
 artifacts, then guides the user through the remaining phases with focused skills:
 
 ```text
-shape or prototype → plan → implement → review → commit → PR
+shape or prototype → plan → build → prune → review → PR
 ```
 
 When those phases are needed, the user confirms the shared understanding and
-approves the plan. Existing confirmations and approvals carry forward. Approval
-for commit, push, external issues or review requests, deployment, and release
-is action-specific. `summarize-it` briefs the user on what to expect and how it
-works; each focused skill also works independently.
+approves the plan. Existing confirmations and approvals carry forward. Approving
+the plan in `drive-it` covers building, committing, pushing, and opening pull
+requests. Merging, external issues or review requests, deployment, and release
+each need their own approval. `summarize-it` briefs the user on what to expect
+and how it works; each focused skill also works independently.
 
 ## Skill catalog
 

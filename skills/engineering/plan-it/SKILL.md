@@ -38,7 +38,8 @@ Name the decision it unlocks and the observation that settles it.
 For work across several layers, build one narrow working path through them before expanding it.
 Use expand-contract when a mechanical change is too wide to slice by case.
 
-When outcomes can ship independently, write a roadmap and one plan per milestone.
+When outcomes can ship independently, write a roadmap and plan the next milestone in detail;
+later milestones stay at roadmap level until their turn.
 Keep shared context in the roadmap and enough context in each milestone plan to execute it without reading its siblings.
 Link the related plans.
 
@@ -52,6 +53,8 @@ Otherwise write under `docs/plans/` using [the plan template](assets/plan-templa
 
 Leave workflow actions such as creating a branch, committing, and opening a pull request
 out of the implementation steps.
+Once the delivery is agreed, record it in its own section:
+the pull requests and their order, the team, whether the `rush-it` skill builds it, and where reviews run.
 Point to sensitive information
 instead of copying secrets, personal data, or unpublished internal hostnames into the plan.
 
@@ -59,5 +62,5 @@ Check that every step has a runnable completion check
 and every reference the executor needs is available outside this conversation.
 Report the plan path, outcome, approach, and each open risk with the step or decision it affects.
 
-Hand the plan back and wait; begin implementation only when the user authorizes it.
-The `drive-it` skill requires that approval after the plan briefing.
+Hand the plan back.
+This skill does not authorize implementing it.
