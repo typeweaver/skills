@@ -1,80 +1,69 @@
 ---
 name: create-pull-request
-description: Open or update a pull request for a finished branch.
-  Use when asked to put completed work up for review.
+description: Open or update a pull request whose description lets a reviewer judge the change without reading the code.
+  Use when asked to put work up for review or to write or refresh a pull request description.
   Not for reviewing a diff, addressing review comments, or committing work.
 ---
 
 # Create Pull Request
 
-Your task is to present one finished change so a reviewer can judge it from the pull request alone.
-Write the title, description, and comments in English.
-Hand the pull request back for a human to merge.
-Do not merge it yourself.
+Write the description for a reader who knows the product and has not read the code.
+From it alone they should know what happens when this merges and whether the work is clean.
+The next agent reads it too: to review the change, to continue it, or to find out later why it exists.
 
-## Before publication
-
-Read the complete diff against the target branch and the repository's instructions.
-Every hunk should support the one outcome the PR will state.
-If you find debug output, an unrelated edit, or a comment narrating change history,
-report it and ask whether to drop or separate it.
-Do not amend or rewrite an existing commit unless asked.
-
-Run the checks CI runs or the verification commands the repository documents.
-Report the results you saw, including failures.
-
-Before pushing, scan the diff and the title, description, and comments you will publish
-for credentials, tokens, private keys, `.env` contents, and internal hostnames the repository does not already publish.
-If you find any, stop and report them instead of pushing.
-
-## Publication
-
-Use a Conventional Commits title: `<type>(<scope>): <description>`.
-For one commit, use its subject.
-For several, write the subject that covers them all, using the type and scope those commits support.
-
-Once authorized to publish, push the branch and update its existing pull request, or open one if none exists.
-Post only comments the pull request does not already carry.
-Request the reviewer the user named through the platform's review-request mechanism.
-If none was named and the pull request has no reviewer,
-ask once who should review, unless an orchestrating workflow defers the choice.
-
-Check that the published title, description, and diff agree and that any review request registered.
-Report the pull request link and follow-up work you found.
-Keep that follow-up work out of this pull request, and create external issues only when authorized to do so.
+Read the complete diff against the base before you write.
+Describe what is there, not what you remember doing.
 
 ## Description
 
-Use this form so the reviewer can find the outcome, the change, and the evidence
-without reconstructing the conversation:
+Use these sections, in this order, in English:
 
 ```markdown
-### Summary
+## After merge
 
-<why the change exists and the outcome it provides>
+<what is different once this is merged: for users, for operators, for other developers;
+include what deploys, migrates, or cannot be undone>
 
-### Changes
+## Why
 
-- <behavior or decision changed, at the level a reviewer judges it; not a
-  file-by-file narration>
+<the problem or goal in one or two sentences, with a link to the issue or plan>
 
-### Validation
+## How
 
-- <check you ran, with the result you saw; omit a check you did not run and
-  do not report a failed check as passed>
+<the shape of the solution in plain language,
+and each decision a reviewer could have made differently, with the reason for yours>
 
-### Related
+## Evidence
 
-- <issue, plan, or specification; omit this section when empty>
+<what you ran or observed and the result; before and after for a visible change;
+what you did not verify>
+
+## Risk
+
+<what could go wrong, how it would show, and how to undo it>
+
+## Follow-ups
+
+<work deliberately left out, with links; omit when empty>
 ```
 
-Keep the whole description under about 150 words.
-Analysis, rejected alternatives, and the reasoning behind each finding
-belong in the diff, a plan file, or a comment a reviewer asked for.
+Name things by what they do; a file or symbol name earns its place only when the reader must find it.
+Do not list changes file by file; the diff does that.
+Use a small before-and-after, flow, or table when it says more than a paragraph.
 
-## Comments
+The reader should finish in two minutes.
+A larger change gets a longer How, not more sections.
 
-Post one comment when the diff contains a decision a reviewer could reasonably have made another way:
-name the decision, why you chose it, and what you want confirmed.
-Post one comment naming the reading order when starting in the wrong file would make a reviewer backtrack.
-If neither applies, post nothing.
+When the repository has its own pull request template, use it and fit this content into it.
+
+## Publish
+
+Use a Conventional Commits title: `<type>(<scope>): <description>`.
+
+Before you push, look through the diff and the description
+for credentials, tokens, private keys, and hostnames the repository does not already publish.
+If you find one, stop and report it.
+
+When the branch changes after the pull request is open, update the description so it stays true.
+
+Opening a pull request does not authorize merging it.
