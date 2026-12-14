@@ -46,16 +46,20 @@ A harness-specific representation of an agent, used where the harness supports
 custom agents.
 _Avoid_: wrapper, shim
 
-**Expert lens**:
-An `ask-*` skill that judges one decision through a named engineer's
-principles without replacing the active workflow.
-_Avoid_: expert perspective, persona, specialist agent
+**Decision**:
+A choice a competent engineer could have made differently. It is reported as
+what was to decide, the options, the choice, the reason, and who made it.
+_Avoid_: rationale, justification, note
+
+**Accepted debt**:
+A shortcut or deferral a plan takes knowingly and the user approved, recorded
+as an issue with `to-issues`.
+_Avoid_: TODO, backlog item, tech-debt ticket
 
 ## Relationships
 
 - A **Skill** is **Model-invoked** or **User-only**
 - An **Orchestrator** is a **User-only** **Skill**
-- An **Expert lens** is a **Model-invoked** **Skill**
 - `drive-it` is the **Orchestrator** in this repository
 - The **Glossary** defines terms used by **Skills**; it does not hold their
   procedures

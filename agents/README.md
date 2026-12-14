@@ -6,8 +6,8 @@ must not duplicate skill procedures.
 ## aurelius-drive
 
 An explicitly selected primary agent that takes an idea to a production-ready
-pull request or picks up the workflow at any phase. It adopts `aurelius` and
-runs the user-only `drive-it` workflow.
+pull request or picks up the workflow at any phase. It runs the user-only
+`drive-it` workflow.
 
 - [Claude Code adapter](aurelius-drive/claude.md)
 - [Codex profile](aurelius-drive/codex-profile.toml)
@@ -35,8 +35,7 @@ prompt can describe an idea, a finished plan, or later work to continue.
 
 `agents/<name>/agent.yaml` declares `preload`, a top-level list of repository
 skill names the agent must have at session start. Use it for any skill the
-agent needs as startup context, including a model-invokable session stance such
-as `aurelius`. An ordinary on-demand skill that the agent can discover and
+agent needs as startup context. An ordinary on-demand skill that the agent can discover and
 activate from task context stays on the Skill tool. The generator resolves each
 name from its canonical `skills/<bucket>/<name>/SKILL.md` and inlines the body
 into every adapter as startup context:
@@ -68,9 +67,8 @@ adapters with their source. Other skills remain available on demand.
 
 ## review-it
 
-A fresh, read-only subagent that loads the `review-it` skill, activates a
-requested Expert lens when available, and returns its findings to the
-orchestrating agent.
+A fresh, read-only subagent that loads the `review-it` skill and returns its
+findings to the orchestrating agent.
 
 - [Codex adapter](review-it/codex.toml)
 - [Claude Code adapter](review-it/claude.md)

@@ -45,10 +45,7 @@ const aureliusDrive = (): AgentSpec =>
       read("agents/aurelius-drive/agent.yaml"),
       "aurelius-drive",
       read("agents/aurelius-drive/instructions.md"),
-      new Map([
-        ["aurelius", read("skills/engineering/aurelius/SKILL.md")],
-        ["drive-it", read("skills/engineering/drive-it/SKILL.md")],
-      ]),
+      new Map([["drive-it", read("skills/engineering/drive-it/SKILL.md")]]),
     ),
   );
 
@@ -154,21 +151,19 @@ it("aurelius-drive inlines its preload on Claude with no native skills or initia
   const out = renderClaudeCode(aureliusDrive());
   assert.notMatch(out, /^skills:/mu);
   assert.notMatch(out, /initialPrompt/u);
-  assert.match(out, /<!-- BEGIN preloaded skill: aurelius -->/u);
   assert.match(out, /<!-- BEGIN preloaded skill: drive-it -->/u);
 });
 
-it("aurelius-drive inlines canonical aurelius and drive-it content on opencode and codex", () => {
+it("aurelius-drive inlines canonical drive-it content on opencode and codex", () => {
   const current = aureliusDrive();
   const opencode = renderOpencode(current);
   const codex = developerInstructions(renderCodexProfile(current));
   for (const out of [opencode, codex]) {
-    assert.match(out, /<!-- BEGIN preloaded skill: aurelius -->/u);
     assert.match(out, /<!-- BEGIN preloaded skill: drive-it -->/u);
     for (const skill of current.preload) {
       assert.isTrue(out.includes(skill.instructions));
     }
-    assert.notMatch(out, /^---\nname: aurelius/mu);
+    assert.notMatch(out, /^---\nname: drive-it/mu);
   }
 });
 

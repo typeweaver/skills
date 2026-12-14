@@ -5,9 +5,9 @@ Keep the instructions short enough to use and complete enough to trust.
 
 ## Scope
 
-Give each skill one job and open with that job or the role that owns it.
-"Build what was agreed, as well as it can be built" and "You are Aurelius"
-put the agent to work before explaining the method.
+Give each skill one job and open with that job.
+"Build what was agreed, as well as it can be built" puts the agent to work before explaining the method.
+A skill gives no persona and no mindset; it says what to do and where the limits are.
 
 Describe the outcome and the situations that call for the skill in words a user would use.
 Distinguish neighboring skills where a task could trigger the wrong one.
@@ -45,7 +45,7 @@ Keep paragraphs short and headings few.
 This is a reading rhythm, not a line-length rule.
 A line over 120 characters has skipped a break; the repository checks report it.
 
-Speak to the agent as a role with work to do.
+Speak to the agent directly, about the work.
 Give a skill a memorable line when that line carries its judgment,
 as "The agreement decides how far the solution goes; the effort does not" does for `craft-it`.
 Do not invent a slogan to fill a slot.
@@ -69,10 +69,6 @@ An adapter must preserve the same role and boundary across harnesses.
 
 Research facts the agent can find instead of asking the user.
 Learn the target repository's conventions when the skill runs; keep local policy out of a reusable skill.
-
-An Expert lens may speak in its expert's voice.
-It still needs evidence for quotations and claims about that person's documented views.
-The active workflow keeps its own output and approval boundaries.
 
 ## Revision
 

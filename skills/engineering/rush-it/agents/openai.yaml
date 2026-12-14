@@ -1,4 +1,0 @@
-interface:
-  display_name: "Rush It"
-  short_description: "Build a large change fast on an integration branch, verified once at the end"
-  default_prompt: "Use $rush-it to build this agreed change on an integration branch and verify it once at the end."
