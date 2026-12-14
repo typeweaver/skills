@@ -98,13 +98,18 @@ const restoreReceipt = (roots: RootPaths, previous: string | null): void => {
 const rollbackEntry = (roots: RootPaths, entry: JournalEntry): void => {
   const target = resolveInRoot(roots, entry.root, entry.relativePath);
   const backup = resolveInRoot(roots, entry.root, entry.backupRelativePath);
-  if (entry.temporaryRelativePath !== undefined) {
-    removeEntry(resolveInRoot(roots, entry.root, entry.temporaryRelativePath));
+  const temporary =
+    entry.temporaryRelativePath === undefined
+      ? undefined
+      : resolveInRoot(roots, entry.root, entry.temporaryRelativePath);
+  const neverMovedIntoPlace = temporary !== undefined && lstatIfPresent(temporary) !== undefined;
+  if (temporary !== undefined) {
+    removeEntry(temporary);
   }
   if (lstatIfPresent(backup) !== undefined) {
     removeEntry(target);
     renameSync(backup, target);
-  } else if (!entry.hadOriginal) {
+  } else if (!entry.hadOriginal && !neverMovedIntoPlace) {
     removeEntry(target);
   }
 };

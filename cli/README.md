@@ -103,7 +103,8 @@ that release.
 
 `update` never takes over a target it does not own: a new skill whose folder
 already exists is left out, with or without `--force`, and is listed as not
-installed. `equip-it install --skills <name> --force` takes the folder over.
+installed. The next `update` tries again.
+`equip-it install --skills <name> --force` takes the folder over.
 
 An installation of named skills keeps its selection. `update` lists the bundled
 skills it lacks; add them with `equip-it install`. New agents are never added

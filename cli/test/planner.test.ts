@@ -104,6 +104,20 @@ it("adopts exact content only during explicit install", () => {
   assert.equal(update.conflicts.length, 1);
 });
 
+it("never forces an update onto content the installation does not own", () => {
+  const desired = component("new");
+  const plan = planComponents({
+    desired: [desired],
+    previous: [],
+    snapshots: snapshots(node("new"), { kind: "file", hash: "foreign" }),
+    roots,
+    force: true,
+    allowAdoption: false,
+  });
+  assert.equal(plan.actions.length, 0);
+  assert.equal(plan.conflicts.length, 1);
+});
+
 it("updates content that still matches its recorded old hash", () => {
   const desired = component("new");
   const plan = planComponents({
