@@ -55,9 +55,11 @@ Invalidating the browser query cache never refreshes a Server Component.
   and how users or tenants stay apart. Keep that policy beside the operation.
 - Find out whether the app uses Cache Components, and never assume earlier `fetch` caching defaults.
 - Invalidating data and making the current page show it are two steps.
-  With Cache Components: `updateTag` in a Server Function for read-your-own-writes,
-  `revalidateTag` with a profile for stale-while-revalidate, `revalidatePath` when the path is the scope.
-  `refresh()` refreshes the client router and invalidates nothing.
+  In a Server Action, `updateTag` gives read-your-own-writes,
+  and `refresh()` reruns the current route without invalidating anything; neither works anywhere else.
+  `revalidateTag` takes a profile: `"max"` for stale-while-revalidate,
+  `{ expire: 0 }` to expire at once from a Route Handler. Its form without a profile is deprecated.
+  Use `revalidatePath` when the path is the scope.
 - The feature that owns a resource owns both invalidation paths; no other feature spells its tags or keys.
 - Use a browser query cache only for a browser lifecycle the server cannot give:
   polling, refetch on focus, optimistic updates shared by widgets, offline.
@@ -74,6 +76,7 @@ Invalidating the browser query cache never refreshes a Server Component.
 - Give a region its own Suspense boundary only when it has its own read and can appear before or after its siblings.
 - A fallback has the shape of what it replaces and belongs to the feature that owns the widget.
 - Empty results, denied access, rejected writes, and known dependency failures are outcomes the feature models.
-  Use `notFound()`, `redirect()`, and the forbidden and unauthorized helpers for them.
+  Use `notFound()` and `redirect()` for them.
+  `forbidden()` and `unauthorized()` are experimental; use them only where the app has enabled them.
 - Error boundaries are for what nobody expected.
 - Key a boundary on the identity of its subject, not on a value that changes how the same subject is shown.
