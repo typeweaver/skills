@@ -11,7 +11,7 @@ Your task is to write a plan another agent can execute without this conversation
 
 Start from the shared understanding, repository instructions, related plans, and the checks the repository runs.
 Find facts yourself before asking the user.
-Ask only when a missing decision changes the scope, the steps, or a choice that is expensive to reverse.
+Ask only when a missing decision changes the outcome, the scope, or a choice that is expensive to reverse.
 Offer a recommendation the user can accept or correct.
 
 ## Decisions
@@ -41,7 +41,9 @@ If research must settle a remaining choice, make the research its own step.
 Name the decision it unlocks and the observation that settles it.
 
 For work across several layers, build one narrow working path through them before expanding it.
-Use expand-contract when a mechanical change is too wide to slice by case.
+Use expand-contract when a mechanical change is too wide to slice by case and the state in between must keep working.
+Where it may break, plan one sweep for the `refactor-it` skill:
+a step's check is what builds in its area, and the final verification is the proof.
 
 When outcomes can ship independently, write a roadmap and plan the next milestone in detail;
 later milestones stay at roadmap level until their turn.
@@ -53,9 +55,11 @@ and documents or operational settings the implementation affects.
 
 ## Handoff
 
-A plan is working material, not part of the product: it is never committed and never part of a pull request.
+A plan or roadmap is working material, not part of the product:
+it is never committed and never part of a pull request.
 Keep it where the agent that executes it can read it again after its context was compacted:
-the harness's own plan store where it has one, otherwise a file outside the checkout or one the repository ignores.
+the harness's own plan store where it has one, otherwise a file outside the checkout or one Git ignores.
+Give every brief the plan's absolute path, or the text of its step where the receiver cannot reach the path.
 Use [the plan template](assets/plan-template.md), and omit sections the work does not need.
 
 Leave workflow actions such as creating a branch, committing, and opening a pull request

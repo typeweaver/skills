@@ -7,7 +7,8 @@ description: Create Conventional Commits from completed changes.
 
 # Conventional Commit
 
-Turn finished work into commits that can each be reverted without breaking the build or tests.
+Turn finished work into commits that can each be reverted without breaking the build or tests,
+unless broken states in between were agreed for this branch.
 Create the commits and stop there.
 
 ## Method
@@ -28,7 +29,8 @@ Leave unrelated work in the tree.
 
 ## Message
 
-Use Conventional Commits even if the repository's earlier history differs.
+Use Conventional Commits even if the repository's earlier history differs,
+unless the repository documents or enforces another format.
 Write the subject, body, and footers in English.
 
 Use `<type>(<scope>): <imperative description>`, or omit the scope when none fits.

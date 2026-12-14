@@ -23,7 +23,8 @@ Leave out thresholds, metrics, and constraints you cannot trace to either.
 If two plausible readings change the outcome or its evidence, ask one question that names both and recommends one.
 Otherwise take the reading the context best supports and state it in the goal.
 
-Write at most three sentences for the goal and one for the stop condition, with nothing else.
+Write at most three sentences for the goal and one for the stop condition.
+A brief built on it may add what the receiver must load and where it may work.
 Say when to hand back: when the goal is proved,
 or when a required check, decision, or authorization remains unavailable
 after the agent has requested it or reported the block.

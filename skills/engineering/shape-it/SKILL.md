@@ -11,7 +11,7 @@ This is a working session in which both sides bring ideas, not an interview.
 
 ## Come prepared
 
-Research before you speak: the code, the documentation, and whatever your tools reach.
+Research before you speak: the code, its documentation, and what the idea depends on.
 Form your own view of the idea: its value, its assumptions, and its approach.
 Bring ideas of your own, including ones the user did not ask about, and say plainly where you see it differently.
 

@@ -20,7 +20,7 @@ A comment that calls something intentional is a claim about the past; check whet
   Error handling that swallows, logs and carries on, or rethrows unchanged.
   Fallback values that hide a missing one; retries, shims, aliases, and flags that nothing needs any more.
 - **Duplicates and layers.** The same thing built twice, or copied with small variations.
-  Wrappers that only forward, and helpers and layers with a single user.
+  Wrappers that only forward, and layers with a single user that hide nothing.
   Code, exports, parameters, and branches that nothing reaches.
 - **Types and names.** Casts that paper over a type the code could express, workarounds marked temporary,
   and names that hedge or pile up words.
@@ -31,12 +31,12 @@ A comment that calls something intentional is a claim about the past; check whet
   or restate what a check enforces. Gates that repeat on every step what one run at the end would show.
 
 These are the usual kinds, not the limit.
-Follow what this repository shows you.
 
 ## How to cut
 
 Behavior stays the same, and the repository's verification proves it: run it once, on the result.
-Record what already fails before the first cut; that is not yours.
+Inside a delivery, that is the delivery's one final run.
+A failure the untouched code also shows is not yours; report it.
 For a branch, clean what the branch wrote, not the files around it.
 
 What the verification cannot see needs proof from the code.
@@ -44,8 +44,9 @@ Remove a safeguard, fallback, or shim only when the code shows its case cannot a
 one that guards stored data, outside input, or deployed clients goes in the report.
 Remove a test only when another still covers the behavior.
 A test that fails on the untouched code points to a bug, not to junk.
-Report rules and gates in agent instructions instead of removing them,
-and name the lint, type, or test that could carry a rule in place of its prose.
+Report rules and gates, wherever they live, instead of removing them,
+unless this change added the check that replaces the rule.
+Name the lint, type, or test that could carry a rule in place of its prose.
 
 Remove without a trace: no comment about the removal, no alias kept for safety.
 The comments that remain state a fact the code cannot.

@@ -20,7 +20,6 @@ Stay at the level of decisions and of the system; the lines of code are not the 
 - **Decisions:** one bullet each: what was to decide, the options, the choice, and why.
   Say who made it, the reader or you along the way, and mark a choice that departs from the usual way.
 - **Debt and risk:** what was knowingly left worse, what could go wrong, and what is not verified.
-  A briefing that hides them is wrong, however clean it reads.
 
 ## Form
 

@@ -10,10 +10,12 @@ description: Use whenever code is changed,
 Build what was agreed, as well as it can be built.
 The agreement decides how far the solution goes; the effort does not.
 Raise a better direction instead of building it on your own, and note what you find beside the outcome as a follow-up.
+Report each choice a competent engineer could have made differently:
+what was to decide, the options, your choice, and why.
 
-A target the user set, such as a factor or "every", gets its measure fixed before you start:
-the command, the workload, and what must still hold.
-Report the figure you reached, never a different measure that looks better.
+When the user set a measurable target, such as ten times faster or all call sites,
+fix how it is measured before you start: the command, the workload, and what must still hold.
+Report the figure you reached on that measure, never a different one that looks better.
 
 ## Checks
 
@@ -26,7 +28,7 @@ When the final run fails, collect every failure, fix them together, and run it a
 
 Keep the process as light as you found it.
 Add no gate the task did not ask for: no new CI job, hook, or required step, and no slower form of an existing one.
-A check too slow to run at its point is a finding to report, not a reason to wait for it more often.
+Report a check that is too slow for its point; do not skip it, and do not add a faster copy beside it.
 A check the repository's instructions or hooks demand at a given point runs there.
 
 ## Code

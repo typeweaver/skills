@@ -9,7 +9,7 @@ description: Record technical debt that was taken on knowingly as GitHub issues,
 # To Issues
 
 Record debt as GitHub issues: what was left worse than it should be, and what that costs.
-The tracker holds debt only; features and product work are not recorded this way.
+This skill records debt only; features and product work are not recorded this way.
 
 ## What counts
 
@@ -32,7 +32,8 @@ Each issue says:
 - what it costs for as long as it stays;
 - what paying it back takes, and what will show that it is done.
 
-Link the plan, pull request, review, or code instead of copying them.
+Link the pull request, review, or code instead of copying them.
+A plan is not published; copy the decision out of it.
 Do not put credentials, tokens, private keys, `.env` contents, or unpublished internal hostnames in an issue.
 
 ## Publish
