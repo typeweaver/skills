@@ -1,5 +1,5 @@
 ---
-name: review-pull-request
+name: vet-it
 description: Review a pull request, tell the user whether to approve it or request changes,
   and post the review there once they agree.
   Use when asked to review a pull request or whether one can be approved or merged,
@@ -7,7 +7,7 @@ description: Review a pull request, tell the user whether to approve it or reque
   Not for a change still being built, and not for addressing review comments on a pull request.
 ---
 
-# Review Pull Request
+# Vet It
 
 Tell the user whether this pull request should be approved, and what stands in the way if not.
 Change nothing in it.

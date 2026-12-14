@@ -1,0 +1,4 @@
+interface:
+  display_name: "Commit It"
+  short_description: "Create Conventional Commits from completed changes"
+  default_prompt: "Use $commit-it to commit this work as Conventional Commits."

@@ -1,12 +1,12 @@
 ---
-name: to-issues
+name: defer-it
 description: Record technical debt that was taken on knowingly as GitHub issues,
   so it stays visible and can be paid back.
   Use when a plan or a change leaves a shortcut, a deferred cleanup, or a reported finding behind.
   Not for features, for a defect in the current change, or for leaving a TODO in source.
 ---
 
-# To Issues
+# Defer It
 
 Record debt as GitHub issues: what was left worse than it should be, and what that costs.
 This skill records debt only; features and product work are not recorded this way.

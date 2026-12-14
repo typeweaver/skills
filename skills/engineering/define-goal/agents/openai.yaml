@@ -1,4 +1,0 @@
-interface:
-  display_name: "Define Goal"
-  short_description: "Turn a request into a goal an agent can work against alone"
-  default_prompt: "Use $define-goal to turn this into one goal an agent can pursue on its own, with evidence for done and a clear stopping point."

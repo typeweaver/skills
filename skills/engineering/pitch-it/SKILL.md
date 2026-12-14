@@ -1,11 +1,11 @@
 ---
-name: create-pull-request
+name: pitch-it
 description: Open or update a pull request whose description lets a reviewer decide without reading the code.
   Use when asked to put work up for review or to write or refresh a pull request description.
   Not for reviewing a diff, addressing review comments, or committing work.
 ---
 
-# Create Pull Request
+# Pitch It
 
 Write the description so that its reader can approve, decline, or request changes from it alone.
 That reader understands software development, but not this codebase, this language, or this specialty.

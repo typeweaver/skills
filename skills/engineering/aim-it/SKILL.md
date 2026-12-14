@@ -1,11 +1,11 @@
 ---
-name: define-goal
+name: aim-it
 description: Turn a settled task, ticket, plan, or request into one goal an agent or subagent can complete on its own.
   Use when handing off work, setting an autonomous objective, or deciding what done means.
   Not for shaping an unsettled outcome or planning the steps.
 ---
 
-# Define Goal
+# Aim It
 
 Give an agent one goal it can pursue without you and a clear point at which to hand back.
 

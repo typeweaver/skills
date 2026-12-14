@@ -1,4 +1,0 @@
-interface:
-  display_name: "Conventional Commit"
-  short_description: "Create Conventional Commits from completed changes"
-  default_prompt: "Use $conventional-commit to commit this work as Conventional Commits."

@@ -53,7 +53,7 @@ _Avoid_: rationale, justification, note
 
 **Accepted debt**:
 Something left worse than it should be that the user approved knowingly,
-usually with a plan, recorded as an issue with `to-issues`.
+usually with a plan, recorded as an issue with `defer-it`.
 _Avoid_: TODO, backlog item, tech-debt ticket
 
 ## Relationships
