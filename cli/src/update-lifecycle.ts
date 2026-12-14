@@ -34,8 +34,11 @@ const newSkills = (
   }
   const names = installedSkillNames(receipt);
   const consumers = HARNESSES.filter((harness) =>
-    installed.some((component) => component.consumers.includes(harness)),
+    installed.every((component) => component.consumers.includes(harness)),
   );
+  if (consumers.length === 0) {
+    return [];
+  }
   return [...prepared.index.skills.keys()]
     .filter((name) => !names.has(name))
     .flatMap((name): ReadonlyArray<DesiredComponent> => {

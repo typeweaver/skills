@@ -192,6 +192,28 @@ it("installing a further skill by name keeps an installation on the whole catalo
   assert.isTrue(installed(env, newerSkill));
 });
 
+it("a new skill reaches only the harnesses that hold every installed skill", () => {
+  const env = temporaryEnv();
+  const first = packageOf(["craft-it", "shape-it"]);
+  const request = {
+    env,
+    contentDirectory: first,
+    agents: { kind: "none" as const },
+    mode: "symlink" as const,
+    force: false,
+    dryRun: false,
+  };
+  installLifecycle({ ...request, harnesses: ["codex"], skills: { kind: "all" } }, "1.0.0");
+  installLifecycle(
+    { ...request, harnesses: ["claude-code"], skills: { kind: "names", names: ["craft-it"] } },
+    "1.0.0",
+  );
+  update(env, packageOf(["craft-it", "shape-it", newSkill]));
+  assert.isTrue(installed(env, newSkill));
+  assert.isFalse(existsSync(join(env.home, ".claude", "skills", newSkill)));
+  assert.isTrue(existsSync(join(env.home, ".claude", "skills", "craft-it")));
+});
+
 it("update leaves an occupied target of a new skill alone, even with force", () => {
   const env = temporaryEnv();
   install(env, packageOf(["craft-it", "shape-it"]), { kind: "all" });

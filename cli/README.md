@@ -94,7 +94,8 @@ npx equip-it install --claude-code --skills all --agents none --force
 consumers and skill projection mode.
 
 An installation that took every skill follows the catalog: `update` also
-installs the skills a newer package adds. That is an installation made with
+installs the skills a newer package adds, for the harnesses that hold every
+installed skill. That is an installation made with
 `--skills all`, or with every skill selected in the guided install. Installing
 further skills by name keeps it; uninstalling a skill from its last harness
 ends it, and `install --skills all` starts it again. An installation made by
