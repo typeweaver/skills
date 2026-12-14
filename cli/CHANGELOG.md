@@ -1,5 +1,32 @@
 # equip-it
 
+## 0.4.0
+
+### Minor Changes
+
+- f2d8147: `brief-it` replaces `summarize-it`: a briefing for the person responsible for the work, with what to expect, how it works at system level, each decision with its options and who made it, and debt and risk, written as bullets and shown in the most visual form the environment offers.
+- d1035d0: `shape-it` becomes a working session in which the agent researches first, brings its own ideas, and asks only what research cannot answer. `plan-it` lists each decision with its options and who made it, names the debt the plan takes on, and keeps the plan out of the repository's history where the executing agent can read it again. `own-it` reports the decisions it made for the user in the same form.
+- f2d8147: `defer-it` replaces `to-issues` and records one thing: technical debt taken on knowingly, as GitHub issues that state the decision behind it, what it costs while it stays, and what paying it back takes. It no longer records features or writes issue files into the repository.
+- d65331c: `drive-it` starts at the first phase whose result does not exist yet and no longer reopens a settled outcome or plan with questions. Its plan briefing lists the decisions, the debt the plan takes on, the delivery, and where a review runs, by default once at the end of the whole plan. It writes decisions into the plan as they are taken, and no longer adopts a persona or offers scaffolding.
+- 5ff203b: Replace `nextjs-feature-architecture` with `frontend-architecture`. The skill now teaches how to cut any React application into routes, composition, features, platform, domain, and a UI kit: one owner for every rule, features that meet only through owned channels, and boundaries a tool checks. It covers building a new app, migrating a legacy one in small steps, and reviewing a change, and it adds each heavier mechanism only when its problem appears. The Next.js App Router guidance remains as a reference that is read for a Next.js app, and a second reference covers apps on TanStack Router.
+- ab955e9: Add `judge-it`: it reviews a pull request, tells the user whether to approve it or request changes, and asks once before it posts the review there, with required changes as inline comments on the exact lines and optional follow-ups as one list in the review body.
+- f2d8147: `pitch-it` replaces `create-pull-request`: it writes a pull request description a reviewer can decide from without reading the code, with what the change does, why, how it works one level above the code, the decisions with their options, the proof, what happens on merge, and risk and debt, in plain language for a reader outside the specialty.
+- 63840e6: Add `prototype-it`, which builds several throwaway prototypes in different directions with parallel subagents, so the user can react to them and settle a direction.
+- 63840e6: Add `prune-it`, a cleanup sweep that finds and removes what a codebase carries without needing it, such as justifying comments, dead and duplicated code, needless safeguards and layers, and stale docs and rules, without changing behavior.
+- d1035d0: Add `refactor-it` for a large refactoring in one sweep: it first checks that the tests can prove behavior survived and that the work happens where a broken state in between harms no one, then rebuilds the structure across everything it reaches without a gate on each step, and runs the full verification and one review at the end.
+- d1035d0: Remove the persona skills and the scaffold step: the seven `ask-*` skills, `aurelius`, and `scaffold-it`. The `aurelius-drive` agent now preloads `drive-it` alone, and the `review-it` agent no longer loads an Expert lens. `update` removes these skills from an existing installation.
+- f2d8147: Rename `conventional-commit` to `commit-it` and `define-goal` to `aim-it`, and remove `pr-review-loop`.
+- 4ab3fea: Rework `review-it` into the independent review of a change before it is delivered: a fresh reviewer on another model family and harness where one is reachable, an optional number of reviewers with different perspectives, and one answer, merge or wait. It publishes nothing. The fixed report template, the severity rubric, and the review handoff contract are removed.
+- 7b6149e: `update` now follows the catalog for an installation that took every skill, made with `--skills all` or with every skill selected in the guided install: it installs the skills a newer package adds, unless a folder of that name already exists. An installation of named skills keeps its selection, and `update` lists the bundled skills it lacks.
+
+  This release renames, removes, and adds skills. A successful `update` removes a skill that no longer exists under its name. An installation made by 0.3.0 that holds every skill of that release gets the new and renamed ones with the same `update`. Any other installation, including one made by an earlier release, adds them with `equip-it install --skills all` or by name. If you have agents and every installed skill was renamed or removed, `update` stops: install the new skills first, then run `equip-it update`.
+
+- c24943a: Rework `craft-it` around its standing rules: build what was agreed as well as it can be built, with the agreement and not the effort deciding how far the solution goes; stay on the outcome; run a check where its result can change the next decision, with the full verification once per result that ships on its own; write no comments by default and never a justification. `plan-it` gives each step its cheapest proving check and names where the full verification runs.
+
+### Patch Changes
+
+- ec8b80f: Close contradictions between the workflow skills: the author of a change no longer settles a review dispute in its own favor, a large change is split among reviewers by area, the full verification runs once per result that ships on its own, and `craft-it` asks what failure the existing checks miss before it adds a check, rule, or step.
+
 ## 0.3.0
 
 ### Minor Changes
