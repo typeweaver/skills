@@ -104,8 +104,7 @@ const buildInstall = (
     (component) => !selectedKeys.has(component.key),
   );
   const allSkills =
-    request.skills.kind === "all" ||
-    (receipt !== undefined && followsCatalog(receipt, new Set(prepared.index.skills.keys())));
+    request.skills.kind === "all" || (receipt !== undefined && followsCatalog(receipt));
   const next = buildNextReceipt(packageVersion, retained, desired, allSkills);
   return {
     plan: planComponents({

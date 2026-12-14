@@ -51,9 +51,12 @@ const promptSelection = (label: "skills" | "agents", available: ReadonlyArray<st
     message: `Which ${label} should be installed?`,
     choices: available.map((name) => ({ title: name, value: name, selected: true })),
   }).pipe(
-    Effect.map((names): ContentSelection =>
-      names.length === 0 ? { kind: "none" } : { kind: "names", names },
-    ),
+    Effect.map((names): ContentSelection => {
+      if (names.length === 0) {
+        return { kind: "none" };
+      }
+      return names.length === available.length ? { kind: "all" } : { kind: "names", names };
+    }),
   );
 
 const flaggedSelection = (value: Option.Option<string>): ContentSelection | undefined =>

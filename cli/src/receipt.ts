@@ -23,7 +23,7 @@ export const hasAgentWithoutSkill = (
   !components.some((component) => component.kind === "skill");
 
 /** The skills of 0.3.0, the last release whose receipts do not record the selection. */
-const SKILLS_BEFORE_SELECTION_WAS_RECORDED: ReadonlyArray<string> = [
+export const SKILLS_OF_0_3_0: ReadonlyArray<string> = [
   "ask-barbara-liskov",
   "ask-donald-knuth",
   "ask-john-ousterhout",
@@ -57,15 +57,14 @@ export const installedSkillNames = (receipt: ReceiptV2): ReadonlySet<string> =>
 
 /**
  * Whether the installation takes every bundled skill, so an update adds new ones.
- * A receipt without the record counts when it holds every earlier skill the package still bundles.
+ * A receipt without the record counts when it holds every skill of 0.3.0.
  */
-export const followsCatalog = (receipt: ReceiptV2, bundled: ReadonlySet<string>): boolean => {
+export const followsCatalog = (receipt: ReceiptV2): boolean => {
   if (receipt.allSkills !== undefined) {
     return receipt.allSkills;
   }
   const installed = installedSkillNames(receipt);
-  const surviving = SKILLS_BEFORE_SELECTION_WAS_RECORDED.filter((name) => bundled.has(name));
-  return surviving.length > 0 && surviving.every((name) => installed.has(name));
+  return SKILLS_OF_0_3_0.every((name) => installed.has(name));
 };
 
 const isMissingError = (error: unknown): boolean => isRecord(error) && error["code"] === "ENOENT";
