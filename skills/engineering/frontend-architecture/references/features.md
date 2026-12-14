@@ -94,6 +94,7 @@ or whether both features need something that belongs below them.
 ## Below the features
 
 Code moves to `domain/`, `platform/`, or `state/` only when two features use it.
+A search decoder that a route and a feature both need counts as used twice and lives beside navigation.
 Let a script decide this from the import graph:
 an export of a shared folder with a single using feature goes back into that feature.
 Follow the uses through the shared folder's own files, so that a helper of a helper counts for its real user.

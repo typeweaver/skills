@@ -15,7 +15,7 @@ Add checks roughly in this order; the later ones build on the earlier.
 | a contract import has a grant, and a grant has an import    | option of the import rule, plus a script      |
 | no cycle among the grants                                   | script over the grant graph                   |
 | code below the features has two users                       | script over the import graph                  |
-| a widget from `index.ts` takes identity only                | script that reads the props type              |
+| a widget from `index.ts` takes identity, slots, callbacks   | script that reads the props type              |
 | app code selects nothing the UI kit renders                 | script that takes the markers from the kit    |
 | the server cache is reached through declared keys           | lint rule                                     |
 | controls render from commands                               | script with an exception list                 |

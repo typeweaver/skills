@@ -76,7 +76,8 @@ Invalidating the browser query cache never refreshes a Server Component.
 - Give a region its own Suspense boundary only when it has its own read and can appear before or after its siblings.
 - A fallback has the shape of what it replaces and belongs to the feature that owns the widget.
 - Empty results, denied access, rejected writes, and known dependency failures are outcomes the feature models.
-  Use `notFound()` and `redirect()` for them.
+  Render an empty result in place, and return a rejected write to its form.
+  Use `notFound()` for a subject that does not exist, and `redirect()` where leaving the page is the outcome.
   `forbidden()` and `unauthorized()` are experimental; use them only where the app has enabled them.
 - Error boundaries are for what nobody expected.
 - Key a boundary on the identity of its subject, not on a value that changes how the same subject is shown.
