@@ -1,6 +1,7 @@
 import type { DesiredComponent, ReceiptV2, RootPaths, SkillComponentReceipt } from "./domain.js";
 import { HARNESSES } from "./domain.js";
 import { buildAgentComponent, buildSkillComponent } from "./content.js";
+import { nodeTargetIsFree } from "./filesystem.js";
 import type { ActionReport, BuiltMutation, PreparedLifecycle, UpdateRequest } from "./lifecycle.js";
 import {
   buildNextReceipt,
@@ -18,9 +19,7 @@ import {
 } from "./receipt.js";
 
 const targetsAreFree = (roots: RootPaths, component: DesiredComponent): boolean =>
-  [...inspectForPlan(roots, [component], []).values()].every(
-    (snapshot) => snapshot.disk.kind === "missing",
-  );
+  component.nodes.every((node) => nodeTargetIsFree(roots, node));
 
 const newSkills = (
   prepared: PreparedLifecycle,

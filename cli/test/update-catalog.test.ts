@@ -1,5 +1,6 @@
 import { afterEach, assert, it } from "@effect/vitest";
 import {
+  chmodSync,
   cpSync,
   existsSync,
   mkdirSync,
@@ -221,3 +222,20 @@ it("a dry run reports the planned result and changes nothing", () => {
   assert.isUndefined(report.skillsNotInstalled);
   assert.isFalse(installed(env, newSkill));
 });
+
+it.skipIf(process.platform === "win32" || process.getuid?.() === 0)(
+  "update leaves out a new skill whose harness folder exists and cannot be read",
+  () => {
+    const env = temporaryEnv();
+    install(env, packageOf(["craft-it", "shape-it"]), { kind: "all" });
+    const occupied = join(env.home, ".claude", "skills", newSkill);
+    mkdirSync(occupied, { mode: 0o000 });
+    try {
+      const report = update(env, packageOf(["craft-it", "shape-it", newSkill]));
+      assert.isFalse(installed(env, newSkill));
+      assert.deepEqual(report.skillsNotInstalled, [newSkill]);
+    } finally {
+      chmodSync(occupied, 0o755);
+    }
+  },
+);
