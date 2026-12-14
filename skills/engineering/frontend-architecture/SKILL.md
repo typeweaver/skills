@@ -26,11 +26,11 @@ For an app on TanStack Router, also read [TanStack Router](references/tanstack-r
 
 | Layer                 | Owns                                                                                     | May import                                      |
 | --------------------- | ---------------------------------------------------------------------------------------- | ----------------------------------------------- |
-| `routes/`             | the address: path, parameters, decoding of the search, which host                        | one host, the router                            |
+| `routes/`             | the address: path, parameters, decoding of the search, which host                        | one host, the router, its search decoder        |
 | `composition/<page>/` | a host: one page put together from features, their wiring, its missing and failed states | feature surfaces, UI kit, all below             |
 | `features/<name>/`    | one capability a user would name: its rules, reads and writes, texts, components         | own files, granted contracts, UI kit, all below |
 | `state/`              | client state that several features read and write; absent until that exists              | platform, domain                                |
-| `platform/`           | infrastructure that would work in another product: API client, cache, navigation         | domain                                          |
+| `platform/`           | infrastructure without business rules: API client, cache, navigation, search decoding    | domain                                          |
 | `domain/`             | domain types and pure functions that two features share                                  | nothing                                         |
 | UI kit                | components and page shells that draw from props alone                                    | React; no app code, router, cache, or store     |
 
@@ -55,7 +55,7 @@ A widget may import all three, `data` and `parts` import `logic`, and nothing im
 A feature's texts stay with it, in a folder of their own where the app is translated.
 While a role is one file, keep it a file; the roles hold from the first line.
 
-A feature publishes through at most three files, each a list of named re-exports:
+A feature publishes through three kinds of surface, each a list of named re-exports:
 
 - `index.ts`: its widgets, for hosts.
   A widget fetches its own data and takes what the address identifies, such as an id.
@@ -98,13 +98,14 @@ Read [channels](references/channels.md) before one feature reads from, reacts to
 
 ## Enforce
 
-Set up the checks together with the structure, and extend them in the same change that adds a boundary.
+When you build or restructure an app this way, the checks are part of the task: set them up with the structure.
+In other work, extend an existing check in the same change that adds a boundary,
+and propose a new one with what it costs per run instead of adding it.
 They run in the gate every change passes.
 
 - Start with import roles: a file's path gives its role, and each role lists what it may import.
   Then forbid import cycles, type imports included, and check folder structure, surfaces, and grants.
 - Write each error message for the agent that will hit it: why the import is refused and where the code belongs.
-  No other documentation is read at the moment it matters.
 - Exceptions are data: a list next to the check in which every entry states its reason.
   The check fails on an entry it no longer needs.
 - Violations that predate a check go into a ratchet list that can only get shorter; a new violation fails at once.

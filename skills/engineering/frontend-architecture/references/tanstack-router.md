@@ -41,7 +41,7 @@ Where the app has a query cache, it owns server data, and a widget reads through
 - A route loader fetches no data of its own and holds no rule.
 - Where a page must start a read before it renders, the host exports that preload,
   built from query options in the features' contracts, and the route's loader calls it.
-  The route still imports one host and nothing else.
+  The route still imports one host and no feature.
 - Create the query client once and pass it through the router's context.
 - List in `loaderDeps` the search values a loader depends on, and nothing else.
 

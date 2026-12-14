@@ -57,7 +57,7 @@ Reach for shared state last.
 State that only the widgets of one feature share is that feature's own store,
 scoped to the record it belongs to, and no field of a global store.
 
-When several features do work on the same client state, such as the selection in an editor:
+When several features do work on the same client state, such as a selection that several panels act on:
 
 - Cut the state into slices. Each slice exposes actions, and nothing else writes to it.
 - An update that touches two slices is applied in one step, so no reader sees it half done.

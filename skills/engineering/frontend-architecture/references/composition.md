@@ -32,7 +32,7 @@ Knowledge of more than one feature is confined to it.
   for "missing", "removed", "forbidden", and "failed", built from that feature's widgets.
 - It connects a feature that reports something to the feature that must react, by passing a function.
   The reporter has no idea who receives it.
-- A decision that spans features, such as which widget holds a region for this view, selection, and device,
+- A decision that spans features, such as which widget holds a region for this view and device,
   is a pure function in `composition/`. Features read its result and never compute it a second time.
 
 A host contains no business rule.
@@ -87,14 +87,14 @@ A contribution ties a feature's widgets to those companions, its roots:
 export const routing = {
   name: "routing",
   widgets: { summary: RouteSummary, map: RouteMap },
-  roots: { page: [RoutingCommands], aroundShell: [UnsavedRouteGuard] },
+  roots: { page: [RoutingCommands], outsideShell: [UnsavedRouteGuard] },
 } satisfies Contribution;
 ```
 
 - The host takes widgets only out of a contribution (`from(routing, "map")`)
   and mounts the roots of every contribution it took one from.
 - Roots are grouped by how long they live: with the page, with one view,
-  or around the shell for a root that must survive the shell's error boundary.
+  or outside the shell for a root that must survive the shell's error boundary.
 - A view that loads lazily brings its contributions in its own chunk.
 
 Use contributions on the page that needs them.

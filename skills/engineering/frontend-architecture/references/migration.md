@@ -2,7 +2,8 @@
 
 Read before moving a file in a legacy React app.
 
-The migration is a series of small steps, and the app works after every one.
+The migration is a series of small steps.
+Each leaves the app working, unless the work was agreed as one sweep with the `refactor-it` skill.
 How the steps are delivered, each through the gate or together on an integration branch, is agreed with the work.
 
 ## Measure
