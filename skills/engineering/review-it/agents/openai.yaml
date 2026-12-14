@@ -1,4 +1,4 @@
 interface:
   display_name: "Review It"
-  short_description: "Review a code change or pull request and say whether to merge or wait"
-  default_prompt: "Use $review-it to review this code change or pull request and tell me whether to merge it or wait."
+  short_description: "Get an independent review of a change: merge, or wait"
+  default_prompt: "Use $review-it to get an independent review of this change and tell me whether to merge it or wait."

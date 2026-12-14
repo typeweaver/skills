@@ -15,7 +15,7 @@ tested.
 | Find a direction by reacting to throwaway prototypes                                  | [prototype-it](skills/engineering/prototype-it/SKILL.md) |
 | Understand what to expect from a piece of work and how it works                       | [summarize-it](skills/engineering/summarize-it/SKILL.md) |
 | Implement an agreed change                                                            | [craft-it](skills/engineering/craft-it/SKILL.md)         |
-| Learn whether a change can merge or should wait                                       | [review-it](skills/engineering/review-it/SKILL.md)       |
+| Get an independent review of a change before it is delivered                          | [review-it](skills/engineering/review-it/SKILL.md)       |
 
 Every skill works on its own. `drive-it` runs the full workflow by calling the
 others. The [catalog below](#skill-catalog) covers the remaining skills.
@@ -135,8 +135,10 @@ and how it works; each focused skill also works independently.
   change.
 - [refactor-it](skills/engineering/refactor-it/SKILL.md) — Refactor a large part
   of a codebase in one sweep and verify it once at the end.
-- [review-it](skills/engineering/review-it/SKILL.md) — Review a change or pull
-  request and say whether to merge it or wait.
+- [review-it](skills/engineering/review-it/SKILL.md) — Get an independent review
+  of a change before it is delivered: merge, or wait.
+- [review-pull-request](skills/engineering/review-pull-request/SKILL.md) — Say
+  whether to approve a pull request, and post the review once the user agrees.
 - [prune-it](skills/engineering/prune-it/SKILL.md) — Find and remove what a
   codebase carries without needing it.
 - [conventional-commit](skills/engineering/conventional-commit/SKILL.md) — Split

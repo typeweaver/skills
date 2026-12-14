@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review Pull Request"
+  short_description: "Say whether to approve a pull request, then post the review once you agree"
+  default_prompt: "Use $review-pull-request to review this pull request and tell me whether to approve it or request changes."
