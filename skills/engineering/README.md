@@ -20,6 +20,7 @@ task context or invoked explicitly.
 | Refactor a large part of a codebase in one sweep                                      | [refactor-it](./refactor-it/SKILL.md)   |
 | Get an independent review of a change before it is delivered                          | [review-it](./review-it/SKILL.md)       |
 | Learn whether to approve a pull request, and post the review                          | [judge-it](./judge-it/SKILL.md)         |
+| Make a working interface feel finished                                                | [polish-it](./polish-it/SKILL.md)       |
 | Remove what a codebase carries without needing it                                     | [prune-it](./prune-it/SKILL.md)         |
 | Split and describe commits                                                            | [commit-it](./commit-it/SKILL.md)       |
 | Open or update a pull request                                                         | [pitch-it](./pitch-it/SKILL.md)         |
