@@ -20,6 +20,7 @@ A boundary holds only where a tool refuses the import that crosses it.
 
 This holds for any router, state library, and server cache.
 For a Next.js App Router app, also read [Next.js](references/nextjs.md).
+For an app on TanStack Router, also read [TanStack Router](references/tanstack-router.md).
 
 ## Layers
 
