@@ -56,5 +56,6 @@ Where the app has a query cache, it owns server data, and a widget reads through
 
 ## Checks
 
-- The import-role rule names the routes directory as `routes/` and allows it one host and the router.
+- The import-role rule names the routes directory as `routes/` and allows it one host, the router,
+  and its search decoder.
 - The total line count of the route files is a figure to track; it stays at a few lines a route.
