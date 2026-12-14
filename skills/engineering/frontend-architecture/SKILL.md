@@ -124,7 +124,8 @@ Add one when its problem is in front of you, and leave it out until then.
 
 | When                                                                   | Add                                    |
 | ---------------------------------------------------------------------- | -------------------------------------- |
-| always                                                                 | features, `index.ts`, import-role lint |
+| always                                                                 | features, import-role lint             |
+| a host places a feature's widgets                                      | `index.ts`                             |
 | a route file holds more than its address, or a page joins features     | a host under `composition/`            |
 | a feature needs something of another                                   | `contract.ts` and a grant              |
 | pages share a layout                                                   | a shell with named slots in the UI kit |
