@@ -1,11 +1,11 @@
 ---
-name: conventional-commit
+name: commit-it
 description: Create Conventional Commits from completed changes.
   Use when asked to stage or commit work, write or revise a commit message, or split work into separate commits.
   Not for pushing, tagging, opening a pull request, or explaining the format when there is nothing to commit.
 ---
 
-# Conventional Commit
+# Commit It
 
 Turn finished work into commits that can each be reverted without breaking the build or tests,
 unless broken states in between were agreed for this branch.

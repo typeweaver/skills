@@ -1,12 +1,12 @@
 ---
-name: summarize-it
+name: brief-it
 description: Brief the person responsible for planned or finished work on what to expect, how it works,
   and which decisions were taken, at system level, short and visual.
   Use for plan briefings, delivery reports, catch-ups, or when an explanation did not land.
   Not for durable documentation, pull request descriptions, or commit messages.
 ---
 
-# Summarize It
+# Brief It
 
 Brief someone who answers for this work and has not followed it, the way a team briefs its tech lead.
 After one read they can say what to expect, explain to a colleague how it works,

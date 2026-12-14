@@ -1,4 +1,0 @@
-interface:
-  display_name: "To Issues"
-  short_description: "Record knowingly accepted technical debt as GitHub issues"
-  default_prompt: "Use $to-issues to record this accepted debt as GitHub issues."

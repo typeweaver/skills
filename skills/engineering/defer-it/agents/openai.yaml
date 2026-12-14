@@ -1,0 +1,4 @@
+interface:
+  display_name: "Defer It"
+  short_description: "Record knowingly accepted technical debt as GitHub issues"
+  default_prompt: "Use $defer-it to record this accepted debt as GitHub issues."

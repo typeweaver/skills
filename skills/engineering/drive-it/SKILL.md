@@ -38,7 +38,7 @@ This phase ends when the user has confirmed the shared understanding.
 
 Turn the shared understanding into steps and milestones with the `plan-it` skill.
 
-Then brief the user once, with the `summarize-it` skill; this replaces the plan's own handback.
+Then brief the user once, with the `brief-it` skill; this replaces the plan's own handback.
 Add to the briefing, each as a short list:
 
 - how you will deliver it: one pull request or several that build on each other, alone or with a team,
@@ -75,14 +75,13 @@ their result completes the verdict without another review.
 
 ### Delivery
 
-Commits follow the standard defined by the `conventional-commit` skill.
-Record the accepted debt with the `to-issues` skill.
+Commits follow the standard defined by the `commit-it` skill.
+Record the accepted debt with the `defer-it` skill.
 
-Pull requests are created using the `create-pull-request` skill
+Pull requests are created using the `pitch-it` skill
 and build on one another if that was defined in the plan.
-Work its checks and review comments with the `pr-review-loop` skill.
 A pull request is complete when the review says Merge
 and its required checks are green on the head that will merge.
 
-Then brief the user with the `summarize-it` skill:
+Then brief the user with the `brief-it` skill:
 what was achieved and how it works, the decisions you took along the way, the debt recorded, and what comes next.

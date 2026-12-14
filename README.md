@@ -13,7 +13,7 @@ tested.
 | Take an idea to a production-ready pull request, or pick up the workflow at any phase | [drive-it](skills/engineering/drive-it/SKILL.md)         |
 | Work through an unsettled idea together                                               | [shape-it](skills/engineering/shape-it/SKILL.md)         |
 | Find a direction by reacting to throwaway prototypes                                  | [prototype-it](skills/engineering/prototype-it/SKILL.md) |
-| Understand what to expect from a piece of work and how it works                       | [summarize-it](skills/engineering/summarize-it/SKILL.md) |
+| Understand what to expect from a piece of work and how it works                       | [brief-it](skills/engineering/brief-it/SKILL.md)         |
 | Implement an agreed change                                                            | [craft-it](skills/engineering/craft-it/SKILL.md)         |
 | Get an independent review of a change before it is delivered                          | [review-it](skills/engineering/review-it/SKILL.md)       |
 
@@ -110,7 +110,7 @@ approves the plan. Existing confirmations and approvals carry forward. Starting
 `drive-it` asks for a pull request, so committing, pushing, and opening it
 belong to the work; approving the plan also covers recording the accepted debt
 as issues. Merging, review requests, deployment, and release each need their
-own approval. `summarize-it` briefs the user on what to expect
+own approval. `brief-it` briefs the user on what to expect
 and how it works; each focused skill also works independently.
 
 ## Skill catalog
@@ -125,11 +125,11 @@ and how it works; each focused skill also works independently.
   through together until both share one understanding.
 - [prototype-it](skills/engineering/prototype-it/SKILL.md) — Build throwaway
   prototypes in different directions for the user to react to.
-- [summarize-it](skills/engineering/summarize-it/SKILL.md) — Brief the person
+- [brief-it](skills/engineering/brief-it/SKILL.md) — Brief the person
   responsible on what to expect, how it works, and which decisions were taken.
 - [plan-it](skills/engineering/plan-it/SKILL.md) — Write executable steps for a
   settled approach.
-- [define-goal](skills/engineering/define-goal/SKILL.md) — Give an agent one
+- [aim-it](skills/engineering/aim-it/SKILL.md) — Give an agent one
   objective, completion evidence, and a stopping point.
 - [craft-it](skills/engineering/craft-it/SKILL.md) — Implement an agreed code
   change.
@@ -137,17 +137,15 @@ and how it works; each focused skill also works independently.
   of a codebase in one sweep and verify it once at the end.
 - [review-it](skills/engineering/review-it/SKILL.md) — Get an independent review
   of a change before it is delivered: merge, or wait.
-- [review-pull-request](skills/engineering/review-pull-request/SKILL.md) — Say
+- [vet-it](skills/engineering/vet-it/SKILL.md) — Say
   whether to approve a pull request, and post the review once the user agrees.
 - [prune-it](skills/engineering/prune-it/SKILL.md) — Find and remove what a
   codebase carries without needing it.
-- [conventional-commit](skills/engineering/conventional-commit/SKILL.md) — Split
+- [commit-it](skills/engineering/commit-it/SKILL.md) — Split
   and describe commits from the diff.
-- [create-pull-request](skills/engineering/create-pull-request/SKILL.md) — Open
+- [pitch-it](skills/engineering/pitch-it/SKILL.md) — Open
   or update a pull request for review.
-- [pr-review-loop](skills/engineering/pr-review-loop/SKILL.md) — Address PR
-  feedback and required checks until a human merges.
-- [to-issues](skills/engineering/to-issues/SKILL.md) — Record knowingly accepted
+- [defer-it](skills/engineering/defer-it/SKILL.md) — Record knowingly accepted
   technical debt as GitHub issues.
 
 ### Specialized

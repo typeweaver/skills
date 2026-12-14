@@ -65,4 +65,4 @@ or something the merge depends on that you could not verify, also means Wait.
 Lead with the verdict and the reason that decides it.
 Then list the required changes with file and line, the optional follow-ups as one short list,
 what you could not verify, and which reviewers ran, on which models.
-A review publishes nothing; for a pull request someone asks you to judge, use the `review-pull-request` skill.
+A review publishes nothing; for a pull request someone asks you to judge, use the `vet-it` skill.

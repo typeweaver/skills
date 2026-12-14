@@ -1,4 +1,0 @@
-interface:
-  display_name: "Summarize It"
-  short_description: "Brief the person responsible: what to expect, how it works, which decisions"
-  default_prompt: "Use $summarize-it to brief me in bullets on what to expect, how it works, and the decisions taken."

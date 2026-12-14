@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pitch It"
+  short_description: "Open or update a pull request a reviewer can judge without reading the code"
+  default_prompt: "Use $pitch-it to open or update the pull request for this branch with a description I can judge without reading the code."

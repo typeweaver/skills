@@ -20,7 +20,7 @@ import { rootPaths } from "../src/env.js";
 import { uninstallLifecycle } from "../src/uninstall-lifecycle.js";
 
 const repository = resolve(import.meta.dirname, "../..");
-const skillName = "define-goal";
+const skillName = "aim-it";
 const temporaryDirectories = new Set<string>();
 
 const temporaryDirectory = (prefix: string): string => {
