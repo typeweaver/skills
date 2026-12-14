@@ -23,8 +23,8 @@ A skill sentence the agent would follow if the sentence were deleted.
 _Avoid_: filler, redundancy
 
 **Shared understanding**:
-The outcome, boundaries, and reach of the solution that the user stated or
-confirmed, usually after `shape-it`.
+The outcome, scope, approach, and reach of the solution that the user stated
+or confirmed, usually after `shape-it`.
 _Avoid_: recap, notes, takeaways
 
 **Glossary**:
@@ -52,8 +52,8 @@ what was to decide, the options, the choice, the reason, and who made it.
 _Avoid_: rationale, justification, note
 
 **Accepted debt**:
-A shortcut or deferral a plan takes knowingly and the user approved, recorded
-as an issue with `to-issues`.
+Something left worse than it should be that the user approved knowingly,
+usually with a plan, recorded as an issue with `to-issues`.
 _Avoid_: TODO, backlog item, tech-debt ticket
 
 ## Relationships

@@ -39,8 +39,10 @@ review the change yourself and return your findings; start no reviewers of your 
 
 The reviewers supply findings.
 Check each against the code before you pass it on, and drop what the code does not show.
-If you wrote or orchestrated the change, do not settle a disagreement with a reviewer in your own favor:
-report the finding with both views, and count it as required until the user decides.
+
+If you wrote or orchestrated the change, you are not its judge.
+Drop only what the code disproves, and list what you dropped with the lines that disprove it.
+Report every other disagreement with both views, and count it as required until the user decides.
 
 Sort what remains into two kinds:
 
@@ -50,7 +52,7 @@ Sort what remains into two kinds:
 - **Optional:** worth doing, now or later, but no reason to wait.
 
 A finding whose failing case or later cost you cannot name is optional.
-A finding you would not act on yourself is noise; leave it out.
+A finding nobody would act on is noise; leave it out.
 
 Say **Merge** when nothing is required and **Wait** otherwise.
 A required check that is red or still running,

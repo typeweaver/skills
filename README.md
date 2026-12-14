@@ -99,7 +99,7 @@ changes, run `pnpm generate` and keep the generated adapters with it. See the
 ## Workflow
 
 Invoke `drive-it` explicitly from any phase. It uses existing decisions and
-artifacts, then guides the user through the remaining phases with focused skills:
+artifacts, then carries the work through the remaining phases with focused skills:
 
 ```text
 shape or prototype → plan → build → prune → review → PR

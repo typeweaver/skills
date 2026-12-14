@@ -9,7 +9,6 @@ description: Refactor a large part of a codebase in one sweep, with the full ver
 
 Rebuild the structure in one sweep, across every module, package, and app it reaches, then verify once.
 In between, the code may fail to build and the checks may be red.
-That is the price of not paying for every step, and it is worth it only on safe ground.
 
 ## Before you start
 
@@ -21,6 +20,8 @@ That is the price of not paying for every step, and it is worth it only on safe 
 - **The ground.** Work where a broken state in between harms no one: a branch, a test system.
   Never where users or other teams depend on the state, such as production or a shared environment,
   unless the user explicitly said so.
+  A hook or branch rule that demands green on every commit makes the ground unsafe as well:
+  name it before you start and ask whether it is lifted for this branch.
 - **The target.** The structure you are heading for is agreed, and behavior stays the same.
   The finished change may break only what the user named, such as stored data, a format, or a public interface.
   If that was not said, ask once before you start, with your recommendation.
@@ -37,10 +38,9 @@ Note what you find beside the refactoring and leave it; a second goal doubles th
 With a team, split by area and let each step merge into one integration branch at once.
 A brief is all its agent knows: give it the target, its area, the proof that it is done, and when to stop and report.
 "Done" is a claim; check it against the repository before you build on it.
-Split no further than the machines can carry, and run heavy jobs one at a time.
+Split no further than the environment can run in parallel.
 
-The speed comes from dropped gates and parallel work.
-It never comes from a narrower outcome or a skipped final verification.
+Speed never comes from a narrower outcome or a skipped final verification.
 
 ## Finish
 
@@ -49,7 +49,7 @@ Collect every failure before you fix one, fix them together, and run it again.
 A failing test is evidence: decide whether behavior changed or the test was bound to the old structure,
 and repair the code or rewrite the test accordingly. Do not bend a test until it passes.
 
-Then run the `review-it` skill once, on that head.
+Then run the `review-it` skill on that head, unless a plan places the cleanup and the review; then the plan's apply.
 Merging into the default branch is the user's decision unless they said otherwise.
 
-Report the new structure, what breaks, what the review left open, and what was not verified.
+Report the new structure, the decisions you took, what breaks, what the review left open, and what was not verified.

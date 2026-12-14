@@ -9,7 +9,6 @@ description: Open or update a pull request whose description lets a reviewer dec
 
 Write the description so that its reader can approve, decline, or request changes from it alone.
 That reader understands software development, but not this codebase, this language, or this specialty.
-They want to see that the right decisions were taken, what was weighed against what, and that it is proven.
 
 Read the complete diff against the base before you write.
 Describe what is there, not what you remember doing.
@@ -53,14 +52,13 @@ the verdict of an independent review, if one ran; what was not verified>
 each shortcut taken on purpose, with the link to its issue>
 ```
 
-Write for someone who will not open the diff.
+Write bullets, not paragraphs, in every section, and do not list changes file by file.
 Use plain words, and explain a term of the specialty in half a sentence the first time it appears.
 Name a file, symbol, or setting only when the reader must find it or act on it.
-Prefer bullets to paragraphs, and do not list changes file by file.
 
 A decision is a choice a competent engineer could have made differently.
 List each one, say who made it where the user did, and mark a choice that departs from the usual way.
-State what you are unsure about instead of defending it; an honest weak spot is worth more than a tidy list.
+State what you are unsure about instead of defending it.
 
 Everything but How it works reads in two minutes at any size.
 A small change may leave out a section that has nothing to say, but never What this does.
