@@ -2,4 +2,4 @@
 "equip-it": minor
 ---
 
-Rework `create-pull-request` around its description template. The description now tells a reader who has not read the code what happens after the merge, why, how the solution is shaped, what was verified, and what could go wrong. The publication procedure, reviewer request, word limit, and review comments are removed.
+Rework `create-pull-request` around a description a reviewer can decide from without reading the code: what the change does, why, how it works one level above the code, the decisions with their options, the proof, what happens on merge, and risk and debt, in plain language for a reader outside the specialty.

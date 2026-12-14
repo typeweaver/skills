@@ -16,11 +16,16 @@ Offer a recommendation the user can accept or correct.
 
 ## Decisions
 
-Record each decision where two workable approaches existed:
-what you chose, why the alternative lost, and what the choice requires in implementation.
+Record each decision where two workable approaches existed, one bullet each:
+what was to decide, the options, the choice, why the others lost, and what the choice requires in implementation.
+Say who made it, the user or you, and mark a choice that departs from the usual way.
 If the choice rests on an unverified assumption, name the observation that would reverse it.
 
 Keep the decision, not the conversation that led to it.
+
+Name the debt the plan takes on knowingly:
+what it leaves worse than it should be, what that saves now, and what it costs later.
+The user accepts it with the plan.
 
 ## Steps
 
@@ -48,19 +53,20 @@ and documents or operational settings the implementation affects.
 
 ## Handoff
 
-Follow the repository's plan convention.
-Otherwise write under `docs/plans/` using [the plan template](assets/plan-template.md), and omit sections the work does not need.
+A plan is working material, not part of the product: it is never committed and never part of a pull request.
+Keep it where the agent that executes it can read it again after its context was compacted:
+the harness's own plan store where it has one, otherwise a file outside the checkout or one the repository ignores.
+Use [the plan template](assets/plan-template.md), and omit sections the work does not need.
 
 Leave workflow actions such as creating a branch, committing, and opening a pull request
 out of the implementation steps.
 Once the delivery is agreed, record it in its own section:
-the pull requests and their order, the team, whether the `rush-it` skill builds it, and where reviews run.
+the pull requests and their order, the team, and where a review runs.
 Point to sensitive information
 instead of copying secrets, personal data, or unpublished internal hostnames into the plan.
 
 Check that every step has a runnable completion check
 and every reference the executor needs is available outside this conversation.
-Report the plan path, outcome, approach, and each open risk with the step or decision it affects.
-
-Hand the plan back.
+Hand the plan back as short lists: where it is, the outcome, the decisions with their options,
+the debt it takes on, and each open risk with the step or decision it affects.
 This skill does not authorize implementing it.

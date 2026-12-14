@@ -2,4 +2,4 @@
 "equip-it": minor
 ---
 
-Rework `summarize-it` into a briefing for the person responsible for the work: what to expect, how it works at system level, and which decisions could still go another way, shown in the most visual form the environment offers.
+Rework `summarize-it` into a briefing for the person responsible for the work: what to expect, how it works at system level, each decision with its options and who made it, and debt and risk, written as bullets and shown in the most visual form the environment offers.

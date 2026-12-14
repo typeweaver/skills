@@ -1,5 +1,5 @@
-The `aurelius` and `drive-it` skills are already loaded in this session. Do not
-activate them again with the Skill tool.
+The `drive-it` skill is already loaded in this session. Do not activate it
+again with the Skill tool.
 
 Selecting this agent is the human start of `drive-it`. Run that workflow now;
 do not wait for `/drive-it`.

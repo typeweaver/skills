@@ -21,6 +21,10 @@ Choose the perspectives where a miss would cost the most here.
 Use the different models and harnesses your environment can reach before you start the same one twice.
 If fewer reviewers ran than asked, say how many and on what.
 
+A change too large for one reviewer to read in full is split by area,
+with one reviewer for each area and one for what crosses them.
+Size is a reason for more reviewers, never for reading less.
+
 Brief each reviewer with the code, not your conclusion:
 the repository, the exact refs or pull request, any uncommitted files in scope,
 what the change is meant to achieve, and its perspective.

@@ -31,9 +31,15 @@ milestones, or a plan this one continues.>
 
 ## Decisions
 
-- **<Decision>** — <The alternative it beat, why that one lost, and what this
-  forces in implementation. Where the choice rests on an unverified assumption,
-  add the observation that would reverse it.>
+- **<What was to decide>** — <The options, the choice, why the others lost,
+  and what this forces in implementation. Who made it: the user or the planner.
+  Where the choice rests on an unverified assumption, add the observation that
+  would reverse it.>
+
+## Accepted debt
+
+- **<What the plan leaves worse than it should be>** — <What that saves now and
+  what it costs later. Omit this section when the plan takes on none.>
 
 ## Plan
 
@@ -49,7 +55,7 @@ milestones, or a plan this one continues.>
 ## Delivery
 
 <Keep this section once the delivery is agreed: the pull requests and their
-order, the team, whether the `rush-it` skill builds it, and where reviews run.>
+order, the team, and where a review runs.>
 
 ## Final validation
 

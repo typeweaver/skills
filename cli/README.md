@@ -112,7 +112,7 @@ A scoped uninstall can remove selected components or only selected harness
 consumers. It requires a valid receipt so that remaining consumers stay intact:
 
 ```bash
-npx equip-it uninstall --claude-code --skills aurelius
+npx equip-it uninstall --claude-code --skills craft-it
 ```
 
 Modified managed files stop uninstall unless `--force` is supplied. If the

@@ -12,7 +12,6 @@ tested.
 | ------------------------------------------------------------------------------------- | -------------------------------------------------------- |
 | Take an idea to a production-ready pull request, or pick up the workflow at any phase | [drive-it](skills/engineering/drive-it/SKILL.md)         |
 | Work through an unsettled idea together                                               | [shape-it](skills/engineering/shape-it/SKILL.md)         |
-| Get an independent engineering recommendation                                         | [aurelius](skills/engineering/aurelius/SKILL.md)         |
 | Find a direction by reacting to throwaway prototypes                                  | [prototype-it](skills/engineering/prototype-it/SKILL.md) |
 | Understand what to expect from a piece of work and how it works                       | [summarize-it](skills/engineering/summarize-it/SKILL.md) |
 | Implement an agreed change                                                            | [craft-it](skills/engineering/craft-it/SKILL.md)         |
@@ -86,13 +85,12 @@ are copied; rerun the linker after a Codex adapter changes.
 
 - **[aurelius-drive](agents/aurelius-drive/codex-profile.toml)** — Explicit primary mode
   that takes an idea to a production-ready pull request or picks up the
-  workflow at any phase. It adopts Aurelius and runs Drive It. Every harness
-  receives the canonical `aurelius` and `drive-it` content inline as startup
-  context, then routes to the installed repository skills. Codex selects it with
-  `codex --profile aurelius-drive`.
+  workflow at any phase. It runs Drive It. Every harness receives the canonical
+  `drive-it` content inline as startup context, then routes to the installed
+  repository skills. Codex selects it with `codex --profile aurelius-drive`.
 - **[review-it](agents/review-it/codex.toml)** — Fresh reviewer that inspects a
   change or pull-request diff, may run shell checks, and reports findings
-  without edits. It activates a requested Expert lens when available.
+  without edits.
 
 Agent sources can define other roles later. When a source or preloaded skill
 changes, run `pnpm generate` and keep the generated adapters with it. See the
@@ -109,9 +107,9 @@ shape or prototype → plan → build → prune → review → PR
 
 When those phases are needed, the user confirms the shared understanding and
 approves the plan. Existing confirmations and approvals carry forward. Approving
-the plan in `drive-it` covers building, committing, pushing, and opening pull
-requests. Merging, external issues or review requests, deployment, and release
-each need their own approval. `summarize-it` briefs the user on what to expect
+the plan in `drive-it` covers building, committing, pushing, opening pull
+requests, and recording the accepted debt as issues. Merging, review requests,
+deployment, and release each need their own approval. `summarize-it` briefs the user on what to expect
 and how it works; each focused skill also works independently.
 
 ## Skill catalog
@@ -122,24 +120,20 @@ and how it works; each focused skill also works independently.
   explicit request.
 - [own-it](skills/engineering/own-it/SKILL.md) — Finish agreed work without
   waiting for the user, on explicit request.
-- [rush-it](skills/engineering/rush-it/SKILL.md) — Build a large, agreed change
-  fast on an integration branch and verify it once at the end.
-- [aurelius](skills/engineering/aurelius/SKILL.md) — Give an independent senior
-  engineering recommendation.
-- [shape-it](skills/engineering/shape-it/SKILL.md) — Resolve an unsettled idea
-  through critical dialogue.
+- [shape-it](skills/engineering/shape-it/SKILL.md) — Think an unsettled idea
+  through together until both share one understanding.
 - [prototype-it](skills/engineering/prototype-it/SKILL.md) — Build throwaway
   prototypes in different directions for the user to react to.
 - [summarize-it](skills/engineering/summarize-it/SKILL.md) — Brief the person
-  responsible on what to expect and how it works.
+  responsible on what to expect, how it works, and which decisions were taken.
 - [plan-it](skills/engineering/plan-it/SKILL.md) — Write executable steps for a
   settled approach.
 - [define-goal](skills/engineering/define-goal/SKILL.md) — Give an agent one
   objective, completion evidence, and a stopping point.
-- [scaffold-it](skills/engineering/scaffold-it/SKILL.md) — Check the proposed
-  structure before implementing it.
 - [craft-it](skills/engineering/craft-it/SKILL.md) — Implement an agreed code
   change.
+- [refactor-it](skills/engineering/refactor-it/SKILL.md) — Refactor a large part
+  of a codebase in one sweep and verify it once at the end.
 - [review-it](skills/engineering/review-it/SKILL.md) — Review a change or pull
   request and say whether to merge it or wait.
 - [prune-it](skills/engineering/prune-it/SKILL.md) — Find and remove what a
@@ -150,18 +144,8 @@ and how it works; each focused skill also works independently.
   or update a pull request for review.
 - [pr-review-loop](skills/engineering/pr-review-loop/SKILL.md) — Address PR
   feedback and required checks until a human merges.
-- [to-issues](skills/engineering/to-issues/SKILL.md) — Record authorized
-  follow-up work.
-
-### Expert lenses
-
-Use one when its judgment changes the decision: [Barbara Liskov](skills/engineering/ask-barbara-liskov/SKILL.md),
-[Donald Knuth](skills/engineering/ask-donald-knuth/SKILL.md),
-[John Ousterhout](skills/engineering/ask-john-ousterhout/SKILL.md),
-[Kent Beck](skills/engineering/ask-kent-beck/SKILL.md),
-[Linus Torvalds](skills/engineering/ask-linus-torvalds/SKILL.md),
-[Martin Fowler](skills/engineering/ask-martin-fowler/SKILL.md), or
-[Rich Hickey](skills/engineering/ask-rich-hickey/SKILL.md).
+- [to-issues](skills/engineering/to-issues/SKILL.md) — Record knowingly accepted
+  technical debt as GitHub issues.
 
 ### Specialized
 
