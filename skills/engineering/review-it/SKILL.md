@@ -75,6 +75,8 @@ When the user gave you a pull request to review, publish the review there in Eng
   and every optional follow-up as one list.
   Nothing optional goes inline.
 
+Write it for the pull request's readers: what the code shows, and nothing from this conversation
+that is not theirs to see.
 Submit it as a comment.
 Approving, requesting changes, merging, and closing stay with the user.
 
