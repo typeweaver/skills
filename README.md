@@ -2,9 +2,7 @@
 
 Opinionated software-engineering skills and optional agent adapters for coding
 agents. Install them with `equip-it`. Skills hold reusable behavior; agents add
-startup context or tool boundaries for supported harnesses. See the
-[skill philosophy](docs/skill-philosophy.md) for how skills are scoped and
-tested.
+startup context or tool boundaries for supported harnesses.
 
 ## Where to start
 
