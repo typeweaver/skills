@@ -157,9 +157,11 @@ export const buildNextReceipt = (
   packageVersion: string,
   retained: ReadonlyArray<ComponentReceipt>,
   desired: ReadonlyArray<DesiredComponent>,
+  allSkills: boolean,
 ): ReceiptV2 => ({
   schemaVersion: 2,
   packageVersion,
+  allSkills,
   components: [...retained, ...desired.map((component) => componentToReceipt(component))].toSorted(
     (left, right) => left.key.localeCompare(right.key),
   ),

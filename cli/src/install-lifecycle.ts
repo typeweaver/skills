@@ -14,7 +14,7 @@ import {
   prepareLifecycle,
 } from "./lifecycle.js";
 import { planComponents } from "./planner.js";
-import { agentsRequireSkills, readReceiptState } from "./receipt.js";
+import { agentsRequireSkills, followsCatalog, readReceiptState } from "./receipt.js";
 
 const uniqueHarnesses = (harnesses: InstallRequest["harnesses"]) =>
   HARNESSES.filter((harness) => harnesses.includes(harness));
@@ -103,7 +103,10 @@ const buildInstall = (
   const retained = (receipt?.components ?? []).filter(
     (component) => !selectedKeys.has(component.key),
   );
-  const next = buildNextReceipt(packageVersion, retained, desired);
+  const allSkills =
+    request.skills.kind === "all" ||
+    (receipt !== undefined && followsCatalog(receipt, new Set(prepared.index.skills.keys())));
+  const next = buildNextReceipt(packageVersion, retained, desired, allSkills);
   return {
     plan: planComponents({
       desired,

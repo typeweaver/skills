@@ -71,6 +71,8 @@ export type ComponentReceipt = SkillComponentReceipt | AgentComponentReceipt;
 export type ReceiptV2 = {
   readonly schemaVersion: 2;
   readonly packageVersion: string;
+  /** Absent in receipts written before the selection was recorded. */
+  readonly allSkills?: boolean;
   readonly components: ReadonlyArray<ComponentReceipt>;
 };
 

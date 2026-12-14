@@ -1,4 +1,5 @@
-import type { DesiredComponent, ReceiptV2, RootPaths } from "./domain.js";
+import type { DesiredComponent, ReceiptV2, RootPaths, SkillComponentReceipt } from "./domain.js";
+import { HARNESSES } from "./domain.js";
 import { buildAgentComponent, buildSkillComponent } from "./content.js";
 import type { ActionReport, BuiltMutation, PreparedLifecycle, UpdateRequest } from "./lifecycle.js";
 import {
@@ -8,9 +9,41 @@ import {
   prepareLifecycle,
 } from "./lifecycle.js";
 import { planComponents } from "./planner.js";
-import { agentsRequireSkills, hasAgentWithoutSkill, readReceiptState } from "./receipt.js";
+import {
+  agentsRequireSkills,
+  followsCatalog,
+  hasAgentWithoutSkill,
+  installedSkillNames,
+  readReceiptState,
+} from "./receipt.js";
 
-const desiredForUpdate = (
+const bundledSkills = (prepared: PreparedLifecycle): ReadonlySet<string> =>
+  new Set(prepared.index.skills.keys());
+
+const newSkills = (
+  prepared: PreparedLifecycle,
+  receipt: ReceiptV2,
+): ReadonlyArray<DesiredComponent> => {
+  const installed = receipt.components.filter(
+    (component): component is SkillComponentReceipt => component.kind === "skill",
+  );
+  const first = installed[0];
+  if (first === undefined) {
+    return [];
+  }
+  const names = installedSkillNames(receipt);
+  const consumers = HARNESSES.filter((harness) =>
+    installed.some((component) => component.consumers.includes(harness)),
+  );
+  return [...prepared.index.skills.keys()]
+    .filter((name) => !names.has(name))
+    .flatMap((name): ReadonlyArray<DesiredComponent> => {
+      const desired = buildSkillComponent(prepared.index, name, consumers, first.requestedMode);
+      return desired === undefined ? [] : [desired];
+    });
+};
+
+const recordedComponents = (
   prepared: PreparedLifecycle,
   receipt: ReceiptV2,
 ): ReadonlyArray<DesiredComponent> =>
@@ -48,14 +81,18 @@ const buildUpdate = (
         "Run `equip-it install --skills all`, then retry update.",
     );
   }
-  const desired = desiredForUpdate(prepared, receipt);
+  const allSkills = followsCatalog(receipt, bundledSkills(prepared));
+  const desired = [
+    ...recordedComponents(prepared, receipt),
+    ...(allSkills ? newSkills(prepared, receipt) : []),
+  ];
   if (hasAgentWithoutSkill(desired)) {
     throw new Error(
       `This update would leave agents without any installed skill. ${agentsRequireSkills} ` +
         "Run `equip-it install --skills all` to add the repository skills, then retry update.",
     );
   }
-  const next = buildNextReceipt(packageVersion, [], desired);
+  const next = buildNextReceipt(packageVersion, [], desired, allSkills);
   return {
     plan: planComponents({
       desired,
@@ -76,15 +113,14 @@ const skillsNotInstalled = (prepared: PreparedLifecycle): ReadonlyArray<string> 
   if (state.kind !== "valid") {
     return [];
   }
-  const recorded = new Set(
-    state.receipt.components
-      .filter((component) => component.kind === "skill")
-      .map((component) => component.name),
-  );
+  const recorded = installedSkillNames(state.receipt);
   return [...prepared.index.skills.keys()].filter((name) => !recorded.has(name)).toSorted();
 };
 
-/** Refreshes exactly the components recorded in Receipt v2 and names the bundled skills it left out. */
+/**
+ * Refreshes the components recorded in Receipt v2. An installation that takes every bundled skill
+ * also gets the new ones; any other is told which bundled skills it lacks.
+ */
 export const updateLifecycle = (request: UpdateRequest, packageVersion: string): ActionReport => {
   const prepared = prepareLifecycle(request);
   const report = executeMutation(prepared, request, () =>
