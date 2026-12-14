@@ -54,7 +54,7 @@ an approval, a request for changes, or a comment.
 Recommend the one your verdict supports.
 Post nothing before the user answers.
 
-On their word, submit one review in English:
+On their word, check that the pull request's head is still the one you reviewed, and submit one review in English:
 
 - One inline comment per required change, on the exact lines it concerns.
   Say what fails and the smallest change that fixes it.
