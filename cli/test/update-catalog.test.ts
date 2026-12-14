@@ -11,11 +11,11 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { ContentSelection, Env } from "../src/domain.js";
+import type { ContentSelection, Env, ReceiptV2 } from "../src/domain.js";
 import { isRecord } from "../src/domain.js";
 import { rootPaths } from "../src/env.js";
 import { installLifecycle } from "../src/install-lifecycle.js";
-import { readReceiptState, SKILLS_OF_0_3_0 } from "../src/receipt.js";
+import { followsCatalog, readReceiptState, SKILLS_OF_0_3_0 } from "../src/receipt.js";
 import { uninstallLifecycle } from "../src/uninstall-lifecycle.js";
 import { updateLifecycle } from "../src/update-lifecycle.js";
 
@@ -141,18 +141,40 @@ it("a receipt without the record that holds every 0.3.0 skill gets new skills", 
   assert.isTrue(takesEverySkill(env));
 });
 
-it("a receipt without the record that lacks any one 0.3.0 skill keeps its selection", () => {
+const receiptHolding = (names: ReadonlyArray<string>, allSkills?: boolean): ReceiptV2 => ({
+  schemaVersion: 2,
+  packageVersion: "0.3.0",
+  ...(allSkills === undefined ? {} : { allSkills }),
+  components: names.map((name) => ({
+    key: `skill:${name}`,
+    kind: "skill",
+    name,
+    consumers: ["codex"],
+    artifacts: [],
+    requestedMode: "symlink",
+  })),
+});
+
+it("a receipt without the record counts only when it holds every 0.3.0 skill", () => {
+  assert.isTrue(followsCatalog(receiptHolding(baseline)));
   for (const missing of baseline) {
-    const env = temporaryEnv();
-    install(env, packageOf(baseline), {
-      kind: "names",
-      names: baseline.filter((name) => name !== missing),
-    });
-    rewriteSelectionRecord(env, undefined);
-    update(env, packageOf(afterBaseline));
-    assert.isFalse(installed(env, newSkill), `without ${missing}`);
-    assert.isFalse(takesEverySkill(env), `without ${missing}`);
+    const rest = baseline.filter((name) => name !== missing);
+    assert.isFalse(followsCatalog(receiptHolding(rest)), `without ${missing}`);
   }
+  assert.isFalse(followsCatalog(receiptHolding(baseline, false)));
+  assert.isTrue(followsCatalog(receiptHolding(["craft-it"], true)));
+});
+
+it("a receipt without the record that lacks a 0.3.0 skill keeps its selection", () => {
+  const env = temporaryEnv();
+  install(env, packageOf(baseline), {
+    kind: "names",
+    names: baseline.filter((name) => name !== "own-it"),
+  });
+  rewriteSelectionRecord(env, undefined);
+  update(env, packageOf(afterBaseline));
+  assert.isFalse(installed(env, newSkill));
+  assert.isFalse(takesEverySkill(env));
 });
 
 it("a recorded named selection is not inferred to take every skill", () => {
