@@ -93,6 +93,8 @@ npx equip-it install --claude-code --skills all --agents none --force
 `update` requires a valid Receipt v2 and preserves the recorded component
 selection, harness consumers, and skill projection mode. It does not install
 newly published skills or agents merely because they exist in a newer package.
+It lists the bundled skills it left out; add them with `equip-it install`,
+by name or with `--skills all`.
 
 An update replaces files that still match the previously installed hashes and
 removes obsolete managed files. Local modifications are conflicts; pass

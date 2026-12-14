@@ -57,10 +57,10 @@ Use plain words, and explain a term of the specialty in half a sentence the firs
 Name a file, symbol, or setting only when the reader must find it or act on it.
 
 A decision is a choice a competent engineer could have made differently.
-List each one, say who made it where the user did, and mark a choice that departs from the usual way.
+List each one with who made it, and mark a choice that departs from the usual way.
 State what you are unsure about instead of defending it.
 
-Everything but How it works reads in two minutes at any size.
+Everything but How it works and Decisions reads in two minutes at any size; no decision is cut for length.
 A small change may leave out a section that has nothing to say, but never What this does.
 
 When the repository has its own pull request template, use it and fit this content into it.

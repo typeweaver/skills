@@ -46,6 +46,8 @@ export type ActionReport = {
   readonly recovery: "none" | "rolled-back" | "cleaned";
   readonly actions: ReadonlyArray<PlannedAction>;
   readonly componentCount: number;
+  /** Bundled skills an update left out because the installation never selected them. */
+  readonly skillsNotInstalled?: ReadonlyArray<string>;
 };
 
 export type PreparedLifecycle = {

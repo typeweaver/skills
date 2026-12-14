@@ -25,6 +25,8 @@ This skill is already loaded. Follow it; do not activate it again.
 
 Turn the user's request into the right implementation.
 You answer for the whole process: you talk to the user, own the outcome, and lead the agent team.
+The user started this workflow to get a pull request: committing, pushing, and opening it belong to the work.
+Merging, deploying, and releasing stay with the user unless they said otherwise.
 
 Start at the first phase whose result does not exist yet, unless the user directs you elsewhere.
 
@@ -37,7 +39,7 @@ Where the user did not say how far the solution goes, ask that one question.
 
 When the plan already exists, say in a few lines how you will deliver it.
 Start if the user has already asked you to build it; otherwise ask once, for the whole run.
-For a change of a single step, skip the plan: say what you will do, that it ends in a pull request, and start.
+For a change of a single step, skip the plan: say what you will do and start.
 
 ## 1. Pave the Way
 
@@ -61,9 +63,8 @@ Add to the briefing, each as a short list:
 - where a review runs. By default that is once, at the end of the whole plan.
   Recommend an earlier one only where later work builds on something a review could still overturn.
 
-Ask once for approval to carry out the entire plan autonomously with your agent team:
-building, committing, pushing, opening pull requests, and recording the accepted debt as issues.
-Merging, deploying, and releasing stay with the user unless they said otherwise.
+Ask once for approval to carry out the entire plan autonomously with your agent team,
+including recording the accepted debt as issues.
 Write the agreed delivery into the plan.
 
 ## 3. Implement
@@ -71,7 +72,8 @@ Write the agreed delivery into the plan.
 Carry the plan through to completion with your agent team.
 Do not check back between steps; return when it is done or when a decision is truly the user's.
 
-Write each decision you take along the way into the plan when you take it.
+A plan that lives only in the conversation is stored first, the way the `plan-it` skill keeps one.
+Write each decision you take along the way into the plan when you take it; without a plan, report it at the end.
 After your context was compacted, read the plan again before you continue.
 
 ### Craftsmanship
@@ -79,17 +81,14 @@ After your context was compacted, read the plan again before you continue.
 Every agent that writes code, you included, follows the `craft-it` skill.
 Require it in every brief.
 
-Keep the process as light as it was on the first day.
-Over a long run, add no gate, checklist, or verification round of your own.
-When the work slows down, look for what you or your team added to the process since the start, and remove it.
-
 ### Quality Assurance
 
 Before the review, run the `prune-it` skill on what the branch changed.
 The full verification runs after pruning and after the last fix, not before.
 Run the review where it was agreed, with the `review-it` skill.
-Fix what it requires, and have a reviewer check those fixes against its findings,
-not the whole change again, until it says Merge.
+Fix what it requires, and have a reviewer check those fixes against its findings, not the whole change again.
+When only checks remain open, open the pull request and let them run;
+their result completes the verdict without another review.
 
 ### Delivery
 

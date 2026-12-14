@@ -27,8 +27,8 @@ A comment that calls something intentional is a claim about the past; check whet
 - **Tests.** Tests that mirror the implementation, repeat each other, or assert nothing.
   Expected values computed by the code under test, and mocks that implement the behavior they claim to check.
   Production code and exports that only tests use.
-- **Rules and gates.** Rules in agent instructions and docs that no longer hold, change nothing,
-  or restate what a check enforces. Gates that repeat on every step what one run at the end would show.
+- **Rules and checks.** Rules in agent instructions and docs that no longer hold, change nothing,
+  or restate what a check enforces. Checks that cost more on every run than they catch.
 
 These are the usual kinds, not the limit.
 
@@ -44,7 +44,7 @@ Remove a safeguard, fallback, or shim only when the code shows its case cannot a
 one that guards stored data, outside input, or deployed clients goes in the report.
 Remove a test only when another still covers the behavior.
 A test that fails on the untouched code points to a bug, not to junk.
-Report rules and gates, wherever they live, instead of removing them,
+Report rules and checks, wherever they live, instead of removing them,
 unless this change added the check that replaces the rule.
 Name the lint, type, or test that could carry a rule in place of its prose.
 

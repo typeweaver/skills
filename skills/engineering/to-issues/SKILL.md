@@ -38,9 +38,9 @@ Do not put credentials, tokens, private keys, `.env` contents, or unpublished in
 
 ## Publish
 
-Create the issues in the repository's GitHub tracker, with its label for debt where it has one.
-The user's approval of a debt covers recording it.
-Where you have no such approval or no access, return the issues as drafts in your response.
+Create the issues in the repository's GitHub tracker, with its label for debt where it has one,
+when the user asked you to record the debt or approved a delivery that includes recording it.
+Otherwise, or without access, return the issues as drafts in your response.
 Write no issue files into the repository.
 
 ## Finish

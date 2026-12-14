@@ -106,10 +106,11 @@ shape or prototype → plan → build → prune → review → PR
 ```
 
 When those phases are needed, the user confirms the shared understanding and
-approves the plan. Existing confirmations and approvals carry forward. Approving
-the plan in `drive-it` covers building, committing, pushing, opening pull
-requests, and recording the accepted debt as issues. Merging, review requests,
-deployment, and release each need their own approval. `summarize-it` briefs the user on what to expect
+approves the plan. Existing confirmations and approvals carry forward. Starting
+`drive-it` asks for a pull request, so committing, pushing, and opening it
+belong to the work; approving the plan also covers recording the accepted debt
+as issues. Merging, review requests, deployment, and release each need their
+own approval. `summarize-it` briefs the user on what to expect
 and how it works; each focused skill also works independently.
 
 ## Skill catalog
