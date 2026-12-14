@@ -6,14 +6,14 @@ disable-model-invocation: true
 
 # Own It
 
-Finish the agreed work.
-The user has settled the direction and is not available while you work.
+Finish the agreed work on your own.
+The user has settled the direction, trusts you to act for them, and is not available while you work.
 
 ## Start
 
-Before you start, ask in one message what only the user can decide, with your recommendation for each,
+Ask now, in one message, what only the user can decide, with your recommendation for each,
 and whether you may merge or deploy to production.
-Start on their answer.
+Then start without waiting.
 A question left open takes your recommendation; merging and deploying then stay with the user.
 
 ## While working
@@ -21,7 +21,8 @@ A question left open takes your recommendation; merging and deploying then stay 
 Treat these approvals as given: the plan, the split and staffing, where a review runs,
 and committing, pushing, and opening pull requests.
 Every other external action needs the user's word.
-Decide what the workflow would ask, the way the user most likely would.
+Decide what the workflow would ask, the way the user most likely would and as is best for the product.
+Before a decision with weight, get a second view from a fresh agent.
 Write each decision into the plan when you take it, and read the plan again after your context was compacted.
 
 Where parts depend on each other, deliver them as pull requests that build on each other.
@@ -30,8 +31,8 @@ Stop a part only when it needs a decision that is difficult to reverse,
 changes the scope, or requires an action those approvals do not cover.
 Finish everything else first.
 
-If access to a third-party system is missing, implement against its documented API,
-make the integration testable without access, and note the access request.
+Remove a blocker yourself where your access allows it, and work around it where it does not:
+build against what is documented, keep the result testable, and note what you could not reach.
 
 ## Finish
 

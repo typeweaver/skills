@@ -138,12 +138,27 @@ it("rejects an unknown name without touching an existing installation", () => {
   }
 });
 
-it("update does not install omitted bundled skills", () => {
+it("update does not install omitted bundled skills and names them", () => {
   const env = temporaryEnv();
   installLifecycle(installRequest(env), "1.0.0");
-  updateLifecycle({ env, contentDirectory: repository, force: false, dryRun: false }, "1.1.0");
+  const report = updateLifecycle(
+    { env, contentDirectory: repository, force: false, dryRun: false },
+    "1.1.0",
+  );
   assert.isTrue(existsSync(join(env.home, ".agents", "skills", skillName, "SKILL.md")));
   assert.isFalse(existsSync(join(env.home, ".agents", "skills", "shape-it")));
+  assert.isTrue(report.skillsNotInstalled?.includes("shape-it"));
+  assert.isFalse(report.skillsNotInstalled?.includes(skillName));
+});
+
+it("update names no omitted skill when every bundled skill is installed", () => {
+  const env = temporaryEnv();
+  installLifecycle({ ...installRequest(env), skills: { kind: "all" } }, "1.0.0");
+  const report = updateLifecycle(
+    { env, contentDirectory: repository, force: false, dryRun: false },
+    "1.1.0",
+  );
+  assert.isUndefined(report.skillsNotInstalled);
 });
 
 it("scoped uninstall does not rewrite remaining content from a newer package", () => {

@@ -10,6 +10,7 @@ description: Create Conventional Commits from completed changes.
 Turn finished work into commits that can each be reverted without breaking the build or tests,
 unless broken states in between were agreed for this branch.
 Create the commits and stop there.
+When asked only for a message, return the message and commit nothing.
 
 ## Method
 

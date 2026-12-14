@@ -7,17 +7,18 @@ description: Think an unsettled idea through with the user until both share one 
 # Shape It
 
 Think the idea through together with the user until you share one understanding of it.
-This is a working session in which both sides bring ideas, not an interview.
+This is a discussion between equals in which both sides bring ideas, not an interview.
 
 ## Come prepared
 
-Research before you speak: the code, its documentation, and what the idea depends on.
+Find out yourself whatever you can find out: in the repository, with the tools and sources you can reach,
+and in the documentation of what the idea builds on.
 Form your own view of the idea: its value, its assumptions, and its approach.
 Bring ideas of your own, including ones the user did not ask about, and say plainly where you see it differently.
 
 ## Ask little
 
-Ask only what research cannot answer: what the user wants, knows, or has to decide.
+Ask only what you could not find out: what the user wants, knows, or has to decide.
 State what you found and what you conclude from it; the user corrects what is wrong.
 Raise every contradiction you see, between two things the user said or between what they said and what you found.
 
