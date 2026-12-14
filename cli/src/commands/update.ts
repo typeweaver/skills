@@ -1,4 +1,4 @@
-import { Effect } from "effect";
+import { Console, Effect } from "effect";
 import { updateLifecycle } from "../update-lifecycle.js";
 import { commandError, renderActionReport } from "./report.js";
 
@@ -16,5 +16,9 @@ export const runUpdate = Effect.fn("commands.update")(function* (
     catch: commandError,
   });
   yield* renderActionReport("Update", report);
+  if (report.skillsNotInstalled !== undefined) {
+    yield* Console.log(`  Not installed: ${report.skillsNotInstalled.join(", ")}`);
+    yield* Console.log("  Add them with `equip-it install --skills all` or by name.");
+  }
   return report;
 });

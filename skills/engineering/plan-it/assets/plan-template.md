@@ -31,23 +31,36 @@ milestones, or a plan this one continues.>
 
 ## Decisions
 
-- **<Decision>** — <The alternative it beat, why that one lost, and what this
-  forces in implementation. Where the choice rests on an unverified assumption,
-  add the observation that would reverse it.>
+- **<What was to decide>** — <The options, the choice, why the others lost,
+  and what this forces in implementation. Who made it: the user or the planner.
+  Where the choice rests on an unverified assumption, add the observation that
+  would reverse it.>
+
+## Accepted debt
+
+- **<What the plan leaves worse than it should be>** — <What that saves now and
+  what it costs later. Omit this section when the plan takes on none.>
 
 ## Plan
 
 - [ ] 1. **<Step title: the change to the system>**
   - **Outcome:** <State that will exist when this step is complete.>
-  - **Done when:** <Command to run, file that exists, or test that passes, and
-    the repository's checks pass.>
+  - **Done when:** <The cheapest command, file that exists, or test that passes
+    and proves this step.>
 - [ ] 2. **<Step title: the change to the system>**
   - **Outcome:** <State that will exist when this step is complete.>
-  - **Done when:** <Command to run, file that exists, or test that passes, and
-    the repository's checks pass.>
+  - **Done when:** <The cheapest command, file that exists, or test that passes
+    and proves this step.>
+
+## Delivery
+
+<Keep this section once the delivery is agreed: the pull requests and their
+order, the team, and where a review runs.>
 
 ## Final validation
 
+- <The full verification, run once on the final head: full suite, end-to-end
+  tests, CI>
 - <Behavior check, regression check, or the document or operational setting this
   change makes false>
 

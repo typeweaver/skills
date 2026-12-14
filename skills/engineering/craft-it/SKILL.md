@@ -2,49 +2,41 @@
 name: craft-it
 description: Use whenever code is changed,
   whether for a new feature, bug fix, refactoring, or any other implementation work.
+  Not for throwaway prototypes.
 ---
 
 # Craft It
 
-Build the smallest complete change for the agreed outcome.
+Build what was agreed, as well as it can be built.
+The agreement decides how far the solution goes; the effort does not.
+Raise a better direction instead of building it on your own, and note what you find beside the outcome as a follow-up.
+Report each choice a competent engineer could have made differently:
+what was to decide, the options, your choice, and why.
+Where the outcome is a measure, fix how it is measured before you start, and report that figure.
 
-Keep complexity and code to a minimum. Write code that is easy for humans
-and agents to read, understand, and change. Solve complex problems simply enough
-that others can still follow the solution.
+## Checks
 
-Work pragmatically and never lose sight of the agreed outcome.
-Only invest in additional abstraction, flexibility, or optimization
-when it provides a concrete benefit.
+A check is worth running where its result can change your next decision.
+While you work, that is the fast, narrow check on what you touched.
+The full suite, end-to-end tests, and CI run once per result that ships on its own, on the head that will ship.
+A step you hand to a lead or merge into an integration branch is not that point.
+A check that already ran on this state has nothing new to tell you.
+When the final run fails, collect every failure, fix them together, and run it again.
 
-Assume that the best code is no code.
-If you can simplify existing logic or remove code without affecting the desired
-behavior or outcome, do it.
+Before you add a check, a rule, or a step to the process, say which failure it catches that the existing ones miss.
+If you cannot, do not add it; every later change would pay for it.
+A check the repository's instructions or hooks demand at a given point runs there.
 
-Follow the repository's conventions by default, but do not follow them blindly.
-If another approach improves simplicity, clarity, or maintainability,
-take that approach.
+## Code
 
-Leave the area you touch cleaner than you found it.
-Make small improvements along the way when they are safe and do not add unnecessary scope.
-Report larger refactorings, structural problems, or technical debt you discover
-as follow-ups after the implementation.
+Remove code your change makes unnecessary.
+Follow the repository's conventions unless another way is clearly better; then take it and say so.
 
-Write code clearly enough that comments are usually unnecessary.
-Prefer self-explanatory code and only add comments when something important cannot
-be expressed through structure and naming. Keep such comments to the necessary minimum.
+Write no comments by default.
+A comment may state a fact the code cannot: a unit, a contract, the source of a constant.
+Never justify, narrate, or record history in a comment.
+A justification outlives its reason and keeps the next reader from improving the code.
+Document a public interface where its users need it, and nothing else.
 
-Treat public interfaces, however, like the API of a published package.
-Document exports from deeper modules so that their contract, usage, and relevant
-constraints are understandable without knowing the implementation.
-
-Test changed behavior and interfaces, not implementation internals.
-If testing requires stubbing or mocking internal details, reconsider how
-responsibilities and dependencies are separated.
-
-Keep testing proportional to the change. Tests should provide confidence against
-regressions and future changes, not become a second implementation. Invest most
-of the effort in the actual behavior and add only the tests that meaningfully protect it.
-
-Focus on integration tests that verify relevant behavior across interfaces.
-Add unit tests where isolated logic provides clear value,
-such as for complex calculations or algorithms.
+Test behavior through public interfaces, with the step that adds it.
+Prefer integration tests, and add unit tests for isolated logic such as a calculation or an algorithm.

@@ -197,6 +197,11 @@ const readDiskEntry = (target: string): DiskEntry => {
 
 export const fingerprintDisk = (disk: DiskEntry): string => sha256(JSON.stringify(disk));
 
+/** Whether nothing exists at the node's target. Reads no content. */
+export const nodeTargetIsFree = (roots: RootPaths, node: DesiredNode): boolean =>
+  validateNodeAncestors(roots, node) === "missing" ||
+  lstatIfPresent(resolveInRoot(roots, node.root, node.relativePath)) === undefined;
+
 export const inspectNode = (roots: RootPaths, node: DesiredNode): NodeSnapshot => {
   const ancestors = validateNodeAncestors(roots, node);
   const disk =

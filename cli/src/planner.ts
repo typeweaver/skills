@@ -52,6 +52,31 @@ const modeChanged = (previous: ComponentReceipt | undefined, desired: DesiredCom
   desired.kind === "skill" &&
   previous.requestedMode !== desired.requestedMode;
 
+const planUnmatched = (
+  component: DesiredComponent,
+  previous: ComponentReceipt | undefined,
+  snapshot: NodeSnapshot,
+  options: PlanComponentsOptions,
+): PlannedAction | { readonly reason: string; readonly snapshot: NodeSnapshot } => {
+  if (previous === undefined && !options.allowAdoption) {
+    return {
+      reason:
+        "Existing content is not owned by this installation; " +
+        "`equip-it install --force` takes it over.",
+      snapshot,
+    };
+  }
+  if (options.force) {
+    return action("Replace", component.key, snapshot);
+  }
+  return {
+    reason: modeChanged(previous, component)
+      ? "Changing an installed skill between symlink and copy mode requires --force."
+      : "Existing content is foreign or has been modified; rerun with --force to replace this component.",
+    snapshot,
+  };
+};
+
 const planDesiredNode = (
   component: DesiredComponent,
   previous: ComponentReceipt | undefined,
@@ -82,14 +107,7 @@ const planDesiredNode = (
   ) {
     return action("Replace", component.key, snapshot);
   }
-  return options.force
-    ? action("Replace", component.key, snapshot)
-    : {
-        reason: modeChanged(previous, component)
-          ? "Changing an installed skill between symlink and copy mode requires --force."
-          : "Existing content is foreign or has been modified; rerun with --force to replace this component.",
-        snapshot,
-      };
+  return planUnmatched(component, previous, snapshot, options);
 };
 
 const withSingleNode = (component: DesiredComponent, node: DesiredNode): DesiredComponent => ({

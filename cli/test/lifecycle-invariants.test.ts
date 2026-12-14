@@ -20,7 +20,7 @@ import { rootPaths } from "../src/env.js";
 import { uninstallLifecycle } from "../src/uninstall-lifecycle.js";
 
 const repository = resolve(import.meta.dirname, "../..");
-const skillName = "define-goal";
+const skillName = "aim-it";
 const temporaryDirectories = new Set<string>();
 
 const temporaryDirectory = (prefix: string): string => {
@@ -117,6 +117,44 @@ it("recovers a planted applying journal before the next mutation", () => {
   assert.isFalse(existsSync(join(roots.state, "transaction.json")));
 });
 
+it("rollback keeps a target that the interrupted create never moved into place", () => {
+  const env = temporaryEnv();
+  installLifecycle(installRequest(env), "1.0.0");
+  const roots = rootPaths(env);
+  const id = "33333333-3333-4333-8333-333333333333";
+  const skills = join(env.home, ".agents", "skills");
+  const foreign = join(skills, "someone-elses");
+  const temporary = `.equip-it-${id}-0-new`;
+  mkdirSync(foreign);
+  writeFileSync(join(foreign, "notes.txt"), "mine");
+  mkdirSync(join(skills, temporary));
+  writeFileSync(
+    join(roots.state, "transaction.json"),
+    `${JSON.stringify({
+      schemaVersion: 1,
+      id,
+      phase: "applying",
+      previousReceipt: readFileSync(join(roots.state, "receipt.json"), "utf8"),
+      entries: [
+        {
+          root: "canonical-skills",
+          relativePath: "someone-elses",
+          backupRelativePath: `.equip-it-${id}-0-backup`,
+          hadOriginal: false,
+          temporaryRelativePath: temporary,
+        },
+      ],
+    })}\n`,
+  );
+  const report = updateLifecycle(
+    { env, contentDirectory: repository, force: false, dryRun: false },
+    "1.1.0",
+  );
+  assert.equal(report.recovery, "rolled-back");
+  assert.equal(readFileSync(join(foreign, "notes.txt"), "utf8"), "mine");
+  assert.isFalse(existsSync(join(skills, temporary)));
+});
+
 it("rejects an unknown name without touching an existing installation", () => {
   const env = temporaryEnv();
   const canonical = join(env.home, ".agents", "skills", skillName);
@@ -138,12 +176,51 @@ it("rejects an unknown name without touching an existing installation", () => {
   }
 });
 
-it("update does not install omitted bundled skills", () => {
+it("update does not install omitted bundled skills and names them", () => {
   const env = temporaryEnv();
   installLifecycle(installRequest(env), "1.0.0");
-  updateLifecycle({ env, contentDirectory: repository, force: false, dryRun: false }, "1.1.0");
+  const report = updateLifecycle(
+    { env, contentDirectory: repository, force: false, dryRun: false },
+    "1.1.0",
+  );
   assert.isTrue(existsSync(join(env.home, ".agents", "skills", skillName, "SKILL.md")));
   assert.isFalse(existsSync(join(env.home, ".agents", "skills", "shape-it")));
+  assert.isTrue(report.skillsNotInstalled?.includes("shape-it"));
+  assert.isFalse(report.skillsNotInstalled?.includes(skillName));
+});
+
+it("update names omitted skills from the receipt that recovery restores", () => {
+  const env = temporaryEnv();
+  installLifecycle(installRequest(env), "1.0.0");
+  const roots = rootPaths(env);
+  const partial = readFileSync(join(roots.state, "receipt.json"), "utf8");
+  installLifecycle({ ...installRequest(env), skills: { kind: "all" } }, "1.0.0");
+  writeFileSync(
+    join(roots.state, "transaction.json"),
+    `${JSON.stringify({
+      schemaVersion: 1,
+      id: "22222222-2222-4222-8222-222222222222",
+      phase: "applying",
+      previousReceipt: partial,
+      entries: [],
+    })}\n`,
+  );
+  const report = updateLifecycle(
+    { env, contentDirectory: repository, force: false, dryRun: false },
+    "1.1.0",
+  );
+  assert.equal(report.recovery, "rolled-back");
+  assert.isTrue(report.skillsNotInstalled?.includes("shape-it"));
+});
+
+it("update names no omitted skill when every bundled skill is installed", () => {
+  const env = temporaryEnv();
+  installLifecycle({ ...installRequest(env), skills: { kind: "all" } }, "1.0.0");
+  const report = updateLifecycle(
+    { env, contentDirectory: repository, force: false, dryRun: false },
+    "1.1.0",
+  );
+  assert.isUndefined(report.skillsNotInstalled);
 });
 
 it("scoped uninstall does not rewrite remaining content from a newer package", () => {

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Refactor It"
+  short_description: "Refactor a large part of a codebase in one sweep, verified once at the end"
+  default_prompt: "Use $refactor-it to carry out this agreed refactoring in one sweep and verify it once at the end."

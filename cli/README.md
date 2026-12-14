@@ -53,7 +53,7 @@ use `--skills all` or name the skills the agent needs.
 | Command     | Purpose                                                        |
 | ----------- | -------------------------------------------------------------- |
 | `install`   | Add the selected skills, agents, and harness consumers         |
-| `update`    | Refresh exactly the components recorded by the current receipt |
+| `update`    | Refresh the installed components; add new skills to a full set |
 | `doctor`    | Inspect roots, receipt, transaction state, and installed files |
 | `uninstall` | Remove the complete installation or an explicit subset         |
 
@@ -90,9 +90,26 @@ npx equip-it install --claude-code --skills all --agents none --force
 
 ## Updates
 
-`update` requires a valid Receipt v2 and preserves the recorded component
-selection, harness consumers, and skill projection mode. It does not install
-newly published skills or agents merely because they exist in a newer package.
+`update` requires a valid Receipt v2 and preserves the recorded harness
+consumers and skill projection mode.
+
+An installation that took every skill follows the catalog: `update` also
+installs the skills a newer package adds, for the harnesses that hold every
+installed skill. That is an installation made with
+`--skills all`, or with every skill selected in the guided install. Installing
+further skills by name keeps it; uninstalling a skill from its last harness
+ends it, and `install --skills all` starts it again. An installation made by
+0.3.0, which did not record the selection, counts when it holds every skill of
+that release.
+
+`update` never takes over a target it does not own: a new skill whose folder
+already exists is left out, with or without `--force`, and is listed as not
+installed. The next `update` tries again.
+`equip-it install --skills <name> --force` takes the folder over.
+
+An installation of named skills keeps its selection. `update` lists the bundled
+skills it lacks; add them with `equip-it install`. New agents are never added
+by `update`.
 
 An update replaces files that still match the previously installed hashes and
 removes obsolete managed files. Local modifications are conflicts; pass
@@ -112,7 +129,7 @@ A scoped uninstall can remove selected components or only selected harness
 consumers. It requires a valid receipt so that remaining consumers stay intact:
 
 ```bash
-npx equip-it uninstall --claude-code --skills aurelius
+npx equip-it uninstall --claude-code --skills craft-it
 ```
 
 Modified managed files stop uninstall unless `--force` is supplied. If the

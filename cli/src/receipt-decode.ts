@@ -98,6 +98,36 @@ const parseComponent = (value: unknown): ComponentReceipt | undefined => {
   return base.kind === "skill" ? parseSkillComponent(base) : parseAgentComponent(base);
 };
 
+const parseComponents = (
+  values: ReadonlyArray<unknown>,
+): ReadonlyArray<ComponentReceipt> | undefined => {
+  const components: Array<ComponentReceipt> = [];
+  const keys = new Set<string>();
+  for (const candidate of values) {
+    const component = parseComponent(candidate);
+    if (component === undefined || keys.has(component.key)) {
+      return undefined;
+    }
+    keys.add(component.key);
+    components.push(component);
+  }
+  return components;
+};
+
+const isSelectionRecord = (value: unknown): value is boolean | undefined =>
+  value === undefined || typeof value === "boolean";
+
+const receiptOf = (
+  packageVersion: string,
+  allSkills: boolean | undefined,
+  components: ReadonlyArray<ComponentReceipt>,
+): ReceiptV2 => ({
+  schemaVersion: 2,
+  packageVersion,
+  ...(allSkills === undefined ? {} : { allSkills }),
+  components,
+});
+
 const parseReceiptValue = (value: unknown): ReceiptState => {
   if (isRecord(value) && value["schemaVersion"] === undefined && value["files"] !== undefined) {
     return { kind: "legacy", message: "Legacy schema-less receipt found." };
@@ -114,18 +144,15 @@ const parseReceiptValue = (value: unknown): ReceiptState => {
   ) {
     return { kind: "invalid", message: "Receipt packageVersion or components are invalid." };
   }
-  const components: Array<ComponentReceipt> = [];
-  const keys = new Set<string>();
-  for (const candidate of componentsValue) {
-    const component = parseComponent(candidate);
-    if (component === undefined || keys.has(component.key)) {
-      return { kind: "invalid", message: "Receipt contains an invalid or duplicate component." };
-    }
-    keys.add(component.key);
-    components.push(component);
+  const allSkills = value["allSkills"];
+  if (!isSelectionRecord(allSkills)) {
+    return { kind: "invalid", message: "Receipt allSkills must be a boolean." };
   }
-  const receipt: ReceiptV2 = { schemaVersion: 2, packageVersion, components };
-  return { kind: "valid", receipt };
+  const components = parseComponents(componentsValue);
+  if (components === undefined) {
+    return { kind: "invalid", message: "Receipt contains an invalid or duplicate component." };
+  }
+  return { kind: "valid", receipt: receiptOf(packageVersion, allSkills, components) };
 };
 
 export const parseReceipt = (raw: string): ReceiptState => {

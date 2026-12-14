@@ -22,15 +22,13 @@ small, explicit, and portable across supported agent harnesses.
   changes.
 - Use `scripts/` only for repository-wide maintenance helpers.
 
-`GLOSSARY.md` at the repository root is the canonical domain language. Use
-those terms exactly. Do not invent synonyms for a defined term.
-
 ## Writing skills
 
-[Read and apply the skill philosophy](docs/skill-philosophy.md) before adding,
-revising, or reviewing a skill. It defines the repository's rules for skill
-scope, triggering, structure, writing, safety, and validation.
-
+- Give a skill one job, and keep only sentences that change what an agent does:
+  cut any sentence the agent would follow if it were deleted.
+- State principles and limits, not personas, mindsets, or lists of cases.
+- Keep a fixed form only where a reader or another skill relies on it.
+- Refer to another skill by name instead of copying its rules.
 - Write reusable instructions and repository documentation in English.
 - Write Markdown prose as one sentence or clause per line. Keep every line
   under 120 characters; `check-skills.sh` fails on longer ones.

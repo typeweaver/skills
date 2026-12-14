@@ -23,7 +23,7 @@ import { rootPaths } from "../src/env.js";
 import { uninstallLifecycle } from "../src/uninstall-lifecycle.js";
 
 const repository = resolve(import.meta.dirname, "../..");
-const skillName = "define-goal";
+const skillName = "aim-it";
 const temporaryDirectories = new Set<string>();
 
 const temporaryDirectory = (prefix: string): string => {
@@ -103,7 +103,7 @@ it("rejects selecting an agent without installing the repository skills", () => 
     );
   }, /install the repository skills too/u);
   assert.isFalse(existsSync(join(env.home, ".claude", "agents", "aurelius-drive.md")));
-  assert.isFalse(existsSync(join(env.home, ".agents", "skills", "aurelius")));
+  assert.isFalse(existsSync(join(env.home, ".agents", "skills", "drive-it")));
 });
 
 it("installs routed skills alongside the agent in a normal selection", () => {
@@ -124,7 +124,7 @@ it("installs routed skills alongside the agent in a normal selection", () => {
 
   assert.isTrue(report.componentCount > 1);
   assert.isTrue(existsSync(join(env.home, ".agents", "skills", "shape-it")));
-  assert.isTrue(existsSync(join(env.home, ".agents", "skills", "aurelius")));
+  assert.isTrue(existsSync(join(env.home, ".agents", "skills", "drive-it")));
   const adapter = join(env.home, ".claude", "agents", "aurelius-drive.md");
   assert.isTrue(existsSync(adapter));
   assert.match(readFileSync(adapter, "utf8"), /<!-- BEGIN preloaded skill: drive-it -->/u);

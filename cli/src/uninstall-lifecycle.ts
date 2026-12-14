@@ -15,7 +15,12 @@ import {
   prepareLifecycle,
 } from "./lifecycle.js";
 import { desiredComponentFromReceipt, planComponents } from "./planner.js";
-import { hasAgentWithoutSkill, readReceiptState } from "./receipt.js";
+import {
+  followsCatalog,
+  hasAgentWithoutSkill,
+  installedSkillNames,
+  readReceiptState,
+} from "./receipt.js";
 import { buildReceiptlessUninstall } from "./uninstall-receiptless.js";
 
 export type UninstallRequest = MutationBase & {
@@ -121,7 +126,16 @@ const buildManagedUninstall = (
         "Uninstall the agents too (`--agents all`), or keep at least one skill.",
     );
   }
-  const next = remainingCount === 0 ? null : buildNextReceipt(packageVersion, retained, desired);
+  const remainingSkills = new Set(
+    [...retained, ...desired]
+      .filter((component) => component.kind === "skill")
+      .map((component) => component.name),
+  );
+  const allSkills =
+    followsCatalog(receipt) &&
+    [...installedSkillNames(receipt)].every((name) => remainingSkills.has(name));
+  const next =
+    remainingCount === 0 ? null : buildNextReceipt(packageVersion, retained, desired, allSkills);
   const previous = selectedPrevious(receipt, retained);
   const plan = planComponents({
     desired,

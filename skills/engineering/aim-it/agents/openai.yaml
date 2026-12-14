@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aim It"
+  short_description: "Turn a request into a goal an agent can work against alone"
+  default_prompt: "Use $aim-it to turn this into one goal an agent can pursue on its own, with evidence for done and a clear stopping point."

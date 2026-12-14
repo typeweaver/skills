@@ -46,6 +46,8 @@ export type ActionReport = {
   readonly recovery: "none" | "rolled-back" | "cleaned";
   readonly actions: ReadonlyArray<PlannedAction>;
   readonly componentCount: number;
+  /** Bundled skills an update left out because the installation never selected them. */
+  readonly skillsNotInstalled?: ReadonlyArray<string>;
 };
 
 export type PreparedLifecycle = {
@@ -58,6 +60,7 @@ export type BuiltMutation = {
   readonly plan: OperationPlan;
   readonly nextReceipt: ReceiptV2 | null;
   readonly componentCount: number;
+  readonly skillsNotInstalled?: ReadonlyArray<string>;
 };
 
 export const prepareLifecycle = (request: MutationBase): PreparedLifecycle => {
@@ -104,6 +107,11 @@ const throwConflicts = (plan: OperationPlan): void => {
   });
 };
 
+const omittedSkills = (built: BuiltMutation): Pick<ActionReport, "skillsNotInstalled"> =>
+  built.skillsNotInstalled === undefined || built.skillsNotInstalled.length === 0
+    ? {}
+    : { skillsNotInstalled: built.skillsNotInstalled };
+
 const dryRunMutation = (prepared: PreparedLifecycle, build: () => BuiltMutation): ActionReport => {
   const pending = transactionStatus(prepared.roots);
   if (pending !== "none") {
@@ -116,6 +124,7 @@ const dryRunMutation = (prepared: PreparedLifecycle, build: () => BuiltMutation)
     recovery: "none",
     actions: built.plan.actions,
     componentCount: built.componentCount,
+    ...omittedSkills(built),
   };
 };
 
@@ -147,6 +156,7 @@ export const executeMutation = (
       recovery,
       actions: built.plan.actions,
       componentCount: built.componentCount,
+      ...omittedSkills(built),
     };
   });
 };
@@ -155,9 +165,11 @@ export const buildNextReceipt = (
   packageVersion: string,
   retained: ReadonlyArray<ComponentReceipt>,
   desired: ReadonlyArray<DesiredComponent>,
+  allSkills: boolean,
 ): ReceiptV2 => ({
   schemaVersion: 2,
   packageVersion,
+  allSkills,
   components: [...retained, ...desired.map((component) => componentToReceipt(component))].toSorted(
     (left, right) => left.key.localeCompare(right.key),
   ),

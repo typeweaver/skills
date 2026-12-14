@@ -62,16 +62,16 @@ try {
     "--opencode",
     "--kiro",
     "--skills",
-    "aurelius",
+    "craft-it",
     "--agents",
     "review-it",
     "--yes",
     ...copy,
   );
 
-  const canonical = join(home, ".agents", "skills", "aurelius", "SKILL.md");
-  const claudeSkill = join(home, ".claude", "skills", "aurelius");
-  const kiroSkill = join(home, ".kiro", "skills", "aurelius");
+  const canonical = join(home, ".agents", "skills", "craft-it", "SKILL.md");
+  const claudeSkill = join(home, ".claude", "skills", "craft-it");
+  const kiroSkill = join(home, ".kiro", "skills", "craft-it");
   const receipt = join(configHome, "equip-it", "receipt.json");
   assert(existsSync(canonical), "canonical skill was not installed");
   assert(existsSync(join(home, ".claude", "agents", "review-it.md")), "Claude agent missing");
@@ -101,7 +101,7 @@ try {
   run("doctor");
   run("uninstall");
 
-  assert(!existsSync(join(home, ".agents", "skills", "aurelius")), "canonical skill remains");
+  assert(!existsSync(join(home, ".agents", "skills", "craft-it")), "canonical skill remains");
   assert(!existsSync(claudeSkill), "Claude skill remains");
   assert(!existsSync(kiroSkill), "Kiro skill remains");
   assert(!existsSync(join(home, ".claude", "agents", "review-it.md")), "Claude agent remains");

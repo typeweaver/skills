@@ -1,4 +1,4 @@
 interface:
   display_name: "Craft It"
-  short_description: "Build the smallest complete change for an agreed outcome"
-  default_prompt: "Use $craft-it to implement this agreed code change with proportional behavior tests and report larger follow-ups."
+  short_description: "Build what was agreed as well as it can be built"
+  default_prompt: "Use $craft-it to implement this agreed change, with checks run where they matter and no justifying comments."

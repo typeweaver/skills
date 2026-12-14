@@ -1,4 +1,0 @@
-interface:
-  display_name: "Create Pull Request"
-  short_description: "Open or update the pull request for a finished branch"
-  default_prompt: "Use $create-pull-request to open or update the pull request for this branch."
