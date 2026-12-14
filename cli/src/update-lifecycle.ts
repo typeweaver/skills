@@ -17,8 +17,10 @@ import {
   readReceiptState,
 } from "./receipt.js";
 
-const bundledSkills = (prepared: PreparedLifecycle): ReadonlySet<string> =>
-  new Set(prepared.index.skills.keys());
+const targetsAreFree = (roots: RootPaths, component: DesiredComponent): boolean =>
+  [...inspectForPlan(roots, [component], []).values()].every(
+    (snapshot) => snapshot.disk.kind === "missing",
+  );
 
 const newSkills = (
   prepared: PreparedLifecycle,
@@ -39,7 +41,7 @@ const newSkills = (
     .filter((name) => !names.has(name))
     .flatMap((name): ReadonlyArray<DesiredComponent> => {
       const desired = buildSkillComponent(prepared.index, name, consumers, first.requestedMode);
-      return desired === undefined ? [] : [desired];
+      return desired === undefined || !targetsAreFree(prepared.roots, desired) ? [] : [desired];
     });
 };
 
@@ -59,6 +61,11 @@ const recordedComponents = (
         : buildAgentComponent(prepared.index, component.name, component.consumers);
     return desired === undefined ? [] : [desired];
   });
+
+const skillsNotIn = (prepared: PreparedLifecycle, receipt: ReceiptV2): ReadonlyArray<string> => {
+  const installed = installedSkillNames(receipt);
+  return [...prepared.index.skills.keys()].filter((name) => !installed.has(name)).toSorted();
+};
 
 const requireManagedReceipt = (roots: RootPaths): ReceiptV2 => {
   const state = readReceiptState(roots);
@@ -81,7 +88,7 @@ const buildUpdate = (
         "Run `equip-it install --skills all`, then retry update.",
     );
   }
-  const allSkills = followsCatalog(receipt, bundledSkills(prepared));
+  const allSkills = followsCatalog(receipt);
   const desired = [
     ...recordedComponents(prepared, receipt),
     ...(allSkills ? newSkills(prepared, receipt) : []),
@@ -105,27 +112,15 @@ const buildUpdate = (
     }),
     nextReceipt: next,
     componentCount: desired.length,
+    skillsNotInstalled: skillsNotIn(prepared, next),
   };
-};
-
-const skillsNotInstalled = (prepared: PreparedLifecycle): ReadonlyArray<string> => {
-  const state = readReceiptState(prepared.roots);
-  if (state.kind !== "valid") {
-    return [];
-  }
-  const recorded = installedSkillNames(state.receipt);
-  return [...prepared.index.skills.keys()].filter((name) => !recorded.has(name)).toSorted();
 };
 
 /**
  * Refreshes the components recorded in Receipt v2. An installation that takes every bundled skill
- * also gets the new ones; any other is told which bundled skills it lacks.
+ * also gets the new ones whose targets are free; the report names the bundled skills left out.
  */
 export const updateLifecycle = (request: UpdateRequest, packageVersion: string): ActionReport => {
   const prepared = prepareLifecycle(request);
-  const report = executeMutation(prepared, request, () =>
-    buildUpdate(prepared, request, packageVersion),
-  );
-  const omitted = skillsNotInstalled(prepared);
-  return omitted.length === 0 ? report : { ...report, skillsNotInstalled: omitted };
+  return executeMutation(prepared, request, () => buildUpdate(prepared, request, packageVersion));
 };

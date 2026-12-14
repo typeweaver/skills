@@ -18,7 +18,11 @@ const update = Command.make("update", { ...mutationFlags, ...acceptedYesFlag }, 
   Effect.gen(function* () {
     yield* runUpdate(yield* packageVersion, config);
   }),
-).pipe(Command.withDescription("Update only the components recorded in Receipt v2"));
+).pipe(
+  Command.withDescription(
+    "Update the installed components; an installation of all skills also gets new ones",
+  ),
+);
 
 const doctor = Command.make("doctor", {}, () =>
   Effect.gen(function* () {

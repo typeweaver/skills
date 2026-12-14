@@ -132,7 +132,7 @@ const buildManagedUninstall = (
       .map((component) => component.name),
   );
   const allSkills =
-    followsCatalog(receipt, new Set(prepared.index.skills.keys())) &&
+    followsCatalog(receipt) &&
     [...installedSkillNames(receipt)].every((name) => remainingSkills.has(name));
   const next =
     remainingCount === 0 ? null : buildNextReceipt(packageVersion, retained, desired, allSkills);

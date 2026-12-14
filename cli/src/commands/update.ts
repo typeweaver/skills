@@ -18,9 +18,7 @@ export const runUpdate = Effect.fn("commands.update")(function* (
   yield* renderActionReport("Update", report);
   if (report.skillsNotInstalled !== undefined) {
     yield* Console.log(`  Not installed: ${report.skillsNotInstalled.join(", ")}`);
-    yield* Console.log(
-      "  update refreshes what is installed; add skills with `equip-it install --skills all` or by name.",
-    );
+    yield* Console.log("  Add them with `equip-it install --skills all` or by name.");
   }
   return report;
 });
