@@ -18,7 +18,8 @@ task context or invoked explicitly.
 | Give an agent one bounded objective                                                   | [define-goal](./define-goal/SKILL.md)                 |
 | Implement an agreed code change                                                       | [craft-it](./craft-it/SKILL.md)                       |
 | Refactor a large part of a codebase in one sweep                                      | [refactor-it](./refactor-it/SKILL.md)                 |
-| Learn whether a change can merge or should wait                                       | [review-it](./review-it/SKILL.md)                     |
+| Get an independent review of a change before it is delivered                          | [review-it](./review-it/SKILL.md)                     |
+| Learn whether to approve a pull request, and post the review                          | [review-pull-request](./review-pull-request/SKILL.md) |
 | Remove what a codebase carries without needing it                                     | [prune-it](./prune-it/SKILL.md)                       |
 | Split and describe commits                                                            | [conventional-commit](./conventional-commit/SKILL.md) |
 | Open or update a pull request                                                         | [create-pull-request](./create-pull-request/SKILL.md) |

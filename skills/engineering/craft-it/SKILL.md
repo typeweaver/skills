@@ -23,8 +23,8 @@ A step you hand to a lead or merge into an integration branch is not that point.
 A check that already ran on this state has nothing new to tell you.
 When the final run fails, collect every failure, fix them together, and run it again.
 
-The same measure applies to a check, rule, or step you would add to the process:
-name the failure it catches that nothing cheaper does, because every later change pays for it.
+Before you add a check, a rule, or a step to the process, say which failure it catches that the existing ones miss.
+If you cannot, do not add it; every later change would pay for it.
 A check the repository's instructions or hooks demand at a given point runs there.
 
 ## Code

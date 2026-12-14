@@ -1,24 +1,26 @@
 ---
 name: review-it
-description: Review a code change or pull request and say whether to merge it or wait.
-  Use for a diff, branch, commit, or pull request, optionally with a number of independent reviewers ("review it 3").
-  Not for acting on review feedback or reviewing documents and plans.
+description: Get an independent review of a change before it is delivered, and say whether to merge it or wait.
+  Use for a diff, branch, or commit, optionally with a number of independent reviewers ("review it 3").
+  Not for a pull request someone asks you to approve, for acting on review feedback, or for documents and plans.
 ---
 
 # Review It
 
-Answer one question for the user: merge this, or wait.
-Do not change the code under review.
+Get an independent verdict on a change before it is delivered: merge, or wait.
+A review changes nothing in the code; fixing is the builder's work.
 
 ## Reviewers
 
-Without a number, one reviewer reviews the change.
-If you wrote or orchestrated the change, that reviewer is a fresh subagent that has not seen this conversation, not you.
+If you wrote or orchestrated the change, you do not review it.
+Start a fresh reviewer that has not seen this conversation,
+on a different model family and harness than the one that built the change, where your environment reaches one.
 If you cannot start one, review it yourself and say that no independent review ran.
 
-With a number, start that many reviewers in parallel and give each a different perspective on this change.
-Choose the perspectives where a miss would cost the most here.
-Use the different models and harnesses your environment can reach before you start the same one twice.
+One reviewer is the usual case.
+With a number, start that many in parallel and give each a different perspective on this change,
+chosen where a miss would cost the most here.
+Use the different models and harnesses you can reach before you start the same one twice.
 If fewer reviewers ran than asked, say how many and on what.
 
 A change too large for one reviewer to read in full is split by area,
@@ -26,7 +28,7 @@ with one reviewer for each area and one for what crosses them.
 Size is a reason for more reviewers, never for reading less.
 
 Brief each reviewer with the code, not your conclusion:
-the repository, the exact refs or pull request, any uncommitted files in scope,
+the repository, the exact refs, any uncommitted files in scope,
 what the change is meant to achieve, and its perspective.
 Ask it to review with its harness's own review command where it has one,
 to return findings with file and line, and to edit and publish nothing.
@@ -62,23 +64,5 @@ or something the merge depends on that you could not verify, also means Wait.
 
 Lead with the verdict and the reason that decides it.
 Then list the required changes with file and line, the optional follow-ups as one short list,
-what you could not verify, and which reviewers ran.
-
-## On a pull request
-
-When the user gave you a pull request to review, publish the review there in English, as one review:
-
-- One inline comment per required change, on the exact lines it concerns.
-  Say what fails and the smallest change that fixes it.
-  Anchor a failure outside the diff to the changed line that causes it.
-- The review body carries the verdict, its reason, what you could not verify,
-  and every optional follow-up as one list.
-  Nothing optional goes inline.
-
-Write it for the pull request's readers: what the code shows, and nothing from this conversation
-that is not theirs to see.
-Submit it as a comment.
-Approving, requesting changes, merging, and closing stay with the user.
-
-In a later round, do not repeat comments the pull request already carries.
-Say which earlier required changes are resolved, then give the new verdict.
+what you could not verify, and which reviewers ran, on which models.
+A review publishes nothing; for a pull request someone asks you to judge, use the `review-pull-request` skill.
