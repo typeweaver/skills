@@ -27,5 +27,6 @@ task context or invoked explicitly.
 
 ## Specialized
 
-- [nextjs-feature-architecture](./nextjs-feature-architecture/SKILL.md) — Decide
-  ownership and boundaries in a Next.js App Router feature.
+- [frontend-architecture](./frontend-architecture/SKILL.md) — Cut a React
+  application into features with one owner for every rule and boundaries a tool
+  checks; Next.js App Router is one case of it.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Frontend Architecture"
+  short_description: "Cut a React app into features with owners and checked boundaries"
+  default_prompt: "Use $frontend-architecture to place this change in the React app's layers and name the owner of each rule, within the requested scope."
