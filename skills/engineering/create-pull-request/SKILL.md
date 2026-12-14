@@ -69,9 +69,11 @@ When the repository has its own pull request template, use it and fit this conte
 
 Use a Conventional Commits title: `<type>(<scope>): <description>`.
 
-Before you push, look through the diff and the description
+When asked only to write a description, return the draft and change nothing.
+
+Before you publish anything, a push or an edit of the title or description, look through the diff and the text
 for credentials, tokens, private keys, and hostnames the repository does not already publish.
-If you find one, stop and report it.
+If you find one, stop and report it without quoting the value.
 
 When the branch changes after the pull request is open, update the title and description so they stay true.
 

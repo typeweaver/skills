@@ -87,9 +87,9 @@ const skillsNotInstalled = (prepared: PreparedLifecycle): ReadonlyArray<string> 
 /** Refreshes exactly the components recorded in Receipt v2 and names the bundled skills it left out. */
 export const updateLifecycle = (request: UpdateRequest, packageVersion: string): ActionReport => {
   const prepared = prepareLifecycle(request);
-  const omitted = skillsNotInstalled(prepared);
   const report = executeMutation(prepared, request, () =>
     buildUpdate(prepared, request, packageVersion),
   );
+  const omitted = skillsNotInstalled(prepared);
   return omitted.length === 0 ? report : { ...report, skillsNotInstalled: omitted };
 };

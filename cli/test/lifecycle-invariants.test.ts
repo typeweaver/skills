@@ -151,6 +151,30 @@ it("update does not install omitted bundled skills and names them", () => {
   assert.isFalse(report.skillsNotInstalled?.includes(skillName));
 });
 
+it("update names omitted skills from the receipt that recovery restores", () => {
+  const env = temporaryEnv();
+  installLifecycle(installRequest(env), "1.0.0");
+  const roots = rootPaths(env);
+  const partial = readFileSync(join(roots.state, "receipt.json"), "utf8");
+  installLifecycle({ ...installRequest(env), skills: { kind: "all" } }, "1.0.0");
+  writeFileSync(
+    join(roots.state, "transaction.json"),
+    `${JSON.stringify({
+      schemaVersion: 1,
+      id: "22222222-2222-4222-8222-222222222222",
+      phase: "applying",
+      previousReceipt: partial,
+      entries: [],
+    })}\n`,
+  );
+  const report = updateLifecycle(
+    { env, contentDirectory: repository, force: false, dryRun: false },
+    "1.1.0",
+  );
+  assert.equal(report.recovery, "rolled-back");
+  assert.isTrue(report.skillsNotInstalled?.includes("shape-it"));
+});
+
 it("update names no omitted skill when every bundled skill is installed", () => {
   const env = temporaryEnv();
   installLifecycle({ ...installRequest(env), skills: { kind: "all" } }, "1.0.0");
