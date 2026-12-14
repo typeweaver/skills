@@ -137,7 +137,7 @@ and how it works; each focused skill also works independently.
   of a codebase in one sweep and verify it once at the end.
 - [review-it](skills/engineering/review-it/SKILL.md) — Get an independent review
   of a change before it is delivered: merge, or wait.
-- [vet-it](skills/engineering/vet-it/SKILL.md) — Say
+- [judge-it](skills/engineering/judge-it/SKILL.md) — Say
   whether to approve a pull request, and post the review once the user agrees.
 - [prune-it](skills/engineering/prune-it/SKILL.md) — Find and remove what a
   codebase carries without needing it.
