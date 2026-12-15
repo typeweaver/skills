@@ -1,0 +1,4 @@
+interface:
+  display_name: "Polish It"
+  short_description: "Make a working interface feel finished with design-engineering skills"
+  default_prompt: "Use $polish-it to polish this part of the interface and show me before and after."

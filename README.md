@@ -137,6 +137,8 @@ and how it works; each focused skill also works independently.
   of a change before it is delivered: merge, or wait.
 - [judge-it](skills/engineering/judge-it/SKILL.md) — Say
   whether to approve a pull request, and post the review once the user agrees.
+- [polish-it](skills/engineering/polish-it/SKILL.md) — Make a working interface
+  feel finished, with the design-engineering skills of `emilkowalski/skills`.
 - [prune-it](skills/engineering/prune-it/SKILL.md) — Find and remove what a
   codebase carries without needing it.
 - [commit-it](skills/engineering/commit-it/SKILL.md) — Split

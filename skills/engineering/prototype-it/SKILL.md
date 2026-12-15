@@ -27,6 +27,12 @@ No tests, no cleanup, no production paths.
 Keep the prototypes apart from the product's code and say where they are.
 Stay within the product's existing look unless the look itself is the question.
 
+For a user interface, the skills in `emilkowalski/skills` raise what a prototype can show:
+build each direction to the bar of its `emil-design-eng` skill,
+and show the directions behind the picker its `prototype` skill specifies.
+If they are missing, ask the user once whether to install them with `npx skills@latest add emilkowalski/skills`,
+and go on without them if not.
+
 ## React
 
 Show them side by side, on the same task and the same data: how to open each, and what it bets on.

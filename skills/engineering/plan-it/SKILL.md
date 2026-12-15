@@ -34,6 +34,7 @@ End it with `Done when:` and a check the executor can run: a command, a file tha
 "Reviewed", "looks right", and "works as expected" are not checks.
 
 Give each step the cheapest check that proves it: seconds or minutes, on what the step touches.
+Where the executor could not check a result itself, plan the means to check it first.
 Say where the full verification runs: once per milestone, on its final head, not after each step.
 Order steps by real dependencies, including what a later check reads, without inventing a sequence for independent work.
 
