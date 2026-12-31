@@ -1,11 +1,7 @@
 ---
 name: prototype-it
-description: Build several clickable, throwaway prototypes in different directions behind one start page,
-  so the user can compare and react instead of specify.
-  Use when the user asks for prototypes, mockups, or variants,
-  or cannot yet say how something should look, feel, or flow.
-  Takes an optional number of variants ("prototype it 5").
-  Not for production code.
+description: Build clickable throwaway variants to compare.
+  Use when the user wants prototypes, mockups, or variants, or cannot yet say how something should look or work.
 ---
 
 # Prototype It

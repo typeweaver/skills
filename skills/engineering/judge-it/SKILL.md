@@ -1,10 +1,7 @@
 ---
 name: judge-it
-description: Review a pull request someone else wrote, say whether to approve it or request changes,
-  and post that review on the pull request once the user agrees.
-  Use when asked to review a pull request or whether one can be approved or merged,
-  optionally with a number of independent reviewers.
-  Not for a change still being built, and not for addressing review comments on a pull request.
+description: Review someone else's pull request and post the verdict there.
+  Use when asked to review a pull request or whether it can be approved.
 ---
 
 # Judge It

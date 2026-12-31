@@ -1,10 +1,7 @@
 ---
 name: critique-it
-description: Judge a user interface from the screen, the way the person using it meets it,
-  before the user is asked to look at it.
-  Use whenever a new or changed screen, page, or prototype is about to be shown or delivered,
-  and when asked to critique an interface or say why it does not work.
-  Not for reviewing code.
+description: Judge a user interface from the screen.
+  Use before showing the user a new or changed page or prototype, and when asked what is wrong with one.
 ---
 
 # Critique It

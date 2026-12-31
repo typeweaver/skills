@@ -1,8 +1,7 @@
 ---
 name: commit-it
-description: Create Conventional Commits from completed changes.
-  Use when asked to stage or commit work, write or revise a commit message, or split work into separate commits.
-  Not for pushing, tagging, opening a pull request, or explaining the format when there is nothing to commit.
+description: Create Conventional Commits.
+  Use when committing, splitting work into commits, or writing a commit message.
 ---
 
 # Commit It

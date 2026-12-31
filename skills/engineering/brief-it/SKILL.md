@@ -1,10 +1,7 @@
 ---
 name: brief-it
-description: Bring someone up to speed on planned or finished work in half a page,
-  with what changes, why, and how it works, in short bullets and a small picture.
-  Use to confirm a shared understanding or a plan, to report a delivery, on every pull request that is opened,
-  and whenever the user has lost track or an explanation did not land.
-  Not for durable documentation or commit messages.
+description: Explain planned or finished work in half a page.
+  Use for a plan, a delivery, or an opened pull request, and when the user has lost track.
 ---
 
 # Brief It

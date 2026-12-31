@@ -1,9 +1,7 @@
 ---
 name: shape-it
-description: Work out with the user what to build and how, from evidence, until both agree.
-  Use whenever the user describes a new feature, an idea, or a change in how something should work,
-  even when it is worded as an order to build it, and whenever goal, scope, or approach are still open.
-  Not for a task whose outcome and approach are already settled.
+description: Agree with the user on what to build and how, based on research.
+  Use when the user describes a feature, an idea, or a change, even as an order, and the approach is not settled yet.
 ---
 
 # Shape It

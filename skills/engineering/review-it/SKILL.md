@@ -1,9 +1,7 @@
 ---
 name: review-it
-description: Get an independent review of a change before it is delivered, and say whether to merge it or wait.
-  Use for a diff, branch, commit, or your own pull request,
-  optionally with a number of independent reviewers ("review it 3").
-  Not for a pull request someone else wrote, for acting on review feedback, or for documents and plans.
+description: Get independent reviewers for a change built here, and say merge or wait.
+  Use before a diff, branch, or own pull request is delivered.
 ---
 
 # Review It

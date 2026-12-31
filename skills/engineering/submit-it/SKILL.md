@@ -1,8 +1,7 @@
 ---
 name: submit-it
-description: Open or update a pull request whose description lets a reviewer decide without reading the code.
-  Use whenever a pull request is opened, and when asked to write or refresh its description.
-  Not for reviewing a diff, addressing review comments, or committing work.
+description: Open or update a pull request with a description that needs no look at the code.
+  Use whenever a pull request is opened or its description is written.
 ---
 
 # Submit It
