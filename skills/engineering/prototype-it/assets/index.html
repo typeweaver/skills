@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prototypes</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f5f5f4;
+        color: #1c1917;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+      }
+      header,
+      main,
+      footer {
+        max-width: 1560px;
+        margin: 0 auto;
+        padding: 0 32px;
+      }
+      header {
+        padding-top: 40px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 32px;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+      }
+      header p {
+        margin: 6px 0 0;
+        color: #57534e;
+        font-size: 18px;
+        text-wrap: balance;
+      }
+      #switches {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        background: #f5f5f4;
+        padding: 20px 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 28px;
+      }
+      fieldset {
+        border: 0;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px;
+      }
+      legend {
+        float: left;
+        margin-right: 8px;
+        color: #57534e;
+        font-size: 14px;
+      }
+      fieldset label {
+        position: relative;
+        padding: 7px 14px;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+      }
+      fieldset label:hover {
+        background: #e7e5e4;
+      }
+      fieldset label:has(:checked) {
+        background: #1c1917;
+        color: #fff;
+      }
+      fieldset label:has(:focus-visible),
+      a:focus-visible {
+        outline: 3px solid #d97706;
+        outline-offset: 2px;
+      }
+      fieldset input {
+        position: absolute;
+        opacity: 0;
+        inset: 0;
+        margin: 0;
+        cursor: pointer;
+      }
+      #variants {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr));
+        gap: 40px 32px;
+        padding-bottom: 64px;
+      }
+      article {
+        position: relative;
+      }
+      .preview {
+        overflow: hidden;
+        border-radius: 14px;
+        background: #fff;
+        box-shadow:
+          0 0 0 1px #0000001a,
+          0 10px 30px #0000001a;
+        transition: box-shadow 0.15s;
+      }
+      article:hover .preview {
+        box-shadow:
+          0 0 0 2px #1c1917,
+          0 14px 40px #00000026;
+      }
+      iframe {
+        display: block;
+        border: 0;
+        transform-origin: 0 0;
+      }
+      h2 {
+        margin: 16px 0 0;
+        font-size: 20px;
+        line-height: 1.3;
+      }
+      article p {
+        margin: 2px 0 10px;
+      }
+      h2 a {
+        color: inherit;
+        text-decoration: none;
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      h2 a::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 14px;
+      }
+      h2 span {
+        font-size: 14px;
+        font-weight: 500;
+        color: #57534e;
+        white-space: nowrap;
+        padding-top: 4px;
+      }
+      dl {
+        margin: 0;
+        display: grid;
+        grid-template-columns: max-content 1fr;
+        gap: 2px 14px;
+        font-size: 14px;
+      }
+      dt {
+        color: #57534e;
+      }
+      dd {
+        margin: 0;
+      }
+      footer {
+        padding-bottom: 48px;
+        font-size: 14px;
+      }
+      footer a {
+        color: inherit;
+        margin-left: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1></h1>
+      <p></p>
+    </header>
+    <main>
+      <form id="switches"></form>
+      <div id="variants"></div>
+    </main>
+    <footer hidden></footer>
+    <script src="setup.js"></script>
+    <script>
+      const { language, title, question, viewport, labels, variants, switches, earlier } =
+        window.PROTOTYPE;
+      const element = (tag, properties = {}, children = []) => {
+        const node = Object.assign(document.createElement(tag), properties);
+        node.append(...children);
+        return node;
+      };
+
+      document.documentElement.lang = language;
+      document.title = title;
+      document.querySelector("h1").textContent = title;
+      document.querySelector("header p").textContent = question;
+
+      const form = document.querySelector("#switches");
+      const given = new URLSearchParams(location.search);
+      for (const { parameter, label, options } of switches) {
+        const chosen = given.get(parameter) ?? options[0].value;
+        const choices = options.map((option) =>
+          element("label", {}, [
+            element("input", {
+              type: "radio",
+              name: parameter,
+              value: option.value,
+              defaultChecked: option.value === chosen,
+            }),
+            option.label,
+          ]),
+        );
+        form.append(
+          element("fieldset", {}, [element("legend", { textContent: label }), ...choices]),
+        );
+      }
+
+      const cards = variants.map((variant) => {
+        const frame = element("iframe", { title: variant.name, inert: true, tabIndex: -1 });
+        frame.style.width = `${viewport.width}px`;
+        frame.style.height = `${viewport.height}px`;
+        const preview = element("div", { className: "preview" }, [frame]);
+        preview.style.aspectRatio = `${viewport.width} / ${viewport.height}`;
+        new ResizeObserver(([entry]) => {
+          frame.style.transform = `scale(${entry.contentRect.width / viewport.width})`;
+        }).observe(preview);
+        const link = element("a", {}, [
+          variant.name,
+          element("span", { textContent: `${labels.open} →` }),
+        ]);
+        document
+          .querySelector("#variants")
+          .append(
+            element("article", {}, [
+              preview,
+              element("h2", {}, [link]),
+              element("p", { textContent: variant.idea }),
+              element("dl", {}, [
+                element("dt", { textContent: labels.strength }),
+                element("dd", { textContent: variant.strength }),
+                element("dt", { textContent: labels.weakness }),
+                element("dd", { textContent: variant.weakness }),
+              ]),
+            ]),
+          );
+        return { variant, frame, link };
+      });
+
+      const show = () => {
+        const chosen = new URLSearchParams(new FormData(form));
+        for (const { variant, frame, link } of cards) {
+          link.href = `${variant.id}/index.html?${chosen}`;
+          const next = new URL(`${variant.id}/index.html?${chosen}&preview`, location.href);
+          // Replaces the entry, so that Back leaves the start page.
+          if (frame.src) frame.contentWindow.location.replace(next);
+          else frame.src = next;
+        }
+        try {
+          history.replaceState(null, "", `?${chosen}`);
+        } catch {
+          // Some browsers refuse this for files; the links carry the choice anyway.
+        }
+      };
+      form.addEventListener("change", show);
+      show();
+
+      if (earlier.length > 0) {
+        const footer = document.querySelector("footer");
+        footer.hidden = false;
+        footer.append(
+          labels.earlier,
+          ...earlier.map(({ label, href }) => element("a", { textContent: label, href })),
+        );
+      }
+    </script>
+  </body>
+</html>

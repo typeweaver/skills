@@ -16,7 +16,7 @@ import { readReceiptState } from "../src/receipt.js";
 import { rootPaths } from "../src/env.js";
 
 const repository = resolve(import.meta.dirname, "../..");
-const skillName = "aim-it";
+const skillName = "commit-it";
 const temporaryDirectories = new Set<string>();
 
 const temporaryDirectory = (prefix: string): string => {

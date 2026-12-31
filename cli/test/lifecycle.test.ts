@@ -23,7 +23,7 @@ import { rootPaths } from "../src/env.js";
 import { uninstallLifecycle } from "../src/uninstall-lifecycle.js";
 
 const repository = resolve(import.meta.dirname, "../..");
-const skillName = "aim-it";
+const skillName = "commit-it";
 const temporaryDirectories = new Set<string>();
 
 const temporaryDirectory = (prefix: string): string => {
@@ -94,7 +94,7 @@ it("rejects selecting an agent without installing the repository skills", () => 
         contentDirectory: repository,
         harnesses: ["claude-code"],
         skills: { kind: "none" },
-        agents: { kind: "names", names: ["aurelius-drive"] },
+        agents: { kind: "names", names: ["review-it"] },
         mode: "symlink",
         force: false,
         dryRun: false,
@@ -102,8 +102,8 @@ it("rejects selecting an agent without installing the repository skills", () => 
       "1.0.0",
     );
   }, /install the repository skills too/u);
-  assert.isFalse(existsSync(join(env.home, ".claude", "agents", "aurelius-drive.md")));
-  assert.isFalse(existsSync(join(env.home, ".agents", "skills", "drive-it")));
+  assert.isFalse(existsSync(join(env.home, ".claude", "agents", "review-it.md")));
+  assert.isFalse(existsSync(join(env.home, ".agents", "skills", "review-it")));
 });
 
 it("installs routed skills alongside the agent in a normal selection", () => {
@@ -124,10 +124,10 @@ it("installs routed skills alongside the agent in a normal selection", () => {
 
   assert.isTrue(report.componentCount > 1);
   assert.isTrue(existsSync(join(env.home, ".agents", "skills", "shape-it")));
-  assert.isTrue(existsSync(join(env.home, ".agents", "skills", "drive-it")));
-  const adapter = join(env.home, ".claude", "agents", "aurelius-drive.md");
+  assert.isTrue(existsSync(join(env.home, ".agents", "skills", "review-it")));
+  const adapter = join(env.home, ".claude", "agents", "review-it.md");
   assert.isTrue(existsSync(adapter));
-  assert.match(readFileSync(adapter, "utf8"), /<!-- BEGIN preloaded skill: drive-it -->/u);
+  assert.match(readFileSync(adapter, "utf8"), /`review-it` skill/u);
 });
 
 it("adopts an exact skills.sh-style copy and symlink without rewriting them", () => {

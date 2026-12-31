@@ -1,43 +1,26 @@
 ---
 name: brief-it
-description: Brief the person responsible for planned or finished work on what to expect, how it works,
-  and which decisions were taken, at system level, short and visual.
-  Use for plan briefings, delivery reports, catch-ups, or when an explanation did not land.
-  Not for durable documentation, pull request descriptions, or commit messages.
+description: Explain planned or finished work in half a page.
+  Use for a plan, a delivery, or an opened pull request, and when the user has lost track.
 ---
 
 # Brief It
 
-Brief someone who answers for this work and has not followed it, the way a team briefs its tech lead.
-After one read they can say what to expect, explain to a colleague how it works,
-and see every decision that was taken and where they would decide differently.
-Stay at the level of decisions and of the system; the lines of code are not the subject.
+After one read, someone who has not followed the work can explain it to a colleague.
 
-## What it covers
+- **What is new:** what someone can do, or what behaves differently.
+- **Why:** the problem, as the people who have it would put it.
+- **How it works:** the few parts that matter and how they work together.
+- **Decisions:** only those the reader might have taken differently, with the reason.
+- **Watch out:** what happens on merge or release, and what is open or not verified. Leave it out if there is nothing.
 
-- **What to expect:** what exists or behaves differently once this is done, seen from outside.
-- **How it works:** the parts, what each is responsible for, and how they work together.
-- **Decisions:** one bullet each: what was to decide, the options, the choice, and why.
-  Say who made it, the reader or you along the way, and mark a choice that departs from the usual way.
-- **Debt and risk:** what was knowingly left worse, what could go wrong, and what is not verified.
+Half a printed page at most, whatever the size of the work: choose what matters instead of shrinking the rest.
+Write bullets with one fact each that make sense without having seen the code.
+A bullet the reader has to decode is too short; a file name or a step you took does not belong in one.
 
-## Form
+Add one small picture where parts work together or before and after differ,
+with at most seven elements, in the most visual form the place can show.
 
-Write bullets, not paragraphs: keywords and half sentences, one fact each.
-Use a heading only where the briefing has parts the reader would jump between.
-
-Show the whole before you describe the parts.
-Use the most visual form your environment offers:
-a rendered diagram or page where one can be shown, otherwise a sketch in text.
-Scale it to the work; a one-line change needs a sentence, not a diagram.
-
-Leave out file names, the steps you took, and whatever the reader would not repeat to a colleague.
-Point to the plan, the pull request, or the diff for the rest.
-
-Check the state against the repository, not your memory,
-and keep done, planned, and assumed apart.
-
-If the briefing did not land, do not repeat it.
-Reframe it from the reader's side with simpler words and less.
-
+Keep done, planned, and assumed apart, checked against the repository.
 End with the decision you need from the reader, if there is one, and your recommendation.
+If a briefing did not land, start again from what the reader already knows, with less.

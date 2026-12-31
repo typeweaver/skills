@@ -1,4 +1,4 @@
 interface:
   display_name: "Brief It"
-  short_description: "Brief the person responsible: what to expect, how it works, which decisions"
-  default_prompt: "Use $brief-it to brief me in bullets on what to expect, how it works, and the decisions taken."
+  short_description: "Get up to speed in half a page: what changes, why, and how it works"
+  default_prompt: "Use $brief-it to bring me up to speed in half a page: what changes, why, and how it works."

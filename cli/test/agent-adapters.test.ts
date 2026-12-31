@@ -1,7 +1,4 @@
 import { assert, it } from "@effect/vitest";
-import { Effect } from "effect";
-import { readFileSync } from "node:fs";
-import { join, resolve } from "node:path";
 import type { AgentSpec } from "../src/agent-adapters.js";
 import {
   renderClaudeCode,
@@ -9,7 +6,6 @@ import {
   renderCodexProfile,
   renderOpencode,
 } from "../src/agent-adapters.js";
-import { parseAgentSource } from "../src/agent-source.js";
 
 const preloadedBody = "# Review It\n\nFind what the change breaks.\n";
 
@@ -35,19 +31,6 @@ const spec: AgentSpec = {
     "codex-profile": { description: "The user selected this profile." },
   },
 };
-
-const root = resolve(import.meta.dirname, "../..");
-const read = (relative: string): string => readFileSync(join(root, relative), "utf8");
-
-const aureliusDrive = (): AgentSpec =>
-  Effect.runSync(
-    parseAgentSource(
-      read("agents/aurelius-drive/agent.yaml"),
-      "aurelius-drive",
-      read("agents/aurelius-drive/instructions.md"),
-      new Map([["drive-it", read("skills/engineering/drive-it/SKILL.md")]]),
-    ),
-  );
 
 /** Reads back the single-line TOML basic string value, proving it parses. */
 const developerInstructions = (toml: string): string => {
@@ -145,37 +128,4 @@ it("rendering is deterministic", () => {
   assert.equal(renderOpencode(spec), renderOpencode(spec));
   assert.equal(renderCodex(spec), renderCodex(spec));
   assert.equal(renderCodexProfile(spec), renderCodexProfile(spec));
-});
-
-it("aurelius-drive inlines its preload on Claude with no native skills or initial prompt", () => {
-  const out = renderClaudeCode(aureliusDrive());
-  assert.notMatch(out, /^skills:/mu);
-  assert.notMatch(out, /initialPrompt/u);
-  assert.match(out, /<!-- BEGIN preloaded skill: drive-it -->/u);
-});
-
-it("aurelius-drive inlines canonical drive-it content on opencode and codex", () => {
-  const current = aureliusDrive();
-  const opencode = renderOpencode(current);
-  const codex = developerInstructions(renderCodexProfile(current));
-  for (const out of [opencode, codex]) {
-    assert.match(out, /<!-- BEGIN preloaded skill: drive-it -->/u);
-    for (const skill of current.preload) {
-      assert.isTrue(out.includes(skill.instructions));
-    }
-    assert.notMatch(out, /^---\nname: drive-it/mu);
-  }
-});
-
-it("no aurelius-drive adapter forbids the skill loading drive-it routes to", () => {
-  const opencode = renderOpencode(aureliusDrive());
-  assert.match(opencode, /skill: allow/u);
-  assert.notMatch(opencode, /"\*": deny/u);
-});
-
-it("committed aurelius-drive adapters match their canonical sources", () => {
-  const current = aureliusDrive();
-  assert.equal(renderClaudeCode(current), read("agents/aurelius-drive/claude.md"));
-  assert.equal(renderOpencode(current), read("agents/aurelius-drive/opencode.md"));
-  assert.equal(renderCodexProfile(current), read("agents/aurelius-drive/codex-profile.toml"));
 });

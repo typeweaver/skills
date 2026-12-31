@@ -28,6 +28,8 @@ small, explicit, and portable across supported agent harnesses.
   cut any sentence the agent would follow if it were deleted.
 - State principles and limits, not personas, mindsets, or lists of cases.
 - Keep a fixed form only where a reader or another skill relies on it.
+- Write a description as one sentence on what the skill does and one on when to use it,
+  in words the user would say, under 200 characters. How it works belongs in the body.
 - Refer to another skill by name instead of copying its rules.
 - Write reusable instructions and repository documentation in English.
 - Write Markdown prose as one sentence or clause per line. Keep every line

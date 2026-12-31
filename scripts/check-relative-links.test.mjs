@@ -172,19 +172,6 @@ void test("scans skills, agents, and the root README with POSIX paths", () => {
   );
 });
 
-void test("location placeholders are exempt only in the plan template", () => {
-  const exempt = makeRepository();
-  writeFixture(exempt, "skills/engineering/plan-it/assets/plan-template.md", "[plan](location)\n");
-  assert.deepEqual(checkRepository(exempt), { checked: 0, errors: [] });
-
-  const flagged = makeRepository();
-  writeFixture(flagged, "skills/a/SKILL.md", "[plan](location)\n");
-  assert.deepEqual(checkRepository(flagged), {
-    checked: 1,
-    errors: [{ file: "skills/a/SKILL.md", target: "location", reason: "missing" }],
-  });
-});
-
 void test("does not traverse symlinked directories when collecting Markdown", (t) => {
   const root = makeRepository();
   const outside = makeTemporaryDirectory();

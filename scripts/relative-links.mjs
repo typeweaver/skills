@@ -23,9 +23,6 @@ import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { decodeHTMLStrict } from "entities";
 import { lexer, walkTokens } from "marked";
 
-/** Markdown file whose placeholder `location` targets are not real links. */
-export const LOCATION_EXEMPT_FILE = "skills/engineering/plan-it/assets/plan-template.md";
-
 /**
  * CommonMark character reference: named HTML5, 1-7 decimal digits, or 1-6
  * hexadecimal digits. Overlong numeric references stay literal.
@@ -109,18 +106,17 @@ export const extractInlineLinks = (markdown) => {
 
 /**
  * @param {string} file absolute path to a Markdown file
- * @param {string} repoDir repository root used for reporting and exemptions
+ * @param {string} repoDir repository root used for reporting
  * @returns {{ checked: number, errors: { file: string, target: string, reason: string }[] }}
  */
 export const checkMarkdownFile = (file, repoDir) => {
   const reportedFile = toPosix(relative(repoDir, file));
-  const exemptLocation = reportedFile === LOCATION_EXEMPT_FILE;
   /** @type {{ file: string, target: string, reason: string }[]} */
   const errors = [];
   let checked = 0;
   for (const target of extractInlineLinks(readFileSync(file, "utf8"))) {
     const path = stripQueryAndFragment(decodeCharacterReferences(target));
-    if (isNonFileTarget(path) || (exemptLocation && path === "location")) {
+    if (isNonFileTarget(path)) {
       continue;
     }
     checked += 1;

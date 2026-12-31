@@ -110,7 +110,7 @@ try {
   const inventory = new Set(listing.stdout.trim().split("\n"));
   for (const required of [
     "package/content/LICENSE",
-    "package/content/skills/engineering/craft-it/SKILL.md",
+    "package/content/skills/engineering/commit-it/SKILL.md",
     "package/content/skills/engineering/shape-it/SKILL.md",
     "package/content/skills/engineering/brief-it/SKILL.md",
     "package/content/agents/review-it/codex.toml",

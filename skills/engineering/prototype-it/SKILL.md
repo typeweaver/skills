@@ -1,48 +1,46 @@
 ---
 name: prototype-it
-description: Build several throwaway prototypes in different directions, so the user can react instead of specify.
-  Use when the user asks for prototypes or variants, or cannot yet say how something should look, feel, or flow.
-  Takes an optional number of prototypes ("prototype it 5").
-  Not for production code.
+description: Build clickable throwaway variants to compare.
+  Use when the user wants prototypes, mockups, or variants, or cannot yet say how something should look or work.
 ---
 
 # Prototype It
 
 Help the user find what they want by showing it.
 
-## Directions
+## Variants
 
-Build three prototypes unless the user gave another number,
-each by its own subagent and in parallel where you can start them.
+- Build three, or the number the user gave; one when you refine a chosen direction.
+- Each bets on a different idea of how the job is done.
+  A different colour, type, or spacing is not a different idea, unless the look is the question.
+- Decide the ideas first, then let one subagent build each in parallel, without seeing the others.
+  Give all of them the same task, demo data, and switches, and what the user liked and rejected before.
+- Each looks like the finished product, with its real components and wording.
+  The main job works from beginning to end, and nothing that looks clickable is dead.
+- Behind the surface it is fake, and it has only the functions that were asked for.
 
-Give each a different direction, not a variation of the same one.
-They should disagree about something that matters: the layout, the flow, the way it is operated.
-Choose the directions yourself and say in one line what each one bets on.
-Brief the builders apart so their results do not converge.
+## Start page
 
-## Throwaway
+For anything with an interface, copy the [assets](assets/) into a new folder outside the product's code.
+Fill in only [setup.js](assets/setup.js), with the variants and the switches.
+[index.html](assets/index.html) then previews all variants live and switches them together,
+and [bar.js](assets/bar.js) adds the bar that changes variant and state in full screen.
 
-Build each the fastest way that makes its idea judgeable: real enough to use, fake behind the surface.
-No tests, no cleanup, no production paths.
-Keep the prototypes apart from the product's code and say where they are.
-Stay within the product's existing look unless the look itself is the question.
+- Each variant lives in `<id>/index.html` and loads `../setup.js`, then `../bar.js`.
+  It reads the switches from its URL parameters and keeps them in links to its own pages.
+- One switch is always the amount of data: the first visit, a usual day, far too much.
+  Add one for each role or situation that sees something different.
+- Everything opens with a double click, without a server or the network.
 
-For a user interface, the skills in `emilkowalski/skills` raise what a prototype can show:
-build each direction to the bar of its `emil-design-eng` skill,
-and show the directions behind the picker its `prototype` skill specifies.
-If they are missing, ask the user once whether to install them with `npx skills@latest add emilkowalski/skills`,
-and go on without them if not.
+Before the user sees it, click through every variant with every switch, repair what is broken,
+and run the `critique-it` skill on each.
+Replace a variant whose idea turns out weak instead of polishing it.
 
 ## React
 
-Show them side by side, on the same task and the same data: how to open each, and what it bets on.
-Ask what works and what does not, per prototype.
-
-The user's reaction is the specification.
-Build the next round from what they kept, rejected, and combined, with fewer prototypes each time.
-Stop when the direction is clear.
-
-Then state that direction in a few sentences, with what the prototypes only faked and is still open,
-and have the user confirm it.
-Nothing from a prototype moves into the product; the real thing is built properly, from the confirmed direction.
-Remove the prototypes once it is built, unless the user wants to keep them.
+- Say how to open it, what each variant bets on, and which one you would choose.
+- The user's reaction is the specification.
+  Keep what they praised and rejected, and why, where the project keeps its decisions.
+- Build the next round from that, with fewer variants, in a new folder linked to the earlier one.
+- When the direction is clear, state it with what was only faked, and have the user confirm it.
+  The real thing is built from that direction, not from the prototype's code.
