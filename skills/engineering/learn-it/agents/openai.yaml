@@ -1,0 +1,4 @@
+interface:
+  display_name: "Learn It"
+  short_description: "Turn a mistake into a check, so it cannot happen again"
+  default_prompt: "Use $learn-it to turn this mistake into a check that stops the next agent from making it."

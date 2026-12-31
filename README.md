@@ -1,7 +1,8 @@
 # Skill your Agents
 
 A few opinionated skills for coding agents, for the moments where the result depends on
-how the agent and you work together: agreeing on what to build, seeing it, understanding it, and reviewing it.
+how the agent and you work together: agreeing on what to build, seeing it, understanding it, reviewing it,
+and learning from it.
 Install them with `equip-it`.
 
 | When                                              | Skill                                                    | What you get                                                       |
@@ -14,6 +15,7 @@ Install them with `equip-it`.
 | Work is ready for a pull request                  | [submit-it](skills/engineering/submit-it/SKILL.md)       | A pull request with a full description and a short briefing        |
 | A change should be checked before it is delivered | [review-it](skills/engineering/review-it/SKILL.md)       | One to three unbiased reviewers, from another provider if possible |
 | Someone asks you to review their pull request     | [judge-it](skills/engineering/judge-it/SKILL.md)         | Approve or request changes, posted once you agree                  |
+| The same mistake happened again                   | [learn-it](skills/engineering/learn-it/SKILL.md)         | A check that stops the next agent from making it                   |
 
 The agent picks a skill up from what you say; you can also call each by name.
 
