@@ -22,8 +22,10 @@ Agree with the user on what to build and how, before anyone builds it.
 - Compare approaches by the system they leave behind: is the need fully met, does each rule have one place,
   does the next likely change fit in?
   Among equals, recommend the one with fewer parts and exceptions.
-- A smaller diff or a quicker delivery never makes an approach the better one.
-  Where time matters, the user decides, knowing what the quicker way leaves open.
+- Choose what is best for the product, the code, and the architecture in the long run.
+  Agents build and refactor fast, so effort and time are never a reason for the weaker approach.
+  Weigh what stays expensive instead: what people have to understand and maintain, and what cannot be undone.
+  The best approach is rarely the biggest one.
 - Bring alternatives the user did not mention, and say plainly what is not worth building.
 
 ## Ask
