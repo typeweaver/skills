@@ -10,9 +10,9 @@ The agent picks it up from what you say, or you call it by name.
 | Have an interface judged from the screen before you look at it  | [critique-it](./critique-it/SKILL.md)   |
 | Get up to speed on a plan, a delivery, or a pull request        | [brief-it](./brief-it/SKILL.md)         |
 | Split finished work into Conventional Commits                   | [commit-it](./commit-it/SKILL.md)       |
-| Open or update a pull request with a description and a briefing | [pitch-it](./pitch-it/SKILL.md)         |
+| Open or update a pull request with a description and a briefing | [submit-it](./submit-it/SKILL.md)       |
 | Get an independent review of a change before it is delivered    | [review-it](./review-it/SKILL.md)       |
 | Learn whether to approve someone's pull request, and post that  | [judge-it](./judge-it/SKILL.md)         |
 
 Three of them call others: `prototype-it` has its variants judged by `critique-it`,
-`pitch-it` posts a briefing written with `brief-it`, and `judge-it` chooses its reviewers as `review-it` describes.
+`submit-it` posts a briefing written with `brief-it`, and `judge-it` chooses its reviewers as `review-it` describes.

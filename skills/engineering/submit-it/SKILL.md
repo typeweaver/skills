@@ -1,11 +1,11 @@
 ---
-name: pitch-it
+name: submit-it
 description: Open or update a pull request whose description lets a reviewer decide without reading the code.
   Use whenever a pull request is opened, and when asked to write or refresh its description.
   Not for reviewing a diff, addressing review comments, or committing work.
 ---
 
-# Pitch It
+# Submit It
 
 Write for a reader who knows software, but not this codebase, language, or specialty,
 and who approves or declines from the description alone.

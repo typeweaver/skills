@@ -11,7 +11,7 @@ Install them with `equip-it`.
 | An interface is about to be shown                 | [critique-it](skills/engineering/critique-it/SKILL.md)   | A verdict from the screen by someone who did not build it          |
 | You want to understand a plan or a result         | [brief-it](skills/engineering/brief-it/SKILL.md)         | Half a page: what changes, why, and how it works                   |
 | Work is ready to be committed                     | [commit-it](skills/engineering/commit-it/SKILL.md)       | Conventional Commits that can each be reverted                     |
-| Work is ready for a pull request                  | [pitch-it](skills/engineering/pitch-it/SKILL.md)         | A pull request with a full description and a short briefing        |
+| Work is ready for a pull request                  | [submit-it](skills/engineering/submit-it/SKILL.md)       | A pull request with a full description and a short briefing        |
 | A change should be checked before it is delivered | [review-it](skills/engineering/review-it/SKILL.md)       | One to three unbiased reviewers, from another provider if possible |
 | Someone asks you to review their pull request     | [judge-it](skills/engineering/judge-it/SKILL.md)         | Approve or request changes, posted once you agree                  |
 
