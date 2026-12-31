@@ -8,68 +8,54 @@ description: Get an independent review of a change before it is delivered, and s
 
 # Review It
 
-Get an unbiased verdict on a change before it is delivered: merge, or wait.
+Get an unbiased verdict on a change: merge, or wait.
 A review changes nothing in the code and publishes nothing.
 
-If another agent started you as a reviewer, you are that reviewer:
-review the change yourself, return your findings, and start no reviewers of your own.
+If another agent started you as a reviewer, review the change yourself, return your findings,
+and start no reviewers of your own.
 
-## How much review
-
-Decide this yourself, without asking; a number from the user wins.
-Look at the change first, then spend what a missed defect in it would cost:
-
-- **One reviewer** is the usual case.
-- **Two or three** where a defect would be expensive or hard to undo, such as in access rights, data, or money,
-  where the change is too large for one to read in full, or where you want a second opinion on its approach.
-  Give each its own perspective or area, and leave no part of the change unread.
-
-## Who reviews
+## Reviewers
 
 You do not review what you wrote or orchestrated.
-Find out which agents, models, and command-line tools you can start here and are signed in to,
-and choose each reviewer in this order:
+Decide yourself, without asking, how much review the change deserves; a number from the user wins.
+
+- **One** is the usual case.
+- **Two or three** where a defect would be expensive or hard to undo, where the change is too large for one,
+  or where you want a second opinion on its approach.
+  Give each its own perspective or area, and leave no part unread.
+
+See which agents, models, and command-line tools you can start here and are signed in to.
+Take them in this order, and use different providers before you use one twice:
 
 1. Another provider than the one whose model built the change.
-2. Another model of the same provider, strong enough for this change.
+2. Another strong model of the same provider.
 3. The same model in a fresh context.
 
-With several reviewers, use different providers before you use one twice.
-A provider you cannot reach is no reason to stop or to ask; take the next best and note it.
-If you can start no reviewer at all, review it yourself and say that no independent review ran.
+Do not stop or ask because a provider is missing; take the next best.
+If you can start no reviewer, review it yourself and say so.
 
-Use the review command the reviewer's own harness ships, such as `codex review` or Claude Code's `/code-review`.
-An installed skill can carry the same name; make sure you start the harness's own.
-Where there is none, or it cannot take the scope, ask for the review in your own words.
-
-Give a reviewer the repository, the exact refs, uncommitted files in scope, what the change is meant to achieve,
-and its perspective.
-Leave out your conclusions and this conversation.
-Ask for findings with file and line, and for no edits and nothing published.
+Use the review command the reviewer's own harness ships, such as `codex review` or Claude Code's `/code-review`,
+and make sure it is not an installed skill of the same name.
+Give each reviewer the exact scope, what the change is meant to achieve, and its perspective,
+but not your conclusions.
+Ask for findings with file and line.
 
 ## Verdict
 
 Check each finding against the code and drop what the code disproves.
-If you wrote or orchestrated the change, you are not its judge:
-list what you dropped with the lines that disprove it,
-and count every other disagreement as required until the user decides.
+On a change you built, list what you dropped and why; every other disagreement counts as required.
 
-- **Required:** the change should not merge without it.
-  Something breaks, data is lost or exposed, or the repair costs far more after the merge than before.
+- **Required:** something breaks, data is lost or exposed, or the repair costs far more after the merge.
   Name the case that fails.
-- **Optional:** worth doing, but no reason to wait.
-  A finding whose failing case or later cost you cannot name belongs here; one nobody would act on is left out.
+- **Optional:** everything else worth doing. Leave out what nobody would act on.
 
-Say **Merge** when nothing is required and **Wait** otherwise.
-A required check that is red or still running,
-or something the merge depends on that you could not verify, also means Wait.
+Say **Merge** when nothing is required.
+Say **Wait** otherwise, and also when a required check is red or running, or something essential could not be verified.
 
 ## Report
 
-Lead with the verdict and the reason that decides it.
-Then list the required changes with file and line, the optional ones as one short list, and what you could not verify.
+Lead with the verdict and its reason, then the required changes with file and line, the optional ones as a short list,
+and what you could not verify.
 
-Close with a short note on the review itself:
-who reviewed, on which provider and model, and whether that was enough for this change.
-If you would have wanted more, say what, such as a second provider or another perspective,
-why this change calls for it, and what was missing here to do it.
+Close with who reviewed, on which provider and model, and whether that was enough for this change.
+If you would have wanted more, say what, why, and what was missing here to do it.

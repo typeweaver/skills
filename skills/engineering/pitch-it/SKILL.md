@@ -7,78 +7,49 @@ description: Open or update a pull request whose description lets a reviewer dec
 
 # Pitch It
 
-Write the description so that its reader can approve, decline, or request changes from it alone.
-That reader understands software development, but not this codebase, this language, or this specialty.
+Write for a reader who knows software, but not this codebase, language, or specialty,
+and who approves or declines from the description alone.
+Describe the complete diff against the base, not what you remember doing.
 
-Read the complete diff against the base before you write.
-Describe what is there, not what you remember doing.
-
-## Description
-
-Use these sections, in this order, in English:
+Use the repository's own template if it has one, otherwise these sections, in English:
 
 ```markdown
 ## What this does
 
-<the change at a high level: what exists or behaves differently after the merge,
-for users, operators, and other developers; one bullet per capability>
+<what exists or behaves differently after the merge, one bullet per capability>
 
 ## Why
 
-<the problem as someone met it, or the need and who has it, before any word about the solution>
+<the problem as someone met it, before any word about the solution>
 
 ## How it works
 
-<the parts and how they work together, one level above the code;
-a diagram where three or more parts interact>
+<the parts and how they work together, one level above the code; a diagram from three parts on>
 
 ## Decisions
 
-- **<what was to decide>:** <the choice>, over <the options>, because <the reason>. <what it costs>
+- **<what was to decide>:** <the choice>, over <the options>, because <the reason>. <who made it, what it costs>
 
 ## Proof
 
-<what was run or observed, and the result; before and after for a visible change;
-the verdict of an independent review, if one ran; what was not verified>
+<what was run or observed, before and after for a visible change, and what was not verified>
 
 ## On merge
 
-<what deploys, migrates, or cannot be undone, and what someone must do by hand;
-"Nothing beyond the code." when that is the case>
+<what deploys, migrates, or cannot be undone, and what someone must do by hand>
 
 ## Risk and debt
 
-<what could go wrong, how it would show, and how to undo it;
-each shortcut taken on purpose, with the link to its issue>
+<what could go wrong, how it would show, how to undo it, and each shortcut taken on purpose>
 ```
 
-Write bullets, not paragraphs, in every section, and do not list changes file by file.
-Use plain words, and explain a term of the specialty in half a sentence the first time it appears.
-Name a file, symbol, or setting only when the reader must find it or act on it.
-
-A decision is a choice a competent engineer could have made differently.
-List each one with who made it, and mark a choice that departs from the usual way.
-State what you are unsure about instead of defending it.
-
-Everything but How it works and Decisions reads in two minutes at any size; no decision is cut for length.
-A small change may leave out a section that has nothing to say, but never What this does.
-
-When the repository has its own pull request template, use it and fit this content into it.
-
-## Publish
-
-Use a Conventional Commits title: `<type>(<scope>): <description>`.
-
-When asked only to write a description, return the draft and change nothing.
-
-Before you publish anything, a push or an edit of the title or description, look through the diff and the text
-for credentials, tokens, private keys, and hostnames the repository does not already publish.
-If you find one, stop and report it without quoting the value.
-
-Once the pull request is open, post one comment on it with a briefing written as the `brief-it` skill describes:
-the quick way in, while the description is the record.
-Opening the pull request covers this comment.
-
-When the branch changes after that, update the title, the description, and that same comment so they stay true.
-
-Opening a pull request does not authorize merging it.
+- Write bullets in plain words, and never list changes file by file.
+- List every choice a competent engineer could have made differently, and say what you are unsure about.
+- Leave out a section that has nothing to say, except What this does.
+- Use a Conventional Commits title.
+- Before you publish, look through the diff and the text for credentials, private keys, and internal hostnames.
+  If you find one, stop and report it.
+- Once it is open, post a briefing written with the `brief-it` skill as one comment; opening the pull request covers it.
+  When the branch changes, update the title, the description, and that same comment.
+- When asked only for a description, return the draft.
+  Opening a pull request does not authorize merging it.
