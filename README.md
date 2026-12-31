@@ -1,22 +1,21 @@
 # Skill your Agents
 
-Opinionated software-engineering skills and optional agent adapters for coding
-agents. Install them with `equip-it`. Skills hold reusable behavior; agents add
-startup context or tool boundaries for supported harnesses.
+A few opinionated skills for coding agents, for the moments where the result depends on
+how the agent and you work together: agreeing on what to build, seeing it, understanding it, and reviewing it.
+Install them with `equip-it`.
 
-## Where to start
+| When                                              | Skill                                                    | What you get                                                       |
+| ------------------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------ |
+| You have an idea or want a feature                | [shape-it](skills/engineering/shape-it/SKILL.md)         | Research, the right approach, a few questions, and an agreement    |
+| You want to see it before you decide              | [prototype-it](skills/engineering/prototype-it/SKILL.md) | Clickable variants behind one start page, with switches for states |
+| An interface is about to be shown                 | [critique-it](skills/engineering/critique-it/SKILL.md)   | A verdict from the screen by someone who did not build it          |
+| You want to understand a plan or a result         | [brief-it](skills/engineering/brief-it/SKILL.md)         | Half a page: what changes, why, and how it works                   |
+| Work is ready to be committed                     | [commit-it](skills/engineering/commit-it/SKILL.md)       | Conventional Commits that can each be reverted                     |
+| Work is ready for a pull request                  | [pitch-it](skills/engineering/pitch-it/SKILL.md)         | A pull request with a full description and a short briefing        |
+| A change should be checked before it is delivered | [review-it](skills/engineering/review-it/SKILL.md)       | One to three unbiased reviewers, from another provider if possible |
+| Someone asks you to review their pull request     | [judge-it](skills/engineering/judge-it/SKILL.md)         | Approve or request changes, posted once you agree                  |
 
-| You need to...                                                                        | Start with...                                            |
-| ------------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| Take an idea to a production-ready pull request, or pick up the workflow at any phase | [drive-it](skills/engineering/drive-it/SKILL.md)         |
-| Work through an unsettled idea together                                               | [shape-it](skills/engineering/shape-it/SKILL.md)         |
-| Find a direction by reacting to throwaway prototypes                                  | [prototype-it](skills/engineering/prototype-it/SKILL.md) |
-| Understand what to expect from a piece of work and how it works                       | [brief-it](skills/engineering/brief-it/SKILL.md)         |
-| Implement an agreed change                                                            | [craft-it](skills/engineering/craft-it/SKILL.md)         |
-| Get an independent review of a change before it is delivered                          | [review-it](skills/engineering/review-it/SKILL.md)       |
-
-Every skill works on its own. `drive-it` runs the full workflow by calling the
-others. The [catalog below](#skill-catalog) covers the remaining skills.
+The agent picks a skill up from what you say; you can also call each by name.
 
 ## Install
 
@@ -78,84 +77,16 @@ repository skills at runtime, and `link-agents.sh` installs adapters only.
 ./scripts/link-agents.sh
 ```
 
-Claude Code and OpenCode receive live symlinks. Codex profiles and custom agents
-are copied; rerun the linker after a Codex adapter changes.
+Claude Code and OpenCode receive live symlinks. Codex agents are copied; rerun the
+linker after a Codex adapter changes.
 
-- **[aurelius-drive](agents/aurelius-drive/codex-profile.toml)** — Explicit primary mode
-  that takes an idea to a production-ready pull request or picks up the
-  workflow at any phase. It runs Drive It. Every harness receives the canonical
-  `drive-it` content inline as startup context, then routes to the installed
-  repository skills. Codex selects it with `codex --profile aurelius-drive`.
-- **[review-it](agents/review-it/codex.toml)** — Fresh reviewer that inspects a
+- **[review-it](agents/review-it/codex.toml):** a fresh reviewer that inspects a
   change or pull-request diff, may run shell checks, and reports findings
   without edits.
 
 Agent sources can define other roles later. When a source or preloaded skill
 changes, run `pnpm generate` and keep the generated adapters with it. See the
 [agent catalog](agents/README.md) for the source and adapter layout.
-
-## Workflow
-
-Invoke `drive-it` explicitly from any phase. It uses existing decisions and
-artifacts, then carries the work through the remaining phases with focused skills:
-
-```text
-shape or prototype → plan → build → prune → review → PR
-```
-
-When those phases are needed, the user confirms the shared understanding and
-approves the plan. Existing confirmations and approvals carry forward. Starting
-`drive-it` asks for a pull request, so committing, pushing, and opening it
-belong to the work; approving the plan also covers recording the accepted debt
-as issues. Merging, review requests, deployment, and release each need their
-own approval. `brief-it` briefs the user on what to expect
-and how it works; each focused skill also works independently.
-
-## Skill catalog
-
-### Core workflow
-
-- [drive-it](skills/engineering/drive-it/SKILL.md) — Run the full workflow on
-  explicit request.
-- [own-it](skills/engineering/own-it/SKILL.md) — Finish agreed work without
-  waiting for the user, on explicit request.
-- [shape-it](skills/engineering/shape-it/SKILL.md) — Think an unsettled idea
-  through together until both share one understanding.
-- [prototype-it](skills/engineering/prototype-it/SKILL.md) — Build throwaway
-  prototypes in different directions for the user to react to.
-- [brief-it](skills/engineering/brief-it/SKILL.md) — Brief the person
-  responsible on what to expect, how it works, and which decisions were taken.
-- [plan-it](skills/engineering/plan-it/SKILL.md) — Write executable steps for a
-  settled approach.
-- [aim-it](skills/engineering/aim-it/SKILL.md) — Give an agent one
-  objective, completion evidence, and a stopping point.
-- [craft-it](skills/engineering/craft-it/SKILL.md) — Implement an agreed code
-  change.
-- [refactor-it](skills/engineering/refactor-it/SKILL.md) — Refactor a large part
-  of a codebase in one sweep and verify it once at the end.
-- [review-it](skills/engineering/review-it/SKILL.md) — Get an independent review
-  of a change before it is delivered: merge, or wait.
-- [judge-it](skills/engineering/judge-it/SKILL.md) — Say
-  whether to approve a pull request, and post the review once the user agrees.
-- [polish-it](skills/engineering/polish-it/SKILL.md) — Make a working interface
-  feel finished, with the design-engineering skills of `emilkowalski/skills`.
-- [prune-it](skills/engineering/prune-it/SKILL.md) — Find and remove what a
-  codebase carries without needing it.
-- [commit-it](skills/engineering/commit-it/SKILL.md) — Split
-  and describe commits from the diff.
-- [pitch-it](skills/engineering/pitch-it/SKILL.md) — Open
-  or update a pull request for review.
-- [defer-it](skills/engineering/defer-it/SKILL.md) — Record knowingly accepted
-  technical debt as GitHub issues.
-
-### Specialized
-
-- [frontend-architecture](skills/engineering/frontend-architecture/SKILL.md)
-  — Cut a React application into features with one owner for every rule and
-  boundaries a tool checks.
-
-See the [engineering catalog](skills/engineering/README.md) for invocation
-details.
 
 ## License
 

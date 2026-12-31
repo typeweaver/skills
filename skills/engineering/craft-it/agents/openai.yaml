@@ -1,4 +1,0 @@
-interface:
-  display_name: "Craft It"
-  short_description: "Build what was agreed as well as it can be built"
-  default_prompt: "Use $craft-it to implement this agreed change, with checks run where they matter and no justifying comments."

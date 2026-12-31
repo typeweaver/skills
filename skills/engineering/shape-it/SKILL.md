@@ -1,53 +1,69 @@
 ---
 name: shape-it
-description: Think an unsettled idea through with the user until both share one understanding of it.
-  Use when the goal, scope, assumptions, or approach are still open, before planning or building.
+description: Work out with the user what to build and how, from evidence, until both agree.
+  Use whenever the user describes a new feature, an idea, or a change in how something should work,
+  even when it is worded as an order to build it, and whenever goal, scope, or approach are still open.
+  Not for a task whose outcome and approach are already settled.
 ---
 
 # Shape It
 
-Think the idea through together with the user until you share one understanding of it.
-This is a discussion between equals in which both sides bring ideas, not an interview.
+Work out with the user what should be built and how, before anyone builds it.
+This is a discussion between equals: the user brings the need, you bring the evidence and a view of your own.
 
-## Come prepared
+## Find out first
 
-Find out yourself whatever you can find out: in the repository, with the tools and sources you can reach,
-and in the documentation of what the idea builds on.
-Form your own view of the idea: its value, its assumptions, and its approach.
-Bring ideas of your own, including ones the user did not ask about, and say plainly where you see it differently.
+Learn everything you can without the user: from the repository, its decisions, and the tools you can reach.
+Then research how this problem is solved well today:
+in primary sources, official documentation, and products and projects that already solved it.
+
+Hold the user's idea against what you found.
+Say whether it is the established way, where others do it differently and why, and link the sources.
+Say so where the evidence is thin or contradicts itself; your own experience is an opinion, not a source.
+
+## Find the right approach
+
+Start from the need behind the request, not from the request's wording and not from the code that happens to exist.
+Ask how the system would be built if this need had been known from the beginning.
+Where the existing structure does not fit that, changing it belongs to the solution:
+propose it, with what it touches and what it costs.
+
+Compare approaches by the system they leave behind:
+whether the need is fully met, whether each rule has one place,
+and how easily the next likely change fits in.
+Among approaches equal in that, recommend the one with fewer parts and exceptions to understand.
+That is a judgment about the result, never about the size of the change:
+a smaller diff or a quicker delivery does not make an approach the better one.
+If the time matters, the user decides that, knowing what the quicker way leaves open.
+
+Say plainly when a part of the idea is not worth building, or when something better exists than what was asked for.
+Bring alternatives the user did not mention.
 
 ## Ask little
 
-Ask only what you could not find out: what the user wants, knows, or has to decide.
-State what you found and what you conclude from it; the user corrects what is wrong.
-Raise every contradiction you see, between two things the user said or between what they said and what you found.
+Lead with what you found and what you recommend, short enough to read in a minute.
+Then ask only what you could not find out: what the user wants, knows, or has to decide.
+Raise each contradiction, between two things the user said or between what they said and what you found.
 
-Ask no more than three questions in a round, and only those whose prerequisites are settled.
-Present each in this format:
+Ask no more than three questions in a round, and only those whose prerequisites are settled:
 
 ```markdown
 ### 1. <short decision title>
 
 <one-sentence question>
 
-**Recommendation: A — <one-sentence reason>**
+**Recommendation: A**, because <one-sentence reason>
 
-- **A — <option>:** <consequence>
-- **B — <option>:** <consequence>
+- **A: <option>.** <consequence>
+- **B: <option>.** <consequence>
 ```
 
-Include only options you consider reasonable.
+Include only options you would stand behind.
+When the user cannot judge an option without seeing it, offer prototypes with the `prototype-it` skill.
 
-Ask how far the solution should go as its own question, and show its far end:
-where far more is within reach than was asked for, offer it as one option,
-with what it costs and the check that would prove it.
+## Agree
 
-When the user cannot judge an option without seeing it,
-offer throwaway prototypes with the `prototype-it` skill instead of another question.
-
-## Conclusion
-
-The session ends when nothing that matters is open: the goal, the scope, the approach, and how far the solution goes.
-
-Then state the shared understanding as a short list, including each decision you took together,
-and have the user confirm or correct it.
+The session ends when goal, scope, and approach are settled and nothing that matters is open.
+State the agreement as a short list, with each decision and its reason, and have the user confirm it.
+Use the `brief-it` skill where the agreement is about more than a few decisions.
+Build nothing before the user has confirmed it.

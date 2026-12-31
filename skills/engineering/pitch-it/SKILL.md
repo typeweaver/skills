@@ -1,7 +1,7 @@
 ---
 name: pitch-it
 description: Open or update a pull request whose description lets a reviewer decide without reading the code.
-  Use when asked to put work up for review or to write or refresh a pull request description.
+  Use whenever a pull request is opened, and when asked to write or refresh its description.
   Not for reviewing a diff, addressing review comments, or committing work.
 ---
 
@@ -75,6 +75,10 @@ Before you publish anything, a push or an edit of the title or description, look
 for credentials, tokens, private keys, and hostnames the repository does not already publish.
 If you find one, stop and report it without quoting the value.
 
-When the branch changes after the pull request is open, update the title and description so they stay true.
+Once the pull request is open, post one comment on it with a briefing written as the `brief-it` skill describes:
+the quick way in, while the description is the record.
+Opening the pull request covers this comment.
+
+When the branch changes after that, update the title, the description, and that same comment so they stay true.
 
 Opening a pull request does not authorize merging it.

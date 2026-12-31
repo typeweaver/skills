@@ -3,35 +3,16 @@
 Thin agent adapters provide execution context around the reusable skills. They
 must not duplicate skill procedures.
 
-## aurelius-drive
+## review-it
 
-An explicitly selected primary agent that takes an idea to a production-ready
-pull request or picks up the workflow at any phase. It runs the user-only
-`drive-it` workflow.
+A fresh, read-only subagent that loads the `review-it` skill and returns its
+findings to the orchestrating agent.
 
-- [Claude Code adapter](aurelius-drive/claude.md)
-- [Codex profile](aurelius-drive/codex-profile.toml)
-- [OpenCode adapter](aurelius-drive/opencode.md)
+- [Codex adapter](review-it/codex.toml)
+- [Claude Code adapter](review-it/claude.md)
+- [OpenCode adapter](review-it/opencode.md)
 
-Start it as the main session:
-
-```bash
-claude --agent aurelius-drive
-codex --profile aurelius-drive
-opencode --agent aurelius-drive
-```
-
-Selecting the primary agent or profile is the explicit human invocation of the
-user-only `drive-it` workflow. Do not type `/drive-it` again. The first normal
-prompt can describe an idea, a finished plan, or later work to continue.
-
-| Harness     | Start                             | How the skills load                                   |
-| ----------- | --------------------------------- | ----------------------------------------------------- |
-| Claude Code | `claude --agent aurelius-drive`   | Canonical content inlined in the agent body           |
-| Codex       | `codex --profile aurelius-drive`  | Canonical content inlined in `developer_instructions` |
-| OpenCode    | `opencode --agent aurelius-drive` | Canonical content inlined in the primary-agent body   |
-
-### Preloaded skills
+## Preloaded skills
 
 `agents/<name>/agent.yaml` declares `preload`, a top-level list of repository
 skill names the agent must have at session start. Use it for any skill the
@@ -57,26 +38,14 @@ repository skills at runtime, so the repository skills must be installed too.
 `./scripts/link-skills.sh` must run before `./scripts/link-agents.sh`; the
 agent linker installs adapters only and never the skills they route to.
 
-The shared instructions state that the preloaded skills are already loaded and
-must not be activated again.
-
 To add a different role later, define its source in a new `agents/<name>/`
 directory and list only the skills it needs at startup. Run `pnpm generate`
 after changing an agent source or a preloaded skill; keep the generated
 adapters with their source. Other skills remain available on demand.
 
-## review-it
-
-A fresh, read-only subagent that loads the `review-it` skill and returns its
-findings to the orchestrating agent.
-
-- [Codex adapter](review-it/codex.toml)
-- [Claude Code adapter](review-it/claude.md)
-- [OpenCode adapter](review-it/opencode.md)
-
 ## Install
 
-Agent adapters are installed from a checkout of this repository — for daily
+Agent adapters are installed from a checkout of this repository, for daily
 use and for local development alike. Install the skills first, because agents
 route to them at runtime and the agent linker installs adapters only:
 

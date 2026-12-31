@@ -141,7 +141,13 @@
     ],
     "typescript/consistent-return": "off"
   },
-  "ignorePatterns": ["**/node_modules/**", "cli/dist/**", "cli/content/**", "docs/**"],
+  "ignorePatterns": [
+    "**/node_modules/**",
+    "cli/dist/**",
+    "cli/content/**",
+    "docs/**",
+    "skills/**/assets/**"
+  ],
   "overrides": [
     {
       "files": ["cli/test/**"],
