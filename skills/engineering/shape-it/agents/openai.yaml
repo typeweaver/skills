@@ -1,4 +1,4 @@
 interface:
   display_name: "Shape It"
-  short_description: "Work out what to build and how, from evidence, until both agree"
+  short_description: "Work out what to build and how, from evidence, until you both agree"
   default_prompt: "Use $shape-it to research this idea, challenge it, and agree with me on what to build and how."

@@ -45,9 +45,10 @@ adapters with their source. Other skills remain available on demand.
 
 ## Install
 
-Agent adapters are installed from a checkout of this repository, for daily
-use and for local development alike. Install the skills first, because agents
-route to them at runtime and the agent linker installs adapters only:
+`npx equip-it install` installs the agent adapters together with the skills.
+For local development, link them from a checkout instead. Link the skills
+first, because agents route to them at runtime and the agent linker installs
+adapters only:
 
 ```bash
 git clone https://github.com/typeweaver/skills.git
