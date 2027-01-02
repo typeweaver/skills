@@ -1,4 +1,4 @@
 interface:
   display_name: "Critique It"
-  short_description: "Judge an interface from the screen before the user has to"
+  short_description: "Judge an interface from the screen before the user sees it"
   default_prompt: "Use $critique-it to judge this interface from the screen and tell me whether it is ready to be shown."

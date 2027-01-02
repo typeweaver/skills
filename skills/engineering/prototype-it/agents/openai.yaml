@@ -1,4 +1,4 @@
 interface:
   display_name: "Prototype It"
   short_description: "Build clickable variants behind one start page for the user to react to"
-  default_prompt: "Use $prototype-it to build three clickable variants with different ideas behind one start page, so I can react to them."
+  default_prompt: "Use $prototype-it to build three clickable variants, each with a different idea, behind one start page, so I can react to them."

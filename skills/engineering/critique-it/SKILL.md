@@ -9,15 +9,15 @@ description: Judge a user interface from the screen.
 Find what the user would object to before they see it.
 The critic reports and changes nothing; the builder acts on the report.
 
-If you built it, hand the critique to a fresh agent.
+If you built it or had it built, hand the critique to a fresh agent.
 Tell it where the interface is, who uses it and what for, and where the project keeps its interface rules
 and the user's earlier feedback, but not why you built it this way.
 If another agent started you as the critic, judge the interface yourself and start no critic of your own.
 
 ## Look
 
-- Read the earlier feedback first; it outweighs any rule here, praise as much as criticism.
-  Anything the user raised before that shows up again must be fixed.
+- Read the earlier feedback first, praise as well as criticism; it outweighs any rule here.
+  Anything the user already raised that shows up again must be fixed.
 - Do the main job in the running interface from start to finish.
   Look at screenshots of every state: first visit, empty, typical, very full, every dialog and side panel,
   and what follows each action.
@@ -44,26 +44,26 @@ Say what a different approach has to achieve and leave out the small findings: f
   and what to do here.
   Name that one thing, then go through everything else on the page:
   whatever does not serve it distracts from it and belongs on another page, one level deeper, or nowhere.
-  Only a page made for exploring may show a lot at once, and even there one way in stands out.
+  Only a page made for exploring may show a lot at once, and even there one entry point stands out.
 - **The path is the user's.** Walk through the app the way someone with a job to do would.
   Each page leads to the next step they would want, and they always know where they are and how to get back.
 - **One thing leads.** Read the main button's label without the text around it:
   would someone new to the page press it first and know what will happen?
-  A strong colour alone is not enough.
-- **See instead of read.** More than two sentences before a person can act is a finding, however well written.
+  A strong color alone is not enough.
+- **Show, don't tell.** More than two sentences before a person can act is a finding, however well written.
   Say which picture, comparison, or sequence would replace them.
-- **It explains itself.** Say what each label, icon, colour, and number means and what a click will do.
+- **It explains itself.** Say what each label, icon, color, and number means and what a click will do.
   Where you have to guess, so will they.
 - **Questions are answered in place.** What a person needs for this page's one job is visible where they decide.
   Everything beyond that is clutter, however useful it is elsewhere.
 - **States look different.** Done, current, planned, and uncertain can be told apart, and what needs action stands out.
   Nothing claims what the system cannot know.
-- **Actions stay put.** Work through several items in a row: the next button is where the last one was.
-- **The same thing looks the same.** One task has one place, one name, and one form across all pages.
-- **Only as striking as its job.** Where people work, browse, or fill something in, the page is calm:
+- **Actions stay put.** Work through several items in a row: the button for the next item is where the last one was.
+- **The same thing looks the same.** One task has one place, one name, and one look across all pages.
+- **Only as striking as the job needs.** Where people work, browse, or fill something in, the page is calm:
   background images, gradients, and decorative frames are a finding there, however well made.
   Where a page shows a journey or a result, one strong picture may carry it.
-  Colour guides on every page: one without any is as much a finding as one full of it.
+  Color guides the eye on every page: a page with none is as much a finding as one full of it.
 - **Motion is smooth.** Whatever opens, changes, or moves does so in a soft transition that shows where it came from
   and makes the page a little playful.
   A hard jump is a finding, and so is motion that makes a person wait or pulls the eye away from the focus.
@@ -76,10 +76,11 @@ Say what a different approach has to achieve and leave out the small findings: f
 ## Report
 
 Give each page one verdict: **Show it**, **Fix first**, or **New direction**.
-List the findings, most serious first: where it is, what the person experiences, and what would be better.
+List the findings, most serious first, and for each:
+where it is, what the person experiences, and what would be better.
 Prefer removing something to adding something.
 Then name what works and must survive the rework.
 
-After the fixes, have one more fresh critic look, once.
+After the fixes, have a fresh critic look once more, and only once.
 If the page is still not ready, stop fixing it: show the user what is there with your honest verdict,
 or offer other directions with the `prototype-it` skill.

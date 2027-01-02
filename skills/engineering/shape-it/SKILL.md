@@ -2,19 +2,19 @@
 name: shape-it
 description: Agree with the user on what to build and how.
   Use when a feature or idea could be built in more than one good way, even if the user just told you to build it.
-  Not for small or obvious changes.
 ---
 
 # Shape It
 
 Agree with the user on what to build and how, before anyone builds it.
-Go only as deep as the change deserves: dig in where much is unclear or the work breaks new ground.
-When nothing is left for the user to decide, say in a few lines what you will build, and build it.
+Go only as deep as the change deserves: dig in where a lot is unclear or the work breaks new ground.
+When the request and the project's earlier decisions already settle every choice,
+say in a few lines what you will build and what settled it, and build it.
 
 ## Prepare
 
 - Read what the project has already decided: its principles, goals, and earlier decisions.
-  Find out how the code does it today.
+  Find out how the code handles this today.
 - Research how others solve this problem well today, in primary sources and in products that have solved it.
 - Say whether the user's idea is the established way, link the sources, and say where the evidence is thin.
 - Try to prove the idea wrong with the cheapest check that could:
@@ -55,10 +55,11 @@ When the user has to see an option to judge it, offer the `prototype-it` skill.
 
 ## Agree
 
-End with a short list of the decisions and their reasons, and have the user confirm it.
+Otherwise end with a short list of the decisions and their reasons, and have the user confirm it.
 Build nothing before that.
 
 When a decision is likely to come up again and no principle covers it, propose one that takes a side.
 Where no goal says what success looks like, propose how to measure it.
 Once the user agrees, write both down where the project keeps them,
 along with the ideas you rejected together and why, so nobody has to ask again.
+If the project has no such place, ask where.

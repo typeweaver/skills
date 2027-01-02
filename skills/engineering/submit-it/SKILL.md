@@ -15,7 +15,7 @@ Use the repository's own template if it has one, otherwise these sections, in En
 ```markdown
 ## What this does
 
-<what exists or behaves differently after the merge, one bullet per capability>
+<what is new or behaves differently after the merge, one bullet per capability>
 
 ## Why
 
@@ -45,12 +45,12 @@ Use the repository's own template if it has one, otherwise these sections, in En
 - Write bullets in plain words, and never list changes file by file.
 - List every choice a competent engineer could have made differently, and say what you are unsure about.
 - Leave out a section that has nothing to say, except What this does.
-- Use a Conventional Commits title, unless the repository uses another format.
+- Use a Conventional Commits title, unless the repository follows another format.
 - Before you publish, check the diff and the text for credentials, private keys, and internal hostnames.
   If you find one, stop and report it.
 - Once it is open, post a briefing written with the `brief-it` skill as one comment;
   permission to open the pull request includes that comment.
-  Skip it when the description already fits half a page.
-  When the branch changes, update the title, the description, and that same comment.
+  Skip it when the description already fits on half a page.
+  When the branch changes, update the title, the description, and the briefing if you posted one.
 - When asked only for a description, return the draft.
   Opening a pull request does not authorize merging it.

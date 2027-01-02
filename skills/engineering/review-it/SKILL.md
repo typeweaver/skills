@@ -17,7 +17,8 @@ and start no reviewers of your own.
 Do not review what you wrote or orchestrated.
 Decide for yourself, without asking, how much review the change deserves; if the user gave a number, use it.
 
-- **None** for a small change that is obvious at a glance and easy to revert; say that you skipped the review.
+- **None** for a small change that is obvious at a glance and easy to revert, where a defect would be cheap.
+  Say that you skipped the review. If the user asked for one, run it.
 - **One** is the usual case.
 - **Two or three** where a defect would be expensive or hard to undo, where the change is too large for one,
   or where you want a second opinion on its approach.
@@ -35,7 +36,7 @@ If you cannot start any reviewer, review it yourself and say so.
 
 Use the review command built into the reviewer's own harness, such as `codex review` or Claude Code's `/code-review`;
 an installed skill of the same name is not that command.
-Give each reviewer the exact scope, what the change is meant to achieve, and its perspective,
+Give each reviewer the exact scope, what the change is meant to achieve, and the perspective to take,
 but not your conclusions.
 Ask for findings with file and line.
 

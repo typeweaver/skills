@@ -12,7 +12,7 @@ Turn finished work into commits that can each be reverted without breaking the b
   Split independent changes; keep code and its tests together.
 - Hold back and report any file with credentials, private keys, `.env` contents, or internal hostnames.
 - Stage by path, never with `git add -A`, `git add .`, or `git commit -a`, and leave unrelated work in the tree.
-- Write `<type>(<scope>): <imperative description>` in English, unless the repository uses another format.
+- Write `<type>(<scope>): <imperative description>` in English, unless the repository follows another format.
   Take the type from the diff and the scope from recent history; omit the scope when none fits.
 - Add a body only for a reason the diff does not show.
 - Mark a breaking change with `!` or a `BREAKING CHANGE:` footer

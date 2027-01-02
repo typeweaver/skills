@@ -1,7 +1,7 @@
 # Skill your Agents
 
-A few opinionated skills for coding agents, for the moments where the result depends on
-how the agent and you work together: agreeing on what to build, seeing it, understanding it, reviewing it,
+A few opinionated skills for coding agents, for the moments when the result depends on
+how you and the agent work together: agreeing on what to build, seeing it, understanding it, reviewing it,
 and learning from it.
 Install them with `equip-it`.
 
@@ -9,7 +9,7 @@ Install them with `equip-it`.
 | ------------------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------ |
 | You have an idea or want a feature                | [shape-it](skills/engineering/shape-it/SKILL.md)         | Research, the right approach, a few questions, and an agreement    |
 | You want to see it before you decide              | [prototype-it](skills/engineering/prototype-it/SKILL.md) | Clickable variants behind one start page, with switches for states |
-| An interface is about to be shown                 | [critique-it](skills/engineering/critique-it/SKILL.md)   | A verdict from the screen by someone who did not build it          |
+| An interface is about to be shown                 | [critique-it](skills/engineering/critique-it/SKILL.md)   | A verdict on what is on screen, from someone who did not build it  |
 | You want to understand a plan or a result         | [brief-it](skills/engineering/brief-it/SKILL.md)         | Half a page: what changes, why, and how it works                   |
 | Work is ready to be committed                     | [commit-it](skills/engineering/commit-it/SKILL.md)       | Conventional Commits that can each be reverted                     |
 | Work is ready for a pull request                  | [submit-it](skills/engineering/submit-it/SKILL.md)       | A pull request with a full description and a short briefing        |
@@ -17,7 +17,7 @@ Install them with `equip-it`.
 | Someone asks you to review their pull request     | [judge-it](skills/engineering/judge-it/SKILL.md)         | Approve or request changes, posted once you agree                  |
 | A bug is fixed or a mistake comes back            | [learn-it](skills/engineering/learn-it/SKILL.md)         | A check that stops the next agent from making it                   |
 
-The agent picks a skill up from what you say; you can also call each by name.
+The agent picks a skill from what you say; you can also call each by name.
 
 ## Install
 

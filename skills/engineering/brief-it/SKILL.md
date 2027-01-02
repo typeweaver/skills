@@ -15,12 +15,12 @@ After one read, someone who has not followed the work can explain it to a collea
 - **Watch out:** what happens on merge or release, and what is open or not verified.
 
 Half a printed page at most, however large the work: choose what matters instead of shrinking everything.
-A small change gets a few lines, and a part with nothing to say is left out.
+A small change gets a few lines, and a heading with nothing to say is left out.
 Write one fact per bullet, in words that make sense to someone who has not seen the code.
 A bullet the reader has to decode is too short; file names and the steps you took do not belong in one.
 
 Add one small picture where parts work together or where a before and after tells the story,
-with at most seven elements, in the most visual form the medium can show.
+with at most seven elements, in the most visual form the medium supports.
 
 Keep what is done, planned, and assumed apart, and check each against the repository.
 End with the decision you need from the reader, if there is one, and your recommendation.
