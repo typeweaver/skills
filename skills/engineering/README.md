@@ -8,7 +8,7 @@ The agent picks it up from what you say, or you call it by name.
 | Work out what to build and how, from evidence                   | [shape-it](./shape-it/SKILL.md)         |
 | Compare clickable variants and react to them                    | [prototype-it](./prototype-it/SKILL.md) |
 | Have an interface judged from the screen before you look at it  | [critique-it](./critique-it/SKILL.md)   |
-| Get up to speed on a plan, a delivery, or a pull request        | [brief-it](./brief-it/SKILL.md)         |
+| Get up to speed on a plan, finished work, or a pull request     | [brief-it](./brief-it/SKILL.md)         |
 | Split finished work into Conventional Commits                   | [commit-it](./commit-it/SKILL.md)       |
 | Open or update a pull request with a description and a briefing | [submit-it](./submit-it/SKILL.md)       |
 | Get an independent review of a change before it is delivered    | [review-it](./review-it/SKILL.md)       |

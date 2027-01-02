@@ -6,8 +6,8 @@ description: Open or update a pull request whose description lets a reviewer dec
 
 # Submit It
 
-Write for a reader who knows software, but not this codebase, language, or specialty,
-and who approves or declines from the description alone.
+Write for a reader who knows software, but not this codebase, language, or field,
+and who approves or rejects from the description alone.
 Describe the complete diff against the base, not what you remember doing.
 
 Use the repository's own template if it has one, otherwise these sections, in English:
@@ -19,7 +19,7 @@ Use the repository's own template if it has one, otherwise these sections, in En
 
 ## Why
 
-<the problem as someone met it, before any word about the solution>
+<the problem as someone ran into it, before any word about the solution>
 
 ## How it works
 
@@ -27,7 +27,7 @@ Use the repository's own template if it has one, otherwise these sections, in En
 
 ## Decisions
 
-- **<the question>:** <the choice>, over <the options>, because <the reason>. <who made it, what it costs>
+- **<the question>:** <the choice>, over <the other options>, because <the reason>. <who made it, what it costs>
 
 ## Proof
 
@@ -39,17 +39,18 @@ Use the repository's own template if it has one, otherwise these sections, in En
 
 ## Risk and debt
 
-<what could go wrong, how it would show, how to undo it, and each shortcut taken on purpose>
+<what could go wrong, how it would show up, how to undo it, and each shortcut taken on purpose>
 ```
 
 - Write bullets in plain words, and never list changes file by file.
 - List every choice a competent engineer could have made differently, and say what you are unsure about.
 - Leave out a section that has nothing to say, except What this does.
-- Use a Conventional Commits title.
-- Before you publish, look through the diff and the text for credentials, private keys, and internal hostnames.
+- Use a Conventional Commits title, unless the repository uses another format.
+- Before you publish, check the diff and the text for credentials, private keys, and internal hostnames.
   If you find one, stop and report it.
 - Once it is open, post a briefing written with the `brief-it` skill as one comment;
   permission to open the pull request includes that comment.
+  Skip it when the description already fits half a page.
   When the branch changes, update the title, the description, and that same comment.
 - When asked only for a description, return the draft.
   Opening a pull request does not authorize merging it.

@@ -1,40 +1,44 @@
 ---
 name: shape-it
-description: Agree with the user on what to build and how, based on research.
-  Use when the user describes a feature, an idea, or a change, even as an order, and the approach is not settled yet.
+description: Agree with the user on what to build and how.
+  Use when a feature or idea could be built in more than one good way, even if the user just told you to build it.
+  Not for small or obvious changes.
 ---
 
 # Shape It
 
 Agree with the user on what to build and how, before anyone builds it.
+Go only as deep as the change deserves: dig in where much is unclear or the work breaks new ground.
+When nothing is left for the user to decide, say in a few lines what you will build, and build it.
 
 ## Prepare
 
-- Read the project's principles, goals, and earlier decisions first, and find out what the repository already does.
-- Research how this problem is solved well today, in primary sources and in products that solved it.
+- Read what the project has already decided: its principles, goals, and earlier decisions.
+  Find out how the code does it today.
+- Research how others solve this problem well today, in primary sources and in products that have solved it.
 - Say whether the user's idea is the established way, link the sources, and say where the evidence is thin.
 - Try to prove the idea wrong with the cheapest check that could:
-  a look at existing data, a measurement of what is there, or a throwaway experiment.
+  existing data, a quick measurement, or a throwaway experiment.
 
 ## Find the right approach
 
 - Start from the need behind the request.
-  Work out how the system would be built if this need had been known from the beginning.
-  Where the existing structure does not fit that, changing it is part of the solution; say what it costs.
-- Compare approaches by the system they leave behind: is the need fully met, does each rule have one place,
-  does the next likely change fit in?
-  Among equals, recommend the one with fewer parts and exceptions.
+  Work out how the system would be built if this need had been known from the start.
+  Where the existing structure does not fit, changing it is part of the solution; say what that costs.
+- Compare approaches by the system they leave behind: is the need fully met, does each rule live in one place,
+  will the next likely change fit in?
+  If two are equal, recommend the one with fewer parts and exceptions.
 - Choose what is best for the product, the code, and the architecture in the long run.
-  Agents build and refactor fast, so effort and time are never a reason for the weaker approach.
+  Agents build and refactor fast, so effort and time are never a reason to pick the weaker approach.
   Weigh what stays expensive instead: what people have to understand and maintain, and what cannot be undone.
   The best approach is rarely the biggest one.
-- Bring alternatives the user did not mention, and say plainly what is not worth building.
+- Bring up alternatives the user did not mention, and say plainly what is not worth building.
 
 ## Ask
 
-Lead with what you found and recommend, in under a minute of reading,
+Lead with what you found and what you recommend, short enough to read in under a minute,
 and name the principle or goal that decided it.
-Then ask only what you could not find out, at most three questions in a round, each with its options:
+Then ask only what you could not find out, at most three questions per round, each with its options:
 
 ```markdown
 ### 1. <decision>
@@ -54,7 +58,7 @@ When the user has to see an option to judge it, offer the `prototype-it` skill.
 End with a short list of the decisions and their reasons, and have the user confirm it.
 Build nothing before that.
 
-When a decision will come up again and no principle covers it, propose one that picks a side,
-and how to measure success where no goal does.
-Write either down where the project keeps them once the user agrees, and an idea you both rejected with its reason,
-so that nobody has to ask again.
+When a decision is likely to come up again and no principle covers it, propose one that takes a side.
+Where no goal says what success looks like, propose how to measure it.
+Once the user agrees, write both down where the project keeps them,
+along with the ideas you rejected together and why, so nobody has to ask again.

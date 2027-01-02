@@ -10,7 +10,7 @@ Tell the user whether this pull request should be approved, and what stands in t
 
 ## Review
 
-Read the description, the complete diff, and what the change touches outside it.
+Read the description, the complete diff, and the code the change touches outside the diff.
 Choose independent reviewers where the change deserves them, and sort all findings into required and optional,
 both as the `review-it` skill describes.
 
@@ -24,13 +24,13 @@ If the user already allowed posting on this pull request, post the review your v
 Otherwise ask once whether to post it as an approval, a request for changes, or a comment, and wait for the answer.
 Permission for one pull request does not carry over to another.
 
-Check that the head is still the one you reviewed, then submit one review in English:
+Check that the head commit is still the one you reviewed, then submit one review in English:
 
 - One inline comment per required change, on the exact lines,
   with what fails and the smallest change that fully fixes it.
   Anchor a failure outside the diff to the changed line that causes it.
-- The body carries the verdict, its reason, what you could not verify, and all optional follow-ups as one list.
+- The body has the verdict, its reason, what you could not verify, and all optional follow-ups as one list.
 - Nothing from this conversation that the pull request's readers should not see.
 
 In a later round, say which required changes are resolved and do not repeat earlier comments.
-Change nothing in the pull request; merging and closing stay with the user.
+Change nothing in the pull request; merging and closing are up to the user.
