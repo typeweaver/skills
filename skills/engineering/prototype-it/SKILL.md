@@ -15,7 +15,7 @@ Help the user find what they want by showing it.
   A different colour, type, or spacing is not a different idea, unless the look is the question.
 - Decide the ideas first, then let one subagent build each in parallel, without seeing the others.
   Give all of them the same task, demo data, and switches, and what the user liked and rejected before.
-- Each looks like the finished product, with its real components and wording.
+- Each looks like the finished product: it imitates its real components and uses its real wording.
   The main job works from beginning to end, and nothing that looks clickable is dead.
 - Behind the surface it is fake, and it has only the functions that were asked for.
 
@@ -40,7 +40,8 @@ Replace a variant whose idea turns out weak instead of polishing it.
 
 - Say how to open it, what each variant bets on, and which one you would choose.
 - The user's reaction is the specification.
-  Keep what they praised and rejected, and why, where the project keeps its decisions.
+  Record what they praised and rejected, and why, where the project keeps its decisions,
+  or in a notes file beside the start page if it has no such place.
 - Build the next round from that, with fewer variants, in a new folder linked to the earlier one.
 - When the direction is clear, state it with what was only faked, and have the user confirm it.
   The real thing is built from that direction, not from the prototype's code.

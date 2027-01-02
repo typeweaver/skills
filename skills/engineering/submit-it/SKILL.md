@@ -1,6 +1,6 @@
 ---
 name: submit-it
-description: Open or update a pull request with a description that needs no look at the code.
+description: Open or update a pull request whose description lets a reviewer decide without reading the code.
   Use whenever a pull request is opened or its description is written.
 ---
 
@@ -23,11 +23,11 @@ Use the repository's own template if it has one, otherwise these sections, in En
 
 ## How it works
 
-<the parts and how they work together, one level above the code; a diagram from three parts on>
+<the parts and how they work together, one level above the code; a diagram for three or more parts>
 
 ## Decisions
 
-- **<what was to decide>:** <the choice>, over <the options>, because <the reason>. <who made it, what it costs>
+- **<the question>:** <the choice>, over <the options>, because <the reason>. <who made it, what it costs>
 
 ## Proof
 
@@ -48,7 +48,8 @@ Use the repository's own template if it has one, otherwise these sections, in En
 - Use a Conventional Commits title.
 - Before you publish, look through the diff and the text for credentials, private keys, and internal hostnames.
   If you find one, stop and report it.
-- Once it is open, post a briefing written with the `brief-it` skill as one comment; opening the pull request covers it.
+- Once it is open, post a briefing written with the `brief-it` skill as one comment;
+  permission to open the pull request includes that comment.
   When the branch changes, update the title, the description, and that same comment.
 - When asked only for a description, return the draft.
   Opening a pull request does not authorize merging it.

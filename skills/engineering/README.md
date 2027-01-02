@@ -1,6 +1,6 @@
 # Engineering
 
-Each skill does one job and works on its own.
+Each skill does one job.
 The agent picks it up from what you say, or you call it by name.
 
 | Need                                                            | Skill                                   |
@@ -14,5 +14,5 @@ The agent picks it up from what you say, or you call it by name.
 | Get an independent review of a change before it is delivered    | [review-it](./review-it/SKILL.md)       |
 | Learn whether to approve someone's pull request, and post that  | [judge-it](./judge-it/SKILL.md)         |
 
-Three of them call others: `prototype-it` has its variants judged by `critique-it`,
+Three of them call others, so install those together: `prototype-it` has its variants judged by `critique-it`,
 `submit-it` posts a briefing written with `brief-it`, and `judge-it` chooses its reviewers as `review-it` describes.

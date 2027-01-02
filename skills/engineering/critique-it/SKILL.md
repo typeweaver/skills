@@ -12,6 +12,7 @@ The critic reports and changes nothing; the builder acts on it.
 If you built it, hand the critique to a fresh agent.
 Tell it where the interface is, who uses it for what, and where the project keeps its interface rules
 and the user's earlier feedback, but not why you built it this way.
+If another agent started you as the critic, judge the interface yourself and start no critic of your own.
 
 ## Look
 
@@ -31,9 +32,9 @@ and what they would remember tomorrow.
 Then try to do that first thing.
 A page can look impressive at first glance and still leave a person lost once they want to use it; use decides.
 
-When a page has no clear focus, when everything on it is equally loud, when it reads like a report
-or follows the template of the pages beside it, or when any other product could ship it,
-the verdict is a new direction.
+When a page has no clear focus, when everything on it is equally loud, when it reads like a report,
+when its layout comes from the pages beside it rather than from its own job,
+or when any other product could ship it, the verdict is a new direction.
 Say what a different approach has to achieve, and leave the small findings out: corrections do not rescue a weak page.
 
 ## What to look for
@@ -66,7 +67,7 @@ Say what a different approach has to achieve, and leave the small findings out: 
   and gives the page a little playfulness.
   A hard jump is a finding, and so is motion that makes a person wait or pulls the eye off the focus.
 - **Nothing is an afterthought.** Dialogs, side panels, and empty and full states get the care of the main page.
-  What looks clickable is, and what matters can be opened.
+  What looks clickable is, and what a person would want to look into can be opened.
 - **The layout holds.** Empty space is welcome and never a reason to add something,
   but a gap beside a crowded area is a finding.
   Nothing is cut off, overlapping, or misaligned, and a page that continues below the fold shows it.

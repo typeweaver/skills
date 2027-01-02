@@ -19,7 +19,7 @@ Write bullets with one fact each that make sense without having seen the code.
 A bullet the reader has to decode is too short; a file name or a step you took does not belong in one.
 
 Add one small picture where parts work together or before and after differ,
-with at most seven elements, in the most visual form the place can show.
+with at most seven elements, in the most visual form the medium can show.
 
 Keep done, planned, and assumed apart, checked against the repository.
 End with the decision you need from the reader, if there is one, and your recommendation.

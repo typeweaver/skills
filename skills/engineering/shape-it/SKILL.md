@@ -17,7 +17,7 @@ Agree with the user on what to build and how, before anyone builds it.
 ## Find the right approach
 
 - Start from the need behind the request.
-  Ask how the system would be built if this need had been known from the beginning.
+  Work out how the system would be built if this need had been known from the beginning.
   Where the existing structure does not fit that, changing it is part of the solution; say what it costs.
 - Compare approaches by the system they leave behind: is the need fully met, does each rule have one place,
   does the next likely change fit in?
