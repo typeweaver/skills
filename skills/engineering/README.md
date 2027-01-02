@@ -13,6 +13,7 @@ The agent picks it up from what you say, or you call it by name.
 | Open or update a pull request with a description and a briefing | [submit-it](./submit-it/SKILL.md)       |
 | Get an independent review of a change before it is delivered    | [review-it](./review-it/SKILL.md)       |
 | Learn whether to approve someone's pull request, and post that  | [judge-it](./judge-it/SKILL.md)         |
+| Turn a mistake into a check that stops it from happening again  | [learn-it](./learn-it/SKILL.md)         |
 
 Three of them call others, so install those together: `prototype-it` has its variants judged by `critique-it`,
 `submit-it` posts a briefing written with `brief-it`, and `judge-it` chooses its reviewers as `review-it` describes.

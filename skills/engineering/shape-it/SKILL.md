@@ -10,9 +10,11 @@ Agree with the user on what to build and how, before anyone builds it.
 
 ## Prepare
 
-- Find out what the repository and its decisions already say.
+- Read the project's principles, goals, and earlier decisions first, and find out what the repository already does.
 - Research how this problem is solved well today, in primary sources and in products that solved it.
 - Say whether the user's idea is the established way, link the sources, and say where the evidence is thin.
+- Try to prove the idea wrong with the cheapest check that could:
+  a look at existing data, a measurement of what is there, or a throwaway experiment.
 
 ## Find the right approach
 
@@ -30,7 +32,8 @@ Agree with the user on what to build and how, before anyone builds it.
 
 ## Ask
 
-Lead with what you found and recommend, in under a minute of reading.
+Lead with what you found and recommend, in under a minute of reading,
+and name the principle or goal that decided it.
 Then ask only what you could not find out, at most three questions in a round, each with its options:
 
 ```markdown
@@ -50,3 +53,8 @@ When the user has to see an option to judge it, offer the `prototype-it` skill.
 
 End with a short list of the decisions and their reasons, and have the user confirm it.
 Build nothing before that.
+
+When a decision will come up again and no principle covers it, propose one that picks a side,
+and how to measure success where no goal does.
+Write either down where the project keeps them once the user agrees, and an idea you both rejected with its reason,
+so that nobody has to ask again.
