@@ -66,9 +66,10 @@ links are active.
 
 ## Agents
 
-Install the native agent adapters from a checkout of this repository (the same
-path serves local development). Install the skills first: agents route to
-repository skills at runtime, and `link-agents.sh` installs adapters only.
+`equip-it install` installs the native agent adapters together with the skills.
+For local development, link them from a checkout instead. Link the skills
+first: agents route to repository skills at runtime, and `link-agents.sh`
+installs adapters only.
 
 ```bash
 ./scripts/link-skills.sh --dry-run
